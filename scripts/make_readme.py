@@ -67,7 +67,7 @@ def main():
 | Thực nghiệm T06–T09, W&B | PENDING | PENDING |
 | Báo cáo, README, bảo vệ | PENDING | PENDING |
 
-*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Chưa có lịch sử Git nào cho dự án này, nên chưa có bằng chứng đóng góp để trích dẫn.)*
+*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Lịch sử Git hiện chỉ gồm các commit tổng hợp do một tài khoản đẩy lên, không phản ánh đóng góp từng người, nên chưa có bằng chứng đóng góp để trích dẫn.)*
 
 ## Cấu trúc
 
@@ -129,7 +129,7 @@ Xem tương tác: `.venv\\Scripts\\marimo edit notebooks\\01_hollywood.py`.
 | Một dự án W&B công khai chứa mọi thí nghiệm cuối | {("**CÓ** — " + wb + " — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`)") if wb else "**CHƯA**"} |
 | Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
-| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — chưa có lịch sử commit; bảng phân công ở trên là PENDING |
+| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — lịch sử commit chỉ là commit tổng hợp; bảng phân công ở trên là PENDING |
 | Biên dịch XeLaTeX | **CHƯA** — chưa có TeX trên máy; `Report.pdf` hiện là bản ReportLab (dự phòng) |
 
 ## Dữ liệu

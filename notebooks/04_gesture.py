@@ -72,9 +72,10 @@ def _(PHASES, json, ROOT, load_dataset, np, pd):
 
 @app.cell
 def _(canon, mo):
+    _canon_txt = "; ".join("%s (dòng %s)" % (m["video"], m["canonicalized_rows"]) for m in canon)
     mo.md(f"""
     Tổng 9 901 frame. Số **đoạn liên tục** trong GT lớn hơn nhiều so với 5 pha, vì các pha lặp lại.
-    Các dòng được chuẩn hoá nhãn: {canon}.
+    Các dòng được chuẩn hoá nhãn: {_canon_txt}.
     """)
     return
 

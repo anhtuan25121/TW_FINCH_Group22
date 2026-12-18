@@ -27,3 +27,11 @@ Lệnh tiếp theo khi resume: `powershell -ExecutionPolicy Bypass -File scripts
 | T12 README | DONE | liên kết công khai: chưa xuất bản |
 | T13 Audit | DONE | docs/AUDIT.md |
 | T14 Bàn giao | DONE | ../TW_FINCH_Group22_submission, ../TW_FINCH_handoff |
+
+| T19 Checklist yêu cầu | DONE | docs/REQUIREMENTS_CHECKLIST.md |
+| T20 W&B | DONE | 74/74 run đồng bộ, docs/WANDB_REMOTE_VERIFY.json, ẩn danh OK |
+| T21 Báo cáo/XeLaTeX | PARTIAL | preamble XeLaTeX + gói Overleaf mới; TeX BLOCKED (không có TeX cục bộ); Report.pdf ReportLab giữ nguyên |
+| T22 GitHub | DONE | https://github.com/anhtuan25121/TW_FINCH_Group22 (main) |
+| T23 Molab | PARTIAL | 5 liên kết xem trước tĩnh xác minh; chạy trên cloud chưa xác minh |
+| T24 Dữ liệu | PARTIAL | tự tải + checksum (src/data.py); không đăng lại HF/Kaggle |
+| T25 Tài liệu/Audit | DONE | docs/AUDIT.md, PUBLICATION_STATUS.md |

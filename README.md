@@ -21,7 +21,7 @@
 | Thực nghiệm T06–T09, W&B | PENDING | PENDING |
 | Báo cáo, README, bảo vệ | PENDING | PENDING |
 
-*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Chưa có lịch sử Git nào cho dự án này, nên chưa có bằng chứng đóng góp để trích dẫn.)*
+*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Lịch sử Git hiện chỉ gồm các commit tổng hợp do một tài khoản đẩy lên, không phản ánh đóng góp từng người, nên chưa có bằng chứng đóng góp để trích dẫn.)*
 
 ## Cấu trúc
 
@@ -72,22 +72,22 @@ Xem tương tác: `.venv\Scripts\marimo edit notebooks\01_hollywood.py`.
 
 | Notebook | Thực nghiệm | Molab (công khai) | W&B |
 |---|---|---|---|
-| [`notebooks/01_hollywood.py`](notebooks/01_hollywood.py) | T06 — Table 7, Hollywood Extended | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T06-HE-*`) |
-| [`notebooks/02_yti.py`](notebooks/02_yti.py) | T07 — Table 4 + background, YTI | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T07-YTI-*`) |
-| [`notebooks/03_ablation.py`](notebooks/03_ablation.py) | T08 — Ablation số mũ thời gian α | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T08-*`) |
-| [`notebooks/04_gesture.py`](notebooks/04_gesture.py) | T09 — Tập mới UCI Gesture Phase | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T09-GES-*`) |
-| [`notebooks/05_k_sensitivity.py`](notebooks/05_k_sensitivity.py) | T08B — Độ nhạy K và thống kê phân cấp | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T08B-*`) |
+| [`notebooks/01_hollywood.py`](notebooks/01_hollywood.py) | T06 — Table 7, Hollywood Extended | https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/01_hollywood.py | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T06-HE-*`) |
+| [`notebooks/02_yti.py`](notebooks/02_yti.py) | T07 — Table 4 + background, YTI | https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/02_yti.py | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T07-YTI-*`) |
+| [`notebooks/03_ablation.py`](notebooks/03_ablation.py) | T08 — Ablation số mũ thời gian α | https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/03_ablation.py | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T08-*`) |
+| [`notebooks/04_gesture.py`](notebooks/04_gesture.py) | T09 — Tập mới UCI Gesture Phase | https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/04_gesture.py | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T09-GES-*`) |
+| [`notebooks/05_k_sensitivity.py`](notebooks/05_k_sensitivity.py) | T08B — Độ nhạy K và thống kê phân cấp | https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/05_k_sensitivity.py | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T08B-*`) |
 
 ## Trạng thái các yêu cầu công bố (trung thực)
 
 | Yêu cầu | Trạng thái |
 |---|---|
 | Repository GitHub công khai | **CÓ** — https://github.com/anhtuan25121/TW_FINCH_Group22 (kiểm tra truy cập ẩn danh ở `docs/PUBLICATION_STATUS.md`) |
-| 4 notebook Molab công khai (01–04) | **CHƯA** — bảng trên ghi `chưa xuất bản` |
+| 4 notebook Molab công khai (01–04) | **Liên kết đã tạo** (xem bảng trên); xem trước tĩnh, chưa xác nhận thực thi trên cloud — chi tiết ở `docs/PUBLICATION_STATUS.md` |
 | Một dự án W&B công khai chứa mọi thí nghiệm cuối | **CÓ** — https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`) |
 | Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
-| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — chưa có lịch sử commit; bảng phân công ở trên là PENDING |
+| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — lịch sử commit chỉ là commit tổng hợp; bảng phân công ở trên là PENDING |
 | Biên dịch XeLaTeX | **CHƯA** — chưa có TeX trên máy; `Report.pdf` hiện là bản ReportLab (dự phòng) |
 
 ## Dữ liệu

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 19:22:21",
+ "generated": "2026-12-18 19:27:06",
  "files": {
   "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "src/data.py": "4553214e0705ec128b3cc2c2d11e4a4f7fc217834508b908f6bb06cc2f9b01ae",
@@ -20,14 +20,14 @@
   "notebooks/01_hollywood.py": "29a544473d0dc703e6f0fe9e77925e8ab2b277a5a4c878e82c3a32c5d4f4913a",
   "notebooks/02_yti.py": "d0e77283160de1fdde4de8f1ec58dfab05454ba07c1eee38c497261d8e8c0594",
   "notebooks/03_ablation.py": "fe205037d045a7169615f1f045fb15facff23954ad762efd2092079828aa71bd",
-  "notebooks/04_gesture.py": "8965e0b67bae8caa99f1aa344adfc2556e65ccea8bf842d9f2b17a8b865776b9",
+  "notebooks/04_gesture.py": "62a3a8b55ce7eca3bbe902db4ef6ef8969b26c97557ee122a23ccebf87338c31",
   "notebooks/05_k_sensitivity.py": "0947d091c46f3b8a6e8f0a48b78abcff527f7f09f9aac7169084795f41c0d01c",
   "scripts/audit.py": "05d1a01b0fcf668986c7175d567ae7db6e933befe8d97090a9db9416de93d92c",
   "scripts/author_blackbox.py": "fb27129c2a9010a16534d3236e881765af1754e5c3174a26d9046d5b0887e69c",
   "scripts/collect_results.py": "e6fc1c5be605d64545625e20eca947385585a7887c617188e401dd5b8e0c5819",
   "scripts/fetch_data.py": "63fc54ce4c31cf164a2cdef3f9e3ee74a0ad451d2a63526c57dd099b6e47f851",
   "scripts/hash_manifest.py": "93fc6191deb81eaee2b3961b94e26a801caa4c277dd508532cb505b713d68f12",
-  "scripts/make_readme.py": "43da7711c898b460a98f52065b5fc2c555790b17cfe9bfbaea2a671523205f6d",
+  "scripts/make_readme.py": "dd5aa723d39acab65b17b0592cd6ae71f7a4ba91de9f8a644d2690f7500b76d9",
   "scripts/make_review_zip.py": "9a210551bf9c75c940a4f1f75b6d3c4ce61c205302e19b66ce1ee6ea157abd86",
   "scripts/make_submission.py": "3d5042817d04cbcb58c7862b0b3e35ed1bc0cd858c079320914716ff6e060ee7",
   "scripts/paired_effects.py": "c029e01ef957b1a9c050dd590de0e592dda593cd3a17dccc8639bceb10fba087",

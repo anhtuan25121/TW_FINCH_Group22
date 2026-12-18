@@ -1,22 +1,23 @@
        231  .gitignore
-      8286  README.md
+      8888  README.md
     767281  Report.pdf
         94  conftest.py
        600  data/CHECKSUMS.json
-      4778  docs/AUDIT.md
+      5962  docs/AUDIT.md
       4628  docs/DATA.md
-     20877  docs/FINAL_HASH_MANIFEST.json
+     21065  docs/FINAL_HASH_MANIFEST.json
       4775  docs/FREEZE.md
       1347  docs/OVERLEAF_HUONG_DAN.md
       3255  docs/PAPER_NOTES.md
-      1920  docs/PROGRESS.md
+      2589  docs/PROGRESS.md
+      1741  docs/PUBLICATION_STATUS.md
       5476  docs/RECONCILIATION.md
        386  docs/REFINE_EQUIVALENCE.txt
       3245  docs/REQUIREMENTS_CHECKLIST.md
       1077  docs/RESUME_T19_T26.md
       3120  docs/SCOPE.md
       8895  docs/SPEC.md
-     11555  docs/STAGING_FILES.txt
+     11832  docs/STAGING_FILES.txt
       2946  docs/T15_T18_SUMMARY.md
       2338  docs/WANDB_PRIVACY.md
         76  docs/WANDB_PRIVACY_SCAN.json
@@ -25,11 +26,11 @@
      93301  docs/WANDB_RUN_MANIFEST.json
      32514  docs/WANDB_SELECTED_PRIVACY_SCAN.json
       3552  docs/WANDB_SYNC_ALLOWLIST.txt
-       185  docs/links.json
+       772  docs/links.json
      12914  notebooks/01_hollywood.py
      10321  notebooks/02_yti.py
       9768  notebooks/03_ablation.py
-      9170  notebooks/04_gesture.py
+      9070  notebooks/04_gesture.py
       7388  notebooks/05_k_sensitivity.py
     503515  paper/paper.pdf
     767281  report/build/Report_before_T21.pdf
@@ -195,7 +196,7 @@
       3915  scripts/collect_results.py
       6989  scripts/fetch_data.py
        937  scripts/hash_manifest.py
-      9549  scripts/make_readme.py
+      9662  scripts/make_readme.py
       3767  scripts/make_review_zip.py
       2162  scripts/make_submission.py
       4542  scripts/paired_effects.py
