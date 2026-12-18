@@ -1,6 +1,6 @@
 # Biên dịch báo cáo TW-FINCH bằng XeLaTeX trên Overleaf
 
-Máy này không có TeX (không cài được bản XeLaTeX), nên `Report.pdf` hiện là bản ReportLab dự phòng đã kiểm tra. Làm theo các bước sau để có bản IEEEtran thật.
+Máy này không có TeX; báo cáo được biên dịch bằng XeLaTeX trên Overleaf. Làm theo các bước sau mỗi khi nguồn `report/` thay đổi.
 
 1. Overleaf → New Project → **Upload Project** → chọn `report/build/overleaf_TW_FINCH.zip` (đúng gói TW-FINCH, KHÔNG phải gói FINCH 2019). `main.tex` nằm ở gốc ZIP.
 2. Menu (góc trên trái) → **Compiler: XeLaTeX**. TeX Live: 2023 trở lên. Main document: `main.tex`.

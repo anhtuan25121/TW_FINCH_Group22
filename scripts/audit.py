@@ -108,7 +108,7 @@ def check_pdf_numbers():
 
         doc = pymupdf.open(str(pdf))
         for i, pg in enumerate(doc):
-            hit = [b for b in pg.get_text("blocks") if b[4].strip().upper() == "TÀI LIỆU THAM KHẢO"]
+            hit = [b for b in pg.get_text("blocks") if (lambda s: s == "TÀI LIỆU THAM KHẢO" or (s.startswith("TÀI LIỆU") and len(s) < 24))(re.sub(r"\s+", " ", b[4]).strip().upper())]
             if hit:
                 b = hit[0]
                 col = 0 if b[0] < pg.rect.width / 2 else 1

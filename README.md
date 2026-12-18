@@ -89,7 +89,7 @@ Xem tương tác: `.venv\Scripts\marimo edit notebooks\01_hollywood.py`.
 | Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
 | Phân công công việc | **Do nhóm xác nhận** (một người phụ trách cả bốn hạng mục); chưa có bằng chứng độc lập về đóng góp từng người (lịch sử Git chỉ là commit tổng hợp) |
-| Biên dịch XeLaTeX | **CHƯA** — `Report.pdf` hiện là bản ReportLab dự phòng; biên dịch `report/build/overleaf_TW_FINCH.zip` bằng XeLaTeX trên Overleaf rồi chạy `scripts/install_compiled_pdf.py` |
+| Biên dịch XeLaTeX | **CÓ** — `Report.pdf` được biên dịch bằng XeLaTeX trên Overleaf từ `report/main.tex` (PDF do nhóm cung cấp, đã kiểm tra bằng `scripts/install_compiled_pdf.py`) |
 
 ## Dữ liệu
 

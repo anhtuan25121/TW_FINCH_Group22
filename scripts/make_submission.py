@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from audit import SUBMIT  # noqa: E402
 
 MARK = ".twfinch_submission"
-_BASE = shutil.ignore_patterns("__pycache__", "*.pyc", "*.aux", "*.log")
+_BASE = shutil.ignore_patterns("__pycache__", "*.pyc", "*.aux", "*.log", "Report_previous.pdf", "Report_reportlab_preview.pdf", "Report_before_T21.pdf", "Report_fallback_reportlab.pdf", "_candidate_Report.pdf")
 
 
 def _ignore(dirpath, names):

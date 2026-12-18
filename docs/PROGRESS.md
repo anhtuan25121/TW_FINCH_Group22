@@ -35,3 +35,7 @@ Lệnh tiếp theo khi resume: `powershell -ExecutionPolicy Bypass -File scripts
 | T23 Molab | PARTIAL | 5 liên kết xem trước tĩnh xác minh; chạy trên cloud chưa xác minh |
 | T24 Dữ liệu | PARTIAL | tự tải + checksum (src/data.py); không đăng lại HF/Kaggle |
 | T25 Tài liệu/Audit | DONE | docs/AUDIT.md, PUBLICATION_STATUS.md |
+| T27 Layout IEEE | DONE | tabularx/table*, công thức xếp dòng; PDF Overleaf 16 trang đã xem trực quan |
+| T28 Dọn FINCH cũ | PARTIAL | chuyển vào FINCH2019_ARCHIVE_20261218; thư mục logs còn dở (bị khóa) |
+| T29 Phân công | DONE | README mục "Phân công công việc" |
+| T30 Báo cáo cuối | DONE | Report.pdf = PDF XeLaTeX (docs/REPORT_STATUS.json) |

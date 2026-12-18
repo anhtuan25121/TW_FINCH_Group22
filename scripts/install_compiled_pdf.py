@@ -31,7 +31,8 @@ def body_pages(pdf: Path):
     doc = pymupdf.open(str(pdf))
     for i, pg in enumerate(doc):
         for b in pg.get_text("blocks"):
-            if re.sub(r"\s+", " ", b[4]).strip().upper() == "TÀI LIỆU THAM KHẢO":
+            s = re.sub(r"\s+", " ", b[4]).strip().upper()
+            if s in ("TÀI LIỆU THAM KHẢO", "TÀI LIỆU") or (s.startswith("TÀI LIỆU") and len(s) < 24):  # LaTeX may split the heading
                 col = 0 if b[0] < pg.rect.width / 2 else 1
                 return len(doc), i + (col + b[1] / pg.rect.height) / 2
     return len(doc), None
