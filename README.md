@@ -1,0 +1,106 @@
+# TW-FINCH — Tái lập *Temporally-Weighted Hierarchical Clustering for Unsupervised Action Segmentation* (CVPR 2021)
+
+Đồ án môn CSC14004 Khai thác dữ liệu và ứng dụng (24KHMT1), **Nhóm 22**, đề tài phân cụm, phạm vi cốt lõi.
+
+| Thành viên | MSSV |
+|---|---|
+| Nguyễn Hồng Phúc | 22127333 |
+| Nguyễn Anh Tuấn | 19127615 |
+
+- Bài báo: M. S. Sarfraz, N. Murray, V. Sharma, A. Diba, L. Van Gool, R. Stiefelhagen, CVPR 2021, pp. 11225–11234 — [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `349e71c70e55c961537a9fbb8cf413bcbbe402896c783c0140388bd5fa8b1201`, nguồn CVF Open Access). Hội nghị CVPR: CORE A*.
+- Báo cáo: [`Report.pdf`](Report.pdf) (tiếng Việt, định dạng IEEE conference). Mã nguồn LaTeX: [`report/main.tex`](report/main.tex), gói Overleaf: `report/build/overleaf_TW_FINCH.zip` (biên dịch bằng XeLaTeX).
+- Repository GitHub: https://github.com/anhtuan25121/TW_FINCH_Group22
+- Dự án W&B: https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22
+
+## Phân công (factual)
+
+| Hạng mục | Nguyễn Hồng Phúc | Nguyễn Anh Tuấn |
+|---|---|---|
+| Đọc hiểu, phân tích bài báo (Phần A) | PENDING | PENDING |
+| Cài đặt `src/`, kiểm thử | PENDING | PENDING |
+| Thực nghiệm T06–T09, W&B | PENDING | PENDING |
+| Báo cáo, README, bảo vệ | PENDING | PENDING |
+
+*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Chưa có lịch sử Git nào cho dự án này, nên chưa có bằng chứng đóng góp để trích dẫn.)*
+
+## Cấu trúc
+
+```
+src/model.py           TW-FINCH cài đặt độc lập (Eq. 1–4, Alg. 1–2)
+src/metrics.py         Hungarian, MoF (frame/macro), IoU, F1, NMI, ARI
+src/finch_baseline.py  FINCH 2019 (baseline tiền nhiệm, bản cài đặt của nhóm)
+src/utils.py           baseline, IO, hash, W&B (offline mặc định, tắt thu thập máy/mã)
+src/experiments.py     chạy theo video, đối chiếu, chạy mã tác giả hộp đen
+notebooks/             5 notebook marimo: 01–04 bắt buộc (T06–T09), 05 bổ sung (độ nhạy K)
+tests/                 pytest (brute-force, biên, metric)
+scripts/               tải/chuẩn bị dữ liệu, launcher, README, kiểm tra W&B, audit
+results/               CSV/JSON đầy đủ độ chính xác + hình
+report/                main.tex, content.py, build_report.py, figures/
+docs/                  SCOPE, PAPER_NOTES, SPEC, FREEZE, DATA, RECONCILIATION, WANDB_PRIVACY, AUDIT, PROGRESS
+```
+
+## Cài đặt và chạy (Windows, PowerShell)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pytest -q tests
+# dữ liệu: notebook tự tải + kiểm tra + dựng cache lần đầu (src/data.py; TWFINCH_AUTO_DOWNLOAD=0 để tắt). Chạy tay nếu muốn:
+.venv\Scripts\python -I -X utf8 scripts\fetch_data.py gesture
+.venv\Scripts\python -I -X utf8 scripts\fetch_data.py authors
+.venv\Scripts\python -I -X utf8 scripts\prepare_data.py extract Hollywood_extended YTI
+.venv\Scripts\python -I -X utf8 scripts\prepare_data.py cache Hollywood_extended YTI gesture
+# so sánh với mã tác giả (hộp đen, commit c6cf7b6, venv riêng) — bắt buộc cho các cột "author"
+git clone https://github.com/ssarfraz/FINCH-Clustering.git tools\author_repo
+mkdir tools\author_c6cf7b6; git -C tools\author_repo archive c6cf7b6 TW-FINCH | tar -x -C tools\author_c6cf7b6
+python -m venv tools\author_venv; tools\author_venv\Scripts\python -m pip install numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0 pandas==3.1.2
+# chạy notebook (mỗi notebook một tiến trình, từ trạng thái sạch)
+$env:WANDB_MODE="offline"
+.venv\Scripts\python -X utf8 notebooks\01_hollywood.py
+.venv\Scripts\python -X utf8 notebooks\02_yti.py
+.venv\Scripts\python -X utf8 notebooks\03_ablation.py
+.venv\Scripts\python -X utf8 notebooks\04_gesture.py
+.venv\Scripts\python -X utf8 notebooks\05_k_sensitivity.py
+.venv\Scripts\python scripts\collect_results.py
+.venv\Scripts\python -X utf8 report\build_report.py
+```
+
+Hoặc chạy toàn bộ (idempotent, có thể chạy lại sau khi gián đoạn): `powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1`.
+Xem tương tác: `.venv\Scripts\marimo edit notebooks\01_hollywood.py`.
+
+## Notebook ↔ Molab ↔ W&B
+
+| Notebook | Thực nghiệm | Molab (công khai) | W&B |
+|---|---|---|---|
+| [`notebooks/01_hollywood.py`](notebooks/01_hollywood.py) | T06 — Table 7, Hollywood Extended | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T06-HE-*`) |
+| [`notebooks/02_yti.py`](notebooks/02_yti.py) | T07 — Table 4 + background, YTI | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T07-YTI-*`) |
+| [`notebooks/03_ablation.py`](notebooks/03_ablation.py) | T08 — Ablation số mũ thời gian α | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T08-*`) |
+| [`notebooks/04_gesture.py`](notebooks/04_gesture.py) | T09 — Tập mới UCI Gesture Phase | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T09-GES-*`) |
+| [`notebooks/05_k_sensitivity.py`](notebooks/05_k_sensitivity.py) | T08B — Độ nhạy K và thống kê phân cấp | chưa xuất bản | https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 (group/runs `T08B-*`) |
+
+## Trạng thái các yêu cầu công bố (trung thực)
+
+| Yêu cầu | Trạng thái |
+|---|---|
+| Repository GitHub công khai | **CÓ** — https://github.com/anhtuan25121/TW_FINCH_Group22 (kiểm tra truy cập ẩn danh ở `docs/PUBLICATION_STATUS.md`) |
+| 4 notebook Molab công khai (01–04) | **CHƯA** — bảng trên ghi `chưa xuất bản` |
+| Một dự án W&B công khai chứa mọi thí nghiệm cuối | **CÓ** — https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`) |
+| Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
+| `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
+| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — chưa có lịch sử commit; bảng phân công ở trên là PENDING |
+| Biên dịch XeLaTeX | **CHƯA** — chưa có TeX trên máy; `Report.pdf` hiện là bản ReportLab (dự phòng) |
+
+## Dữ liệu
+
+Dữ liệu **không** nằm trong repo (giấy phép phân phối lại của các bộ đặc trưng không rõ ràng). Tải từ nguồn chính thức bằng `scripts/fetch_data.py`:
+
+| Tệp | Nguồn | Kích thước | SHA-256 |
+|---|---|---|---|
+| data.tar.gz | https://bwsyncandshare.kit.edu/s/GtWYdcHckJNtRzJ (tác giả TW-FINCH) | 4045063655 B | `83e52d4b1bb6785e0338824758ff0b801626a9807cf9aab5b5d867e45adf10f1` |
+| gesture_phase_segmentation.zip | https://archive.ics.uci.edu/dataset/302/gesture+phase+segmentation | 1943494 B | `58e7259cf700fa5001ade8983bea853508c529ede030e97e76decb9952352693` |
+
+Chi tiết căn chỉnh và kiểm tra: [`docs/DATA.md`](docs/DATA.md).
+
+## Kết quả chính
+
+Xem [`docs/RECONCILIATION.md`](docs/RECONCILIATION.md) và `results/`. Mã tác giả chỉ được chạy như hộp đen để đối chiếu (không sao chép, không import vào phương pháp của nhóm). Mã của nhóm được khoá bằng băm trước khi xem mã tác giả ([`docs/FREEZE.md`](docs/FREEZE.md)).

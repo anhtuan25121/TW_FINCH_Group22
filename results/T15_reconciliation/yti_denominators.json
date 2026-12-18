@@ -1,0 +1,123 @@
+{
+ "features": 149,
+ "gt_main": 149,
+ "gt_idt": 149,
+ "valid_pairs": 149,
+ "expected_30_per_activity": 150,
+ "missing_features": [
+  "repot_0026"
+ ],
+ "missing_gt": [
+  "repot_0026"
+ ],
+ "extra_features": [],
+ "per_activity_features": {
+  "changing_tire": 30,
+  "coffee": 30,
+  "cpr": 30,
+  "jump_car": 30,
+  "repot": 29
+ },
+ "protocol_denominators": {
+  "A/twfinch-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 40337,
+   "mof_frame_weighted": 57.78,
+   "mof_macro": 56.11
+  },
+  "A/twfinch-author-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 40337,
+   "mof_frame_weighted": 57.78,
+   "mof_macro": 56.11
+  },
+  "A/twfinch-gt": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 40337,
+   "mof_frame_weighted": 59.22,
+   "mof_macro": 57.86
+  },
+  "A/finch-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 40337,
+   "mof_frame_weighted": 55.07,
+   "mof_macro": 54.49
+  },
+  "A/kmeans-avg-s42": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 40337,
+   "mof_frame_weighted": 54.51,
+   "mof_macro": 54.43
+  },
+  "A/equal_split-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 40337,
+   "mof_frame_weighted": 50.24,
+   "mof_macro": 49.54
+  },
+  "B/twfinch-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 76974,
+   "mof_frame_weighted": 42.46,
+   "mof_macro": 42.67
+  },
+  "B/twfinch-author-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 76974,
+   "mof_frame_weighted": 42.27,
+   "mof_macro": 42.63
+  },
+  "B/twfinch-gt": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 76974,
+   "mof_frame_weighted": 42.79,
+   "mof_macro": 43.41
+  },
+  "B/finch-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 76974,
+   "mof_frame_weighted": 43.57,
+   "mof_macro": 43.96
+  },
+  "B/kmeans-avg-s42": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 76974,
+   "mof_frame_weighted": 39.93,
+   "mof_macro": 40.95
+  },
+  "B/equal_split-avg": {
+   "rows": 149,
+   "unique_videos": 149,
+   "frames": 76974,
+   "mof_frame_weighted": 36.27,
+   "mof_macro": 36.72
+  }
+ },
+ "author_matched_ids_A": 149,
+ "author_vs_ours_identical_correct_count_A": 149,
+ "bg_removal": {
+  "ratio": 0.75,
+  "seed_rule": "default_rng(42 + video_index)",
+  "videos_before": 149,
+  "videos_after": 149,
+  "frames_before": 76974,
+  "frames_after": 40337
+ },
+ "keys": [
+  "video",
+  "activity",
+  "X",
+  "y"
+ ]
+}

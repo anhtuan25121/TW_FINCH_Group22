@@ -1,0 +1,9 @@
+{
+  "identical_partitions_avgK": 936,
+  "videos": 937,
+  "author_style_metrics_ours_avgK": {
+    "mof_a": 55.19540198892552,
+    "iou_a": 35.083960024498204,
+    "f1_a": 45.77644885154111
+  }
+}

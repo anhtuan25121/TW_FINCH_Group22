@@ -1,0 +1,108 @@
+{
+  "env": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "os": "Windows"
+  },
+  "note": "median of 3 repeats per video, idle machine, single process",
+  "rows": [
+    {
+      "dataset": "Hollywood_extended",
+      "method": "equal_split",
+      "videos": 150,
+      "frames": 114242,
+      "mean_s_per_video": 1.1206669732928276e-05,
+      "total_s": 0.0016810004599392414
+    },
+    {
+      "dataset": "Hollywood_extended",
+      "method": "kmeans",
+      "videos": 150,
+      "frames": 114242,
+      "mean_s_per_video": 0.03154122533315482,
+      "total_s": 4.731183799973223
+    },
+    {
+      "dataset": "Hollywood_extended",
+      "method": "finch",
+      "videos": 150,
+      "frames": 114242,
+      "mean_s_per_video": 0.021322267333744094,
+      "total_s": 3.198340100061614
+    },
+    {
+      "dataset": "Hollywood_extended",
+      "method": "twfinch",
+      "videos": 150,
+      "frames": 114242,
+      "mean_s_per_video": 0.020265323332666108,
+      "total_s": 3.0397984998999164
+    },
+    {
+      "dataset": "YTI",
+      "method": "equal_split",
+      "videos": 149,
+      "frames": 76974,
+      "mean_s_per_video": 5.592618234480587e-06,
+      "total_s": 0.0008333001169376075
+    },
+    {
+      "dataset": "YTI",
+      "method": "kmeans",
+      "videos": 149,
+      "frames": 76974,
+      "mean_s_per_video": 1.572333511409284,
+      "total_s": 234.27769319998333
+    },
+    {
+      "dataset": "YTI",
+      "method": "finch",
+      "videos": 149,
+      "frames": 76974,
+      "mean_s_per_video": 0.22254634429677234,
+      "total_s": 33.15940530021908
+    },
+    {
+      "dataset": "YTI",
+      "method": "twfinch",
+      "videos": 149,
+      "frames": 76974,
+      "mean_s_per_video": 0.1357250885925437,
+      "total_s": 20.22303820028901
+    },
+    {
+      "dataset": "gesture",
+      "method": "equal_split",
+      "videos": 7,
+      "frames": 9901,
+      "mean_s_per_video": 7.514284724103553e-06,
+      "total_s": 5.259999306872487e-05
+    },
+    {
+      "dataset": "gesture",
+      "method": "kmeans",
+      "videos": 7,
+      "frames": 9901,
+      "mean_s_per_video": 0.03425564285966435,
+      "total_s": 0.23978950001765043
+    },
+    {
+      "dataset": "gesture",
+      "method": "finch",
+      "videos": 7,
+      "frames": 9901,
+      "mean_s_per_video": 0.04020367143675685,
+      "total_s": 0.28142570005729795
+    },
+    {
+      "dataset": "gesture",
+      "method": "twfinch",
+      "videos": 7,
+      "frames": 9901,
+      "mean_s_per_video": 0.04194005715128567,
+      "total_s": 0.29358040005899966
+    }
+  ]
+}

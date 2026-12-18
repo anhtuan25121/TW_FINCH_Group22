@@ -1,0 +1,227 @@
+import marimo
+
+__generated_with = "0.26.1"
+app = marimo.App(width="medium")
+
+
+@app.cell
+def _():
+    import sys
+    from pathlib import Path
+
+    import marimo as mo
+
+    ROOT = Path(mo.notebook_dir()).parent
+    sys.path.insert(0, str(ROOT))
+    import numpy as np
+    import pandas as pd
+
+    from src.experiments import (author_style_metrics, average_k, load_dataset, predict, reconcile,
+                                 remove_background, run_suite)
+    from src.metrics import aggregate, video_metrics
+    from src.paper_values import PAPER
+    from src.plots import bar_compare, timelines
+    from src.utils import SEEDS, save_csv, save_json
+
+    OUT = ROOT / "results" / "T07_yti"
+    BG = "-1"
+    return (BG, OUT, PAPER, SEEDS, aggregate, author_style_metrics, average_k, bar_compare, load_dataset,
+            mo, np, pd, predict, reconcile, remove_background, run_suite, save_csv, save_json, timelines,
+            video_metrics)
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    # T07 — Tái hiện Table 4: Inria YouTube Instructional Videos (YTI) và độ nhạy với background
+
+    Bài báo (trang 6–7): *"we follow previous works and remove a ratio (τ = 75%) of the background
+    frames from the video sequence"*. Ở trang 7: nếu giữ toàn bộ background thì MoF giảm 56.7 → 43.4.
+    Bài báo **không** nói rõ frame background nào bị loại, loại ở giai đoạn nào (trước khi phân cụm
+    hay chỉ khi đánh giá), cũng không định nghĩa F1. Vì vậy chúng tôi khai báo trước
+    (`docs/SPEC.md` §4, §7):
+
+    - **Giao thức A (chính)**: *trước khi phân cụm*, trong mỗi video loại ngẫu nhiên 75% frame
+      background (seed 42 + chỉ số video), giữ thứ tự thời gian rồi phân cụm trên chuỗi đã rút gọn.
+      ⚠️ **Bước lọc dùng nhãn GT (label-assisted)**: phương pháp không còn hoàn toàn không giám sát.
+    - **Giao thức B**: giữ toàn bộ background (đối chiếu với MoF 43.4).
+    - **Giao thức C (phương án thay thế)**: phân cụm trên toàn bộ frame, chỉ loại cùng các frame
+      background đó ở bước đánh giá.
+    - **F1** = F1 mức frame sau Hungarian, trung bình trên các lớp không phải background. Đây là định
+      nghĩa của chúng tôi, **không** được xem là trùng với cột F1 của Table 4.
+    - Background (`-1`) còn lại được tính là một lớp trong Hungarian, MoF và IoU. K chuẩn tính cả
+      background.
+    """)
+    return
+
+
+@app.cell
+def _(BG, average_k, load_dataset, np, pd, remove_background):
+    full = load_dataset("YTI")
+    filt = remove_background(full, 0.75, BG, 42)
+    K_FULL = average_k(full)
+    K_FILT = average_k(filt)
+
+    def _st(vs, name):
+        n = np.array([len(v["y"]) for v in vs])
+        return {"set": name, "videos": len(vs), "frames": int(n.sum()), "frames_mean": n.mean(),
+                "background_%": 100 * sum(int((v["y"] == BG).sum()) for v in vs) / n.sum()}
+
+    yti_stats = pd.DataFrame([_st(full, "all background (B)"), _st(filt, "75% bg removed (A)")])
+    yti_stats
+    return K_FILT, K_FULL, filt, full, yti_stats
+
+
+@app.cell
+def _(K_FILT, K_FULL, pd):
+    pd.DataFrame({"K_avg (A)": K_FILT, "K_avg (B)": K_FULL})
+    return
+
+
+@app.cell
+def _(BG, K_FILT, OUT, SEEDS, filt, run_suite):
+    CONF_A = (
+        [{"method": "equal_split", "k_mode": "avg"}]
+        + [{"method": "kmeans", "k_mode": "avg", "seed": s} for s in SEEDS]
+        + [{"method": "finch", "k_mode": "avg"},
+           {"method": "twfinch", "k_mode": "avg"},
+           {"method": "twfinch", "k_mode": "gt"},
+           {"method": "twfinch", "k_mode": "avg", "author": True},
+           {"method": "twfinch", "k_mode": "gt", "author": True}]
+    )
+    sum_a, pv_a = run_suite("T07", "YTI-A", filt, CONF_A, background=BG, out_dir=OUT, k_table=K_FILT,
+                            extra_config={"protocol": "A: 75% bg removed before clustering, filter seed 42"})
+    return pv_a, sum_a
+
+
+@app.cell
+def _(BG, K_FULL, OUT, full, run_suite):
+    CONF_B = [{"method": "equal_split", "k_mode": "avg"}, {"method": "kmeans", "k_mode": "avg", "seed": 42},
+              {"method": "finch", "k_mode": "avg"}, {"method": "twfinch", "k_mode": "avg"},
+              {"method": "twfinch", "k_mode": "gt"}, {"method": "twfinch", "k_mode": "avg", "author": True}]
+    sum_b, pv_b = run_suite("T07", "YTI-B", full, CONF_B, background=BG, out_dir=OUT, k_table=K_FULL,
+                            extra_config={"protocol": "B: all background kept"})
+    return pv_b, sum_b
+
+
+@app.cell
+def _(pd, sum_a, sum_b):
+    _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "f1", "iou", "iou_nobg", "nmi", "ari",
+             "runtime_total_s"]
+    yti_summary = pd.concat([pd.DataFrame(sum_a)[_cols].assign(protocol="A"),
+                             pd.DataFrame(sum_b)[_cols].assign(protocol="B")])
+    yti_summary.round(2)
+    return (yti_summary,)
+
+
+@app.cell
+def _(OUT, PAPER, pd, reconcile, save_csv, sum_a, sum_b):
+    _ra = [dict(r, protocol="A") for r in reconcile(sum_a, PAPER["YTI"], metrics=("f1", "mof"))]
+    _rb = [dict(r, protocol="B") for r in reconcile(sum_b, PAPER["YTI_allbg"], metrics=("mof",))]
+    recon_yti = _ra + _rb
+    save_csv(recon_yti, OUT / "T07_reconciliation.csv")
+    recon_df = pd.DataFrame(recon_yti)
+    recon_df.round(2)
+    return (recon_df,)
+
+
+@app.cell
+def _(bar_compare, recon_df):
+    _d = recon_df[(recon_df.metric == "mof") & recon_df.paper.notna() & ~recon_df.method.str.contains("author")].copy()
+    _d["method"] = _d["method"] + "/" + _d["k_mode"] + "/" + _d["protocol"]
+    fig_bar = bar_compare(_d, "MoF", "YTI — MoF: ours vs paper (Table 4, p.7)")
+    fig_bar
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Giao thức C và độ nhạy theo seed lọc
+
+    Giao thức C dùng nhãn TW-FINCH đã phân cụm trên **toàn bộ** frame (giao thức B), chỉ đánh giá trên
+    các frame mà giao thức A giữ lại. Tiếp theo, chúng tôi lặp giao thức A với 5 seed lọc khác nhau để
+    đo mức biến động do chọn ngẫu nhiên frame background.
+    """)
+    return
+
+
+@app.cell
+def _(BG, K_FILT, K_FULL, OUT, SEEDS, aggregate, filt, full, np, pd, predict, remove_background,
+      save_json, video_metrics):
+    _rows_c = []
+    for _v, _f in zip(full, filt):
+        _lab = predict("twfinch", _v["X"], K_FULL[_v["activity"]])[0]
+        _rows_c.append(video_metrics(_v["y"][_f["keep"]], _lab[_f["keep"]], background=BG))
+    proto_c = {k: 100 * v for k, v in aggregate(_rows_c).items() if k not in ("n_videos", "n_frames")}
+    _sens = []
+    for _s in SEEDS:
+        _fs = remove_background(full, 0.75, BG, _s)
+        _kt = {a: k for a, k in K_FILT.items()}
+        _r = [video_metrics(v["y"], predict("twfinch", v["X"], _kt[v["activity"]])[0], background=BG) for v in _fs]
+        _a = aggregate(_r)
+        _sens.append({"filter_seed": _s, "mof": 100 * _a["mof"], "f1": 100 * _a["f1"], "iou": 100 * _a["iou"]})
+    sens_df = pd.DataFrame(_sens)
+    save_json({"protocol_C_twfinch_avg": proto_c, "filter_seed_sensitivity": _sens,
+               "filter_seed_mof_mean": float(sens_df.mof.mean()), "filter_seed_mof_sd": float(sens_df.mof.std(ddof=0))},
+              OUT / "T07_protocolC_and_seeds.json")
+    pd.DataFrame([proto_c]).round(2)
+    return proto_c, sens_df
+
+
+@app.cell
+def _(sens_df):
+    sens_df.round(3)
+    return
+
+
+@app.cell
+def _(K_FILT, OUT, author_style_metrics, filt, np, pd, predict, save_json):
+    _as = [author_style_metrics(v["y"], predict("twfinch", v["X"], K_FILT[v["activity"]])[0], K_FILT[v["activity"]])
+           for v in filt]
+    author_style = {k: 100 * float(np.mean([d[k] for d in _as])) for k in ("mof_a", "f1_a", "iou_a")}
+    save_json(author_style, OUT / "T07_author_style_metrics.json")
+    pd.DataFrame([author_style]).round(2)
+    return (author_style,)
+
+
+@app.cell
+def _(BG, K_FILT, OUT, filt, predict, pv_a, timelines):
+    import pandas as _pd
+
+    _tw = _pd.DataFrame(pv_a["T07-YTI-A-twfinch-avg"]).set_index("video")
+    _vid = "changing_tire_0023" if "changing_tire_0023" in _tw.index else _tw.index[0]
+    _v = {v["video"]: v for v in filt}[_vid]
+    _k = K_FILT[_v["activity"]]
+    _p = {m: predict(m, _v["X"], _k, 42)[0] for m in ("equal_split", "kmeans", "finch", "twfinch")}
+    fig_tl = timelines(_v["y"], _p, title=f"YTI {_vid} (giao thức A, K={_k}); xám = background", background=BG)
+    fig_tl.savefig(OUT / f"timeline_{_vid}.png", dpi=150)
+    fig_tl
+    return
+
+
+@app.cell
+def _(author_style, mo, proto_c, recon_df, sens_df):
+    def _g(m, k, met, p):
+        r = recon_df[(recon_df.method == m) & (recon_df.k_mode == k) & (recon_df.metric == met) & (recon_df.protocol == p)]
+        return float(r.ours.iloc[0])
+
+    mo.md(f"""
+    ## Diễn giải
+
+    - Giao thức A: TW-FINCH (K chuẩn) có MoF **{_g('twfinch','avg','mof','A'):.1f}** (bài báo 56.7) và F1 của chúng tôi
+      {_g('twfinch','avg','f1','A'):.1f} (bài báo 48.2, **định nghĩa khác/không xác minh**). K = gt/video:
+      MoF {_g('twfinch','gt','mof','A'):.1f} (bài báo 58.6). FINCH: {_g('finch','avg','mof','A'):.1f} (bài báo 44.8).
+    - Giao thức B (toàn bộ background): MoF {_g('twfinch','avg','mof','B'):.1f} (bài báo 43.4). Giao thức C: MoF {proto_c['mof']:.1f}.
+      Giao thức A và C cho MoF gần nhau, nên giai đoạn lọc ít ảnh hưởng ở đây. Chênh lệch lớn nằm giữa A và B
+      (có chấm điểm frame background hay không).
+    - Seed lọc: MoF dao động {sens_df.mof.min():.2f}–{sens_df.mof.max():.2f} (độ lệch chuẩn {sens_df.mof.std(ddof=0):.2f}).
+    - Nếu dùng định nghĩa của driver tác giả (F1 macro của sklearn trên mọi nhãn kể cả background, MoF
+      trung bình theo video, IoU = tổng Jaccard/K): F1 {author_style['f1_a']:.1f}, MoF {author_style['mof_a']:.1f},
+      IoU {author_style['iou_a']:.1f}. Đây chỉ là đối chiếu, không phải metric chính.
+    """)
+    return
+
+
+if __name__ == "__main__":
+    app.run()

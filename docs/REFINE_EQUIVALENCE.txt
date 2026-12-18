@@ -1,0 +1,6 @@
+Real-data equivalence of incremental vs frozen Algorithm 2 (2026-12-18):
+- HE first 300 videos, alpha=1, K=3
+- HE first 15 videos, alpha=0, K=3 (singleton fallback because of the zero frame)
+- YTI all 149 videos, alpha=1, K=8
+- Gesture 7 sequences, alpha=1, K=5
+Result: 0 mismatching label vectors out of 471 (exact array equality). Runtime 684 s (dominated by the frozen O(N^3) loop).

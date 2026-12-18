@@ -1,0 +1,21 @@
+method,k_mode,metric,ours,ours_sd,n_runs,paper,abs_gap,rel_gap_pct,note,protocol
+equal_split,avg,f1,50.08305009492386,0.0,1,27.8,22.283050094923862,80.15485645656065,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+equal_split,avg,mof,50.236755336291736,0.0,1,30.2,20.036755336291737,66.34687197447596,,A
+kmeans,avg,f1,51.89786467341103,0.4188415971552471,5,29.4,22.49786467341103,76.52334922928922,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+kmeans,avg,mof,54.5836328928775,0.22707705031281183,5,38.5,16.083632892877503,41.77566985162988,,A
+finch,avg,f1,47.74831948973983,0.0,1,35.4,12.34831948973983,34.88225844559274,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+finch,avg,mof,55.07102660088752,0.0,1,44.8,10.271026600887524,22.926398662695366,,A
+twfinch,avg,f1,53.59944599441748,0.0,1,48.2,5.399445994417476,11.202170112899328,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+twfinch,avg,mof,57.77821850906116,0.0,1,56.7,1.0782185090611591,1.901619945434143,,A
+twfinch,gt,f1,54.016896784036796,0.0,1,51.9,2.116896784036797,4.078799198529474,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+twfinch,gt,mof,59.2185834345638,0.0,1,58.6,0.6185834345637957,1.0556031306549414,,A
+twfinch_author,avg,f1,53.59944599441748,0.0,1,48.2,5.399445994417476,11.202170112899328,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+twfinch_author,avg,mof,57.77821850906116,0.0,1,56.7,1.0782185090611591,1.901619945434143,,A
+twfinch_author,gt,f1,54.016896784036796,0.0,1,51.9,2.116896784036797,4.078799198529474,"F1 definition not given in paper (ours: frame-level, foreground classes)",A
+twfinch_author,gt,mof,59.2185834345638,0.0,1,58.6,0.6185834345637957,1.0556031306549414,,A
+equal_split,avg,mof,36.27198794398108,0.0,1,,,,no published value,B
+kmeans,avg,mof,39.934263517551386,0.0,1,,,,no published value,B
+finch,avg,mof,43.57445371164289,0.0,1,,,,no published value,B
+twfinch,avg,mof,42.46498817782628,0.0,1,43.4,0.9350118221737205,2.1544051202159458,,B
+twfinch,gt,mof,42.79367059006937,0.0,1,,,,no published value,B
+twfinch_author,avg,mof,42.26751890248656,0.0,1,43.4,1.1324810975134412,2.6094034504918002,,B

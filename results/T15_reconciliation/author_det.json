@@ -1,0 +1,35 @@
+{
+ "a3": {
+  "author_repeat_identical_level1": true,
+  "author_float32_equals_float64_level1": true,
+  "author_level1_k_f64/f32": [
+   417,
+   417
+  ],
+  "ours_level1_k": 405,
+  "ours_float32_input_level1_k": 405,
+  "ours_f32_level1_equals_author_f32": false
+ },
+ "b1": {
+  "author_repeat_identical_level1": true,
+  "author_float32_equals_float64_level1": true,
+  "author_level1_k_f64/f32": [
+   221,
+   221
+  ],
+  "ours_level1_k": 212,
+  "ours_float32_input_level1_k": 212,
+  "ours_f32_level1_equals_author_f32": false
+ },
+ "b3": {
+  "author_repeat_identical_level1": true,
+  "author_float32_equals_float64_level1": true,
+  "author_level1_k_f64/f32": [
+   401,
+   401
+  ],
+  "ours_level1_k": 410,
+  "ours_float32_input_level1_k": 410,
+  "ours_f32_level1_equals_author_f32": false
+ }
+}

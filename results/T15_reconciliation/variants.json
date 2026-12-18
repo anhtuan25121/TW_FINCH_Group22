@@ -1,0 +1,317 @@
+{
+ "Hollywood_extended/0910.all": {
+  "author_k": 132,
+  "cosine|t": [
+   131,
+   false
+  ],
+  "cosine|t+1": [
+   131,
+   false
+  ],
+  "cosine|t_plus_eps": [
+   131,
+   false
+  ],
+  "euclid_raw|t": [
+   132,
+   false
+  ],
+  "euclid_raw|t+1": [
+   132,
+   false
+  ],
+  "euclid_raw|t_plus_eps": [
+   132,
+   false
+  ],
+  "sqeuclid_raw|t": [
+   132,
+   false
+  ],
+  "sqeuclid_raw|t+1": [
+   132,
+   false
+  ],
+  "sqeuclid_raw|t_plus_eps": [
+   132,
+   false
+  ],
+  "euclid_l2norm|t": [
+   131,
+   false
+  ],
+  "euclid_l2norm|t+1": [
+   131,
+   false
+  ],
+  "euclid_l2norm|t_plus_eps": [
+   131,
+   false
+  ],
+  "cityblock_raw|t": [
+   135,
+   false
+  ],
+  "cityblock_raw|t+1": [
+   135,
+   false
+  ],
+  "cityblock_raw|t_plus_eps": [
+   135,
+   false
+  ]
+ },
+ "gesture/a3": {
+  "author_k": 417,
+  "cosine|t": [
+   405,
+   false
+  ],
+  "cosine|t+1": [
+   406,
+   false
+  ],
+  "cosine|t_plus_eps": [
+   405,
+   false
+  ],
+  "euclid_raw|t": [
+   404,
+   false
+  ],
+  "euclid_raw|t+1": [
+   404,
+   false
+  ],
+  "euclid_raw|t_plus_eps": [
+   404,
+   false
+  ],
+  "sqeuclid_raw|t": [
+   403,
+   false
+  ],
+  "sqeuclid_raw|t+1": [
+   405,
+   false
+  ],
+  "sqeuclid_raw|t_plus_eps": [
+   403,
+   false
+  ],
+  "euclid_l2norm|t": [
+   405,
+   false
+  ],
+  "euclid_l2norm|t+1": [
+   404,
+   false
+  ],
+  "euclid_l2norm|t_plus_eps": [
+   405,
+   false
+  ],
+  "cityblock_raw|t": [
+   406,
+   false
+  ],
+  "cityblock_raw|t+1": [
+   406,
+   false
+  ],
+  "cityblock_raw|t_plus_eps": [
+   406,
+   false
+  ]
+ },
+ "gesture/b1": {
+  "author_k": 221,
+  "cosine|t": [
+   212,
+   false
+  ],
+  "cosine|t+1": [
+   212,
+   false
+  ],
+  "cosine|t_plus_eps": [
+   212,
+   false
+  ],
+  "euclid_raw|t": [
+   217,
+   false
+  ],
+  "euclid_raw|t+1": [
+   217,
+   false
+  ],
+  "euclid_raw|t_plus_eps": [
+   217,
+   false
+  ],
+  "sqeuclid_raw|t": [
+   217,
+   false
+  ],
+  "sqeuclid_raw|t+1": [
+   217,
+   false
+  ],
+  "sqeuclid_raw|t_plus_eps": [
+   217,
+   false
+  ],
+  "euclid_l2norm|t": [
+   212,
+   false
+  ],
+  "euclid_l2norm|t+1": [
+   212,
+   false
+  ],
+  "euclid_l2norm|t_plus_eps": [
+   212,
+   false
+  ],
+  "cityblock_raw|t": [
+   213,
+   false
+  ],
+  "cityblock_raw|t+1": [
+   212,
+   false
+  ],
+  "cityblock_raw|t_plus_eps": [
+   213,
+   false
+  ]
+ },
+ "gesture/b3": {
+  "author_k": 401,
+  "cosine|t": [
+   410,
+   false
+  ],
+  "cosine|t+1": [
+   408,
+   false
+  ],
+  "cosine|t_plus_eps": [
+   410,
+   false
+  ],
+  "euclid_raw|t": [
+   404,
+   false
+  ],
+  "euclid_raw|t+1": [
+   405,
+   false
+  ],
+  "euclid_raw|t_plus_eps": [
+   404,
+   false
+  ],
+  "sqeuclid_raw|t": [
+   405,
+   false
+  ],
+  "sqeuclid_raw|t+1": [
+   405,
+   false
+  ],
+  "sqeuclid_raw|t_plus_eps": [
+   405,
+   false
+  ],
+  "euclid_l2norm|t": [
+   408,
+   false
+  ],
+  "euclid_l2norm|t+1": [
+   410,
+   false
+  ],
+  "euclid_l2norm|t_plus_eps": [
+   408,
+   false
+  ],
+  "cityblock_raw|t": [
+   411,
+   false
+  ],
+  "cityblock_raw|t+1": [
+   410,
+   false
+  ],
+  "cityblock_raw|t_plus_eps": [
+   411,
+   false
+  ]
+ },
+ "gesture/a1": {
+  "author_k": 529,
+  "cosine|t": [
+   530,
+   false
+  ],
+  "cosine|t+1": [
+   524,
+   false
+  ],
+  "cosine|t_plus_eps": [
+   530,
+   false
+  ],
+  "euclid_raw|t": [
+   527,
+   false
+  ],
+  "euclid_raw|t+1": [
+   529,
+   false
+  ],
+  "euclid_raw|t_plus_eps": [
+   527,
+   false
+  ],
+  "sqeuclid_raw|t": [
+   526,
+   false
+  ],
+  "sqeuclid_raw|t+1": [
+   524,
+   false
+  ],
+  "sqeuclid_raw|t_plus_eps": [
+   526,
+   false
+  ],
+  "euclid_l2norm|t": [
+   530,
+   false
+  ],
+  "euclid_l2norm|t+1": [
+   531,
+   false
+  ],
+  "euclid_l2norm|t_plus_eps": [
+   530,
+   false
+  ],
+  "cityblock_raw|t": [
+   524,
+   false
+  ],
+  "cityblock_raw|t+1": [
+   525,
+   false
+  ],
+  "cityblock_raw|t_plus_eps": [
+   524,
+   false
+  ]
+ }
+}

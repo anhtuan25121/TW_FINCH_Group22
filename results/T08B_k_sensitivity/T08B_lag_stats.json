@@ -1,0 +1,66 @@
+[
+  {
+    "dataset": "HE (150 video \u0111\u1ea7u)",
+    "alpha": 0,
+    "edges": 228857,
+    "frac_lag1": 0.4990496248749219,
+    "frac_lag_le5": 0.5046775934317063,
+    "median_lag": 2.0
+  },
+  {
+    "dataset": "HE (150 video \u0111\u1ea7u)",
+    "alpha": 0.5,
+    "edges": 114514,
+    "frac_lag1": 0.9983844770071781,
+    "frac_lag_le5": 0.9999825348865641,
+    "median_lag": 1.0
+  },
+  {
+    "dataset": "HE (150 video \u0111\u1ea7u)",
+    "alpha": 1,
+    "edges": 114514,
+    "frac_lag1": 0.9984456049042039,
+    "frac_lag_le5": 0.9999825348865641,
+    "median_lag": 1.0
+  },
+  {
+    "dataset": "HE (150 video \u0111\u1ea7u)",
+    "alpha": 2,
+    "edges": 114514,
+    "frac_lag1": 0.9984543374609218,
+    "frac_lag_le5": 0.9999825348865641,
+    "median_lag": 1.0
+  },
+  {
+    "dataset": "YTI-A",
+    "alpha": 0,
+    "edges": 40341,
+    "frac_lag1": 0.9384745048461862,
+    "frac_lag_le5": 0.9638581096155276,
+    "median_lag": 1.0
+  },
+  {
+    "dataset": "YTI-A",
+    "alpha": 0.5,
+    "edges": 40338,
+    "frac_lag1": 0.997793643710645,
+    "frac_lag_le5": 0.9997025137587386,
+    "median_lag": 1.0
+  },
+  {
+    "dataset": "YTI-A",
+    "alpha": 1,
+    "edges": 40338,
+    "frac_lag1": 0.9997273042788438,
+    "frac_lag_le5": 0.9999504189597898,
+    "median_lag": 1.0
+  },
+  {
+    "dataset": "YTI-A",
+    "alpha": 2,
+    "edges": 40338,
+    "frac_lag1": 0.9999504189597898,
+    "frac_lag_le5": 1.0,
+    "median_lag": 1.0
+  }
+]

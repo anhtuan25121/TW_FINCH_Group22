@@ -1,0 +1,74 @@
+{
+ "Hollywood_extended/0910.all": {
+  "n": 471,
+  "rows_with_exact_ties": 7,
+  "rows_with_ties_rel1e-12": 7,
+  "argmin_first": {
+   "clusters": 131,
+   "equals_author_level1": false
+  },
+  "argmin_last": {
+   "clusters": 131,
+   "equals_author_level1": false
+  },
+  "author_level1_clusters": 132,
+  "float32_cast_argmin_first": {
+   "clusters": 131,
+   "equals_author_level1": false
+  }
+ },
+ "gesture/a3": {
+  "n": 1834,
+  "rows_with_exact_ties": 0,
+  "rows_with_ties_rel1e-12": 0,
+  "argmin_first": {
+   "clusters": 405,
+   "equals_author_level1": false
+  },
+  "argmin_last": {
+   "clusters": 405,
+   "equals_author_level1": false
+  },
+  "author_level1_clusters": 417,
+  "float32_cast_argmin_first": {
+   "clusters": 405,
+   "equals_author_level1": false
+  }
+ },
+ "gesture/b1": {
+  "n": 1073,
+  "rows_with_exact_ties": 0,
+  "rows_with_ties_rel1e-12": 0,
+  "argmin_first": {
+   "clusters": 212,
+   "equals_author_level1": false
+  },
+  "argmin_last": {
+   "clusters": 212,
+   "equals_author_level1": false
+  },
+  "author_level1_clusters": 221,
+  "float32_cast_argmin_first": {
+   "clusters": 212,
+   "equals_author_level1": false
+  }
+ },
+ "gesture/b3": {
+  "n": 1424,
+  "rows_with_exact_ties": 0,
+  "rows_with_ties_rel1e-12": 0,
+  "argmin_first": {
+   "clusters": 410,
+   "equals_author_level1": false
+  },
+  "argmin_last": {
+   "clusters": 410,
+   "equals_author_level1": false
+  },
+  "author_level1_clusters": 401,
+  "float32_cast_argmin_first": {
+   "clusters": 410,
+   "equals_author_level1": false
+  }
+ }
+}

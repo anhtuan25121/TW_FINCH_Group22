@@ -1,0 +1,1074 @@
+{
+ "uploaded_files_scanned": 148,
+ "uploaded_findings": [
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112526-nr3iow3e\\run-nr3iow3e.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112904-xh80oq85\\run-xh80oq85.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112605-1yyckm9b\\run-1yyckm9b.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112757-5vfd3jl9\\run-5vfd3jl9.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113031-b5domola\\run-b5domola.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113103-1pkumo34\\run-1pkumo34.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112932-y96m43r3\\run-y96m43r3.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112959-95r8p6ks\\run-95r8p6ks.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110841-bjzxmgrj\\run-bjzxmgrj.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111649-y8b5cwo7\\run-y8b5cwo7.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111209-4dban2ii\\run-4dban2ii.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111632-v6jyx3t4\\run-v6jyx3t4.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111722-xbjox0jp\\run-xbjox0jp.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111700-8nojy274\\run-8nojy274.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111711-f461iu3n\\run-f461iu3n.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111733-cuy2lbph\\run-cuy2lbph.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112235-r3r72qvt\\run-r3r72qvt.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112200-1gaa3pdn\\run-1gaa3pdn.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112336-3age7xlw\\run-3age7xlw.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112257-zu05l649\\run-zu05l649.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112319-kcdnrwgj\\run-kcdnrwgj.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123330-wuj8bodj\\run-wuj8bodj.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123220-9njvx65v\\run-9njvx65v.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123243-ur9ijvht\\run-ur9ijvht.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123339-0vk4ror6\\run-0vk4ror6.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123354-oifmsxag\\run-oifmsxag.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123402-euawbiov\\run-euawbiov.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113633-v00prz2g\\run-v00prz2g.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113603-l37acu7n\\run-l37acu7n.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113730-ax31lylj\\run-ax31lylj.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113828-n99pnzsc\\run-n99pnzsc.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113758-dctjiifd\\run-dctjiifd.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113926-jxqvuxgu\\run-jxqvuxgu.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113856-m0q3ahr5\\run-m0q3ahr5.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113954-ja0xw8hj\\run-ja0xw8hj.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114052-l63hy8sc\\run-l63hy8sc.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113412-7jzj20mn\\run-7jzj20mn.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113354-64vph5me\\run-64vph5me.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113440-bk4pged8\\run-bk4pged8.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113423-jtznrtmv\\run-jtznrtmv.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113508-gjnq1mx9\\run-gjnq1mx9.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113536-1mqh5bkz\\run-1mqh5bkz.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113518-xkigeq3a\\run-xkigeq3a.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113324-ivge3j8t\\run-ivge3j8t.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113312-z2rbd4lq\\run-z2rbd4lq.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113252-e69c6ail\\run-e69c6ail.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110819-ifkegukj\\run-ifkegukj.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-b9pvripm\\run-b9pvripm.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110822-ppb46bcl\\run-ppb46bcl.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-4etf4n1p\\run-4etf4n1p.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-nv8lyz7d\\run-nv8lyz7d.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-q2nghas5\\run-q2nghas5.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110827-b12muwgs\\run-b12muwgs.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110827-yg81j83w\\run-yg81j83w.wandb",
+   "pattern": "uuid",
+   "context": "[redacted]",
+   "benign_per_run_uuid": true
+  }
+ ],
+ "uploaded_non_benign_findings": 0,
+ "local_only_files_scanned": 148,
+ "local_only_findings": [
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112526-nr3iow3e\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112526-nr3iow3e\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113131-ztscjrfi\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113131-ztscjrfi\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112904-xh80oq85\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112904-xh80oq85\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112605-1yyckm9b\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112605-1yyckm9b\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112642-xci8iphw\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112642-xci8iphw\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112720-lvmo0wtc\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112720-lvmo0wtc\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112757-5vfd3jl9\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112757-5vfd3jl9\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112835-39ym6fdi\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112835-39ym6fdi\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113031-b5domola\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113031-b5domola\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113103-1pkumo34\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113103-1pkumo34\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112932-y96m43r3\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112932-y96m43r3\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112959-95r8p6ks\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112959-95r8p6ks\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110841-bjzxmgrj\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110841-bjzxmgrj\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111649-y8b5cwo7\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111649-y8b5cwo7\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111034-x8j5or8z\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111034-x8j5or8z\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111209-4dban2ii\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111209-4dban2ii\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111337-bme1w8nq\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111337-bme1w8nq\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111504-43vd0x7n\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111504-43vd0x7n\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111632-v6jyx3t4\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111632-v6jyx3t4\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111722-xbjox0jp\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111722-xbjox0jp\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111733-0h7w16e6\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111733-0h7w16e6\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111700-8nojy274\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111700-8nojy274\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111711-f461iu3n\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111711-f461iu3n\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111733-cuy2lbph\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_111733-cuy2lbph\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112235-r3r72qvt\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112235-r3r72qvt\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112200-1gaa3pdn\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112200-1gaa3pdn\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112336-3age7xlw\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112336-3age7xlw\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112257-zu05l649\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112257-zu05l649\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112319-kcdnrwgj\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_112319-kcdnrwgj\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123330-wuj8bodj\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123330-wuj8bodj\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123156-ysswklgn\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123156-ysswklgn\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123220-9njvx65v\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123220-9njvx65v\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123243-ur9ijvht\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123243-ur9ijvht\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123305-wh7lrpmm\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123305-wh7lrpmm\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123414-jf2k5101\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123414-jf2k5101\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123339-0vk4ror6\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123339-0vk4ror6\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123346-zx6zgz0v\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123346-zx6zgz0v\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123354-oifmsxag\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123354-oifmsxag\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123402-euawbiov\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_123402-euawbiov\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113633-v00prz2g\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113633-v00prz2g\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113603-l37acu7n\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113603-l37acu7n\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113730-ax31lylj\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113730-ax31lylj\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113701-2cida5zz\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113701-2cida5zz\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113828-n99pnzsc\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113828-n99pnzsc\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113758-dctjiifd\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113758-dctjiifd\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113926-jxqvuxgu\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113926-jxqvuxgu\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113856-m0q3ahr5\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113856-m0q3ahr5\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114024-ipwjwiib\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114024-ipwjwiib\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113954-ja0xw8hj\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113954-ja0xw8hj\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114121-ugl1pqi7\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114121-ugl1pqi7\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114052-l63hy8sc\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_114052-l63hy8sc\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113412-7jzj20mn\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113412-7jzj20mn\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113354-64vph5me\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113354-64vph5me\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113440-bk4pged8\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113440-bk4pged8\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113423-jtznrtmv\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113423-jtznrtmv\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113508-gjnq1mx9\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113508-gjnq1mx9\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113450-4dshdq5f\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113450-4dshdq5f\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113536-1mqh5bkz\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113536-1mqh5bkz\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113518-xkigeq3a\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113518-xkigeq3a\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113343-77rwz7bt\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113343-77rwz7bt\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113324-ivge3j8t\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113324-ivge3j8t\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113312-z2rbd4lq\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113312-z2rbd4lq\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113252-e69c6ail\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_113252-e69c6ail\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110819-ifkegukj\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110819-ifkegukj\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-b9pvripm\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-b9pvripm\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110822-ppb46bcl\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110822-ppb46bcl\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-4etf4n1p\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-4etf4n1p\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-nv8lyz7d\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-nv8lyz7d\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-q2nghas5\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110823-q2nghas5\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-eku93z82\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-eku93z82\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110827-b12muwgs\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110827-b12muwgs\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-jv05tt1o\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110824-jv05tt1o\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110827-yg81j83w\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110827-yg81j83w\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110828-w6u3d2uc\\logs\\debug.log",
+   "pattern": "windows_path",
+   "context": "[redacted]"
+  },
+  {
+   "file": "logs\\wandb\\offline-run-20261218_110828-w6u3d2uc\\logs\\debug.log",
+   "pattern": "project_path",
+   "context": "[redacted]"
+  }
+ ],
+ "note": "local-only = run-dir logs/*.log; `wandb sync` uploads run-*.wandb and files/*, not logs/. Still not to be published."
+}

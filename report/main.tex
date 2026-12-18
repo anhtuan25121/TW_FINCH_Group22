@@ -1,0 +1,416 @@
+% Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,algorithm,algpseudocode,url}
+\usepackage{newunicodechar}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{⌈}{\ensuremath{\lceil}}
+\newunicodechar{⌉}{\ensuremath{\rceil}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\graphicspath{{figures/}}
+\begin{document}
+\title{Tái lập TW-FINCH: phân cụm phân cấp có trọng số thời gian cho phân đoạn hành động không giám sát}
+\author{\IEEEauthorblockN{Nguyễn Hồng Phúc (22127333)}\IEEEauthorblockA{Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM} \and \IEEEauthorblockN{Nguyễn Anh Tuấn (19127615)}\IEEEauthorblockA{Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM}}
+\maketitle
+\begin{abstract}Phân đoạn hành động (action segmentation) gán cho mỗi frame của một video dài chưa cắt một nhãn hành động, chẳng hạn chuỗi "lấy cốc \ensuremath{\rightarrow} múc bột \ensuremath{\rightarrow} rót sữa \ensuremath{\rightarrow} khuấy" khi pha cà phê. Các phương pháp có giám sát cần nhãn mức frame rất tốn kém. TW-FINCH (Sarfraz và cộng sự, CVPR 2021) \cite{twfinch} đề xuất giải bài toán \emph{không cần huấn luyện}: mỗi video được biểu diễn bằng đồ thị láng giềng gần nhất thứ nhất (1-NN), trong đó khoảng cách cosine giữa hai frame được nhân với khoảng cách thời gian chuẩn hoá. Các thành phần liên thông được gộp đệ quy thành một phân cấp, rồi tinh chỉnh từng bước tới K hành động. Nhóm cài đặt lại thuật toán \textbf{chỉ từ bài báo}, khoá giao thức và băm mã trước khi chạy mã tác giả như hộp đen. Bản cài đặt độc lập cho phân hoạch \textbf{trùng hoàn toàn} với mã tác giả trên 936/937 video Hollywood Extended (HE). Trên HE (Table 7), TW-FINCH đạt MoF 54.2\% và IoU 37.0\% (bài báo 55.0/35.0). Khi dùng định nghĩa metric của driver tác giả, các con số trở thành 55.2/35.1. Với TW-FINCH trên HE, sai lệch so với bài báo vì vậy chủ yếu đến từ cách tổng hợp metric chứ không từ thuật toán (nhóm chưa kiểm tra điều này cho các baseline). Trên YTI (Table 4) theo giao thức loại 75\% background trước khi phân cụm, MoF là 57.8\% (bài báo 56.7). Giữ toàn bộ background cho 42.5\% (bài báo 43.4). Ablation số mũ thời gian α cho thấy trọng số thời gian cải thiện MoF trên YTI-A (α=0: 55.1\%, α=1: 57.8\%, α=0.5: 58.8\%) và trên HE (α=0: 53.0\%, α=1: 54.2\%), nhưng trên HE khác biệt bị lẫn với hiệu ứng frame đặc trưng toàn 0. Nhóm còn chỉ ra α=0 tương đương FINCH khi không có hoà. Trên tập mới UCI Gesture Phase Segmentation, TW-FINCH (39.8\%) thua K-Means (44.2\%), vì các pha cử chỉ lặp lại nhiều lần, trái với giả định mỗi hành động là một khối thời gian liền.\end{abstract}
+\begin{IEEEkeywords}phân đoạn hành động, phân cụm phân cấp, đồ thị 1-NN, trọng số thời gian, FINCH, tái lập thực nghiệm\end{IEEEkeywords}
+\section{Giới thiệu}
+Hãy hình dung một video 1 phút quay cảnh một người pha cà phê sữa trong bếp. Hệ thống hiểu video cần biết frame nào là "lấy cốc", frame nào là "múc bột", "rót sữa" hay "khuấy", và frame nào không thuộc hành động nào (background). Đây là bài toán \textbf{phân đoạn hành động theo thời gian} (temporal action segmentation). Nó khó hơn nhận dạng hành động trên clip đã cắt sẵn, vì video dài, chưa cắt, chứa nhiều đoạn background, và mỗi người thực hiện các bước với độ dài và thứ tự khác nhau \cite{twfinch}. Ví dụ thật trong dữ liệu của nhóm: video HE \texttt{0993.all} có 1203 frame, chỉ gồm hai nhãn (background và một hành động trong phim), còn video YTI \texttt{changing\_tire\_0023} (thay lốp xe) có khoảng 9 bước xen kẽ background.
+
+Hướng có giám sát cần nhãn mức frame rất tốn công. Hướng giám sát yếu cần transcript (danh sách và thứ tự hành động), ví dụ CDFL \cite{cdfl}. Hướng không giám sát trước đây như Mallow \cite{mallow} và CTE \cite{cte} vẫn phải \emph{huấn luyện} trên video của cùng activity, rồi giải mã bằng mô hình thứ tự (Mallows, GMM + Viterbi). Nhận định chính của TW-FINCH \cite{twfinch} là: nếu đặc trưng frame đủ tốt, ranh giới hành động có thể tìm bằng \textbf{phân cụm thuần tuý} trên từng video, miễn là phép phân cụm tôn trọng tính liên tục thời gian.
+
+\subsection{Đóng góp của tác giả}
+\begin{itemize}\item \emph{Lý thuyết/khái niệm:} xem phân đoạn hành động là bài toán gom nhóm, và chỉ ra rằng đồ thị 1-NN với cạnh được điều biến bởi thời gian (Eq. 1--4 của \cite{twfinch}) đủ để tạo các cụm nhất quán cả về ngữ nghĩa lẫn thời gian, không cần ngưỡng hay cắt đồ thị.\item \emph{Kỹ thuật:} chuyển FINCH \cite{finch} thành TW-FINCH. Phân cấp tính lại trung bình đặc trưng \emph{và} trung bình thời gian của cụm ở mỗi mức (Algorithm 1). Thủ tục tinh chỉnh gộp đúng một cặp mỗi bước để đạt đúng K hành động (Algorithm 2). Phương pháp không cần huấn luyện.\item \emph{Thực nghiệm:} thiết lập các baseline không giám sát mạnh (Equal Split, K-Means, FINCH), rồi báo cáo kết quả trên 5 tập (Breakfast, YTI, 50Salads, MPII, HE). Bài báo tuyên bố TW-FINCH vượt các phương pháp không giám sát có huấn luyện, với thời gian chạy khoảng 0.16 s/video.\end{itemize}
+\subsection{Đóng góp của bản tái lập này}
+\begin{itemize}\item Cài đặt độc lập từ bài báo (src/model.py), có kiểm thử với bản brute-force trên đầu vào nhỏ, bản tính theo khối so với bản dày, và các trường hợp biên. Mã được băm và khoá (docs/FREEZE.md) trước khi xem mã tác giả.\item Đối chiếu hộp đen với mã tác giả trên cùng đầu vào. Phân hoạch trùng trên 936/937 video HE (K chuẩn), 937/937 (K = gt/video) và 149/149 video YTI. Các khác biệt còn lại được giải thích bằng sai số dấu phẩy động.\item Phát hiện và ghi lại các vấn đề giao thức không có trong bài báo: cột chỉ số frame lẫn trong đặc trưng HE, 849/937 video HE lệch độ dài nhãn, YTI chỉ có 149 video, driver Python của tác giả ở HEAD bị lỗi, và cách tính MoF/IoU/F1 của driver khác với cách hiểu thông thường.\item Ablation α tách riêng vai trò của trọng số thời gian, kèm lập luận α = 0 tương đương FINCH khi không có hoà. Thêm thực nghiệm chuyển giao sang dữ liệu khớp xương Kinect.\end{itemize}
+\section{Bối cảnh và các phương pháp tiền nhiệm}
+\textbf{FINCH (CVPR 2019)} \cite{finch}. Đây là tiền nhiệm trực tiếp. Mỗi mẫu được nối với láng giềng gần nhất thứ nhất (và với các mẫu cùng chung láng giềng đó). Thành phần liên thông của đồ thị cho một phân hoạch. Lặp lại trên tâm cụm cho ra một phân cấp nhỏ, gần như không tham số, với chi phí O(N log N) khi dùng tìm kiếm xấp xỉ. Hạn chế đối với video: FINCH coi các frame là tập hợp không thứ tự. Hai frame giống nhau ở đầu và cuối video sẽ bị gộp, dù về mặt hành động chúng có thể khác nhau. Phân đoạn vì thế bị vụn và sai thứ tự. TW-FINCH giữ nguyên bộ khung 1-NN + thành phần liên thông nhưng nhân khoảng cách với thời gian.
+
+\textbf{K-Means} \cite{kmeans}. Phân cụm trọng tâm, tối thiểu hoá tổng bình phương khoảng cách. Phương pháp nhanh nhưng cần K, phụ thuộc seed, và cũng bỏ qua thời gian. Bài báo cho thấy K-Means trên đặc trưng IDT \cite{idt} đã đạt mức tương đương các phương pháp có huấn luyện (Table 1 của \cite{twfinch}).
+
+\textbf{Mallow} \cite{mallow} và \textbf{CTE} \cite{cte}. Hai phương pháp không giám sát \emph{có huấn luyện}. Mallow xen kẽ giữa mô hình appearance phân biệt và mô hình thứ tự Mallows tổng quát. CTE học embedding có toạ độ thời gian tương đối từ nhãn giả của K-Means, rồi phân cụm lại và giải mã bằng GMM + Viterbi. Cả hai cần biết activity của video, huấn luyện trên toàn bộ video của activity, và tính Hungarian trên \emph{toàn activity} chứ không theo từng video. Đây là điểm khác giao thức mà bài báo đánh dấu "*" trong Table 3--4.
+
+\textbf{Phân cụm phổ} \cite{luxburg}. Cũng xây đồ thị láng giềng, nhưng phải giải bài toán cắt đồ thị qua phân rã trị riêng với chi phí tới O(N\ensuremath{^{3}}). TW-FINCH lấy thẳng thành phần liên thông của đồ thị 1-NN, không cần cắt.
+
+\textbf{Vì sao phân cụm là hướng hợp lý?} Table 1 của bài báo \cite{twfinch} cho thấy phân cụm thuần appearance (K-Means 42.7, FINCH 51.9 MoF trên Breakfast) đã ngang các phương pháp giám sát yếu và không giám sát có huấn luyện. Điều này không có nghĩa phân cụm giải quyết xong bài toán. Nó chỉ cho thấy đặc trưng IDT đủ phân biệt để các frame cùng hành động nằm gần nhau. Thứ còn thiếu là \emph{tính liên tục thời gian}: một hành động chiếm một khoảng liền mạch, trong khi phân cụm appearance coi các frame là tập hợp không thứ tự. TW-FINCH bổ sung đúng ràng buộc đó bằng một thừa số trong khoảng cách, thay vì thêm một mô hình thứ tự phải huấn luyện như Mallow và CTE. Cũng cần nhớ kết quả không giám sát được báo cáo theo ánh xạ Hungarian tối ưu, tức là kịch bản tốt nhất có thể, như bài báo trích lại từ \cite{cte}.
+
+\textbf{Đánh giá.} Vì nhãn cụm không có nghĩa cố định, kết quả được ánh xạ một-một sang nhãn GT bằng thuật toán Hungarian \cite{kuhn} rồi tính MoF, IoU, F1. Nhóm bổ sung NMI \cite{vinh} và ARI \cite{hubert} theo yêu cầu đồ án.
+
+\begin{table}[t]\centering\caption{So sánh các phương pháp theo mô tả của bài báo \cite{twfinch}. K của CTE và Mallow là số hành động tối đa của activity, và Hungarian tính trên toàn activity.}\label{tab:related}\scriptsize\begin{tabular}{lrrrr}\toprule Phương pháp & Huấn luyện & Mô hình thời gian & Tham số cần có & Hungarian \\ \midrule K-Means \cite{kmeans} & không & không & K & từng video \\
+FINCH \cite{finch} & không & không & K (Alg. 2) & từng video \\
+Mallow \cite{mallow} & có & mô hình thứ tự Mallows & K, activity & cả activity \\
+CTE \cite{cte} & có (embedding) & nhúng thời gian tương đối + GMM/Viterbi & K, activity & cả activity \\
+TW-FINCH \cite{twfinch} & không & trọng số G\_t trong đồ thị 1-NN & K (Alg. 2) & từng video \\ \bottomrule\end{tabular}\end{table}
+\section{Phương pháp TW-FINCH}
+\subsection{Ký hiệu}
+Một video có N frame $X = \{x_1, \ldots, x_N\}$, $x_i \in \mathbb{R}^d$, nhãn thời gian $t_i = i$. $\hat x_i = x_i / \|x_i\|$ là vector chuẩn hoá L2 (vector 0 giữ nguyên). $P_\ell$ là phân hoạch thứ ℓ, với $C_\ell$ cụm. Với cụm c, $\bar x_c$ và $\bar t_c$ là trung bình đặc trưng và trung bình thời gian của \textbf{các frame gốc} thuộc c. K là số hành động yêu cầu. Hình \ref{fig:pipeline} tóm tắt toàn bộ luồng xử lý.
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{pipeline.png}\caption{Luồng xử lý TW-FINCH do nhóm vẽ lại: đồ thị TW 1-NN, phân cấp bằng thành phần liên thông (Alg. 1), chọn mức và tinh chỉnh tới K (Alg. 2).}\label{fig:pipeline}\end{figure*}
+\subsection{Đồ thị có trọng số thời gian}
+Khoảng cách appearance (Eq. 1 của \cite{twfinch}) và khoảng cách thời gian (Eq. 2):
+
+\begin{equation}G_f(i,j) = 1 - \langle \hat x_i, \hat x_j \rangle,\qquad G_t(i,j) = \frac{|t_i - t_j|}{N}\quad (i \neq j)\label{eq:gf}\end{equation}
+Bài báo đặt giá trị đường chéo bằng 1. Nhóm loại trừ tự liên kết một cách tường minh, vì với đặc trưng có dấu (YTI có giá trị âm), $G_f$ nằm trong [0, 2] chứ không phải [0, 1] như bài báo nói, nên giá trị 1 trên đường chéo không bảo đảm loại được chính nó. Khoảng cách điều biến theo thời gian (Eq. 3):
+
+\begin{equation}W(i,j) = G_f(i,j)\cdot G_t(i,j)^{\alpha},\qquad \alpha = 1\ \mathrm{(bai\ bao)}\label{eq:w}\end{equation}
+Số mũ α do nhóm thêm vào để làm ablation. α = 1 là bài báo. Đồ thị 1-NN (Eq. 4) nối mỗi frame với frame có W nhỏ nhất. Theo nghĩa đen của Eq. 4, mọi giá trị hoà chính xác đều được nối:
+
+\begin{equation}G(i,j) = 1 \iff W(i,j) = \min_{j' \neq i} W(i,j'),\qquad G \leftarrow G \vee G^{\top}\label{eq:g}\end{equation}
+Các thành phần liên thông của G là các cụm của $P_1$. Không có ngưỡng nào. Nhận xét quan trọng: nhân với thời gian khiến hai frame kề nhau có W rất nhỏ ngay cả khi appearance khác nhiều, nên đồ thị ưu tiên các chuỗi liên tục thời gian. Tuy vậy thuật toán \textbf{không} buộc cụm phải liên tục: hai đoạn rời nhau vẫn có thể thuộc cùng một cụm.
+
+\subsection{Phân cấp (Algorithm 1) và tinh chỉnh (Algorithm 2)}
+Ở mỗi mức, mỗi cụm được thay bằng trung bình đặc trưng và trung bình thời gian của mọi frame gốc trong cụm:
+
+\begin{equation}\bar x_c = \frac{1}{|c|}\sum_{i \in c} x_i,\qquad \bar t_c = \frac{1}{|c|}\sum_{i \in c} t_i\label{eq:mean}\end{equation}
+Eq. (\ref{eq:gf})--(\ref{eq:g}) được áp dụng lại trên $(\bar x_c, \bar t_c)$. Thành phần liên thông thu được ánh xạ ngược về frame. Vì chia cho hằng số N không đổi argmin, cách chọn N ở các mức trên không ảnh hưởng kết quả (nhóm dùng số frame gốc).
+
+\begin{algorithm}[t]\caption{TW-FINCH (diễn đạt lại Alg. 1--2 của \cite{twfinch})}\begin{algorithmic}[1]\State $t \leftarrow (1,\ldots,N)$; $P_1$ \ensuremath{\leftarrow} TPLT của Eq. (\ref{eq:g}) trên (X, t); $S \leftarrow [P_1]$\State \textbf{while} $C_\ell \ge 2$ \textbf{do}\State   tính $\bar x_c, \bar t_c$ theo Eq. (\ref{eq:mean}); $P_M$ \ensuremath{\leftarrow} TPLT của Eq. (\ref{eq:g}) trên tâm\State   \textbf{if} $P_M$ có 1 cụm \textbf{then break} (không thêm)\State   $P_{\ell+1}$ \ensuremath{\leftarrow} ánh xạ $P_M$ về frame; thêm vào S\State $P$ \ensuremath{\leftarrow} mức trong S có số cụm nhỏ nhất \ensuremath{\geq} K (không có: mỗi frame một cụm)\State \textbf{while} số cụm của P > K \textbf{do}\State   tính lại tâm; trong các liên kết 1-NN chọn cặp (i, j) có W nhỏ nhất; gộp i, j\State \textbf{return} P (đúng K cụm)\end{algorithmic}\end{algorithm}
+\textbf{Mệnh đề 1 (dừng).} Với c \ensuremath{\geq} 2 nút, mọi nút đều có ít nhất một cạnh, nên mỗi thành phần có ít nhất 2 nút và $C_{\ell+1} \le \lfloor C_\ell/2 \rfloor$. Phân cấp vì thế có tối đa $\lceil \log_2 N \rceil$ mức. Ví dụ của bài báo (trang 4, video \ensuremath{\approx}800 frame: 254 \ensuremath{\rightarrow} 67 \ensuremath{\rightarrow} 20 \ensuremath{\rightarrow} 3) phù hợp với giới hạn này.
+
+\textbf{Mệnh đề 2 (α = 0 tương đương FINCH-cosine).} Khi α = 0, W chỉ còn là khoảng cách cosine. FINCH \cite{finch} thêm cạnh giữa i và j khi $\kappa_i = \kappa_j$. Nhưng i và j đã cùng nối tới $\kappa_i$, nên tập thành phần liên thông không đổi. Thủ tục trung bình và tinh chỉnh một cặp của hai phương pháp trùng nhau, nên khi \textbf{không có hoà}, TW-FINCH α = 0 cho cùng phân hoạch với FINCH (cosine). Với hoà, hai quy tắc khác nhau: Eq. 4 nối mọi giá trị min, còn FINCH của nhóm chọn chỉ số nhỏ nhất. Khẳng định này được kiểm chứng ở Mục V-E: trùng tuyệt đối trên YTI, nhưng không trùng trên HE vì frame đặc trưng toàn 0. Ablation α vì thế tách đóng góp của hệ số thời gian so với tiền nhiệm, với điều kiện không có hoà.
+
+\textbf{Cặp gộp ở Alg. 2.} Dòng 7 của Algorithm 2 trong bài báo nói giữ "một liên kết đối xứng có W nhỏ nhất". Cặp có W nhỏ nhất toàn cục luôn là một liên kết 1-NN, nên quy tắc tương đương với argmin W ngoài đường chéo. Hoà được phá theo cặp chỉ số nhỏ nhất.
+
+\textbf{Mệnh đề 3 (ý nghĩa của hệ số thời gian).} Với W = $G_f \cdot G_t^{\alpha}$ và frame $j$ cách $i$ một độ trễ $\Delta = |i-j|$, frame $j$ thắng frame kề $i+1$ (độ trễ 1) trong 1-NN của $i$ khi và chỉ khi $G_f(i,j) < G_f(i,i+1)/\Delta^{\alpha}$. Nói cách khác, một frame xa chỉ được nối khi nó giống $i$ hơn frame kề ít nhất $\Delta^{\alpha}$ lần. α = 0 bỏ ràng buộc này (chỉ còn appearance), còn α lớn buộc liên kết mang tính địa phương hơn. Mệnh đề suy ra trực tiếp từ định nghĩa. Nó giải thích vì sao trọng số thời gian giảm phân mảnh: nhiễu appearance cục bộ không đủ để phá một liên kết giữa hai frame kề.
+
+\subsection{Ví dụ tính tay}
+Xét 6 frame 2 chiều: f1 = (1, 0.1), f2 = (1, 0), f3 = (0.1, 1), f4 = (0, 1), f5 = (1, 0.05), f6 = (0.95, 0.1), với N = 6. Chẳng hạn $G_f(1,2) = 1 - 1/\sqrt{1.01}$ = 0.00496 và $G_t(1,2) = 1/6$, nên W(1,2) = 0.00083. Trong khi đó f1 và f6 gần như cùng hướng, $G_f(1,6)$ = 0.000014, nhưng cách nhau 5 frame nên W(1,6) = 0.000011. Hình \ref{fig:worked} cho toàn bộ ma trận W và láng giềng 1-NN của từng hàng. Thành phần liên thông cho $P_1$ có 2 cụm: \{f1,f2,f5,f6\}, \{f3,f4\}. Phân cấp đầy đủ có số cụm [2]. Nếu yêu cầu K = 2, Alg. 2 xuất phát từ mức nhỏ nhất \ensuremath{\geq} 2 và gộp lần lượt các cặp có W nhỏ nhất. Ví dụ này cho thấy trọng số thời gian có thể \emph{hoặc} kéo các frame xa về cùng cụm (khi appearance gần như trùng) \emph{hoặc} ưu tiên frame kề. Ví dụ được dùng trong test đơn vị cùng với một ví dụ 4 frame tính tay hoàn toàn.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{worked.png}\caption{Ma trận W của ví dụ 6 frame (Eq. (\ref{eq:w}), α = 1). Ô đỏ là láng giềng 1-NN của mỗi hàng (Eq. (\ref{eq:g})).}\label{fig:worked}\end{figure}
+\subsection{Độ phức tạp so với các tiền nhiệm}
+Bước tốn kém nhất là tính W cho N frame: $O(N^2 d)$ thời gian. Nhóm tính theo khối hàng (mặc định 1024 hàng), nên bộ nhớ chỉ là $O(bN)$ cộng O(N) cạnh thưa thay vì $O(N^2)$. Các mức sau có tối đa N/2, N/4, … nút, nên tổng chi phí vẫn là $O(N^2 d)$. Alg. 2 thêm $(C_\ell - K)$ lần tính $O(C_\ell^2 d)$, rất nhỏ vì $C_\ell$ thường chỉ vài chục. Không như FINCH, TW-FINCH không dùng được ANN trên đặc trưng thuần, vì W phụ thuộc cả thời gian. Bảng \ref{tab:complexity} tóm tắt so sánh.
+
+\begin{table}[t]\centering\caption{So sánh độ phức tạp (N frame, d chiều, K cụm, T vòng lặp).}\label{tab:complexity}\scriptsize\begin{tabular}{lrrr}\toprule Phương pháp & Thời gian & Bộ nhớ & Cần huấn luyện \\ \midrule TW-FINCH & O(N\ensuremath{^{2}}d) & O(bN) theo khối & không \\
+FINCH \cite{finch} & O(N log N) ANN / O(N\ensuremath{^{2}}d) exact & O(N) & không \\
+K-Means \cite{kmeans} & O(NKdT) & O(N + K)d & không \\
+Phổ \cite{luxburg} & O(N\ensuremath{^{3}}) dày & O(N\ensuremath{^{2}}) & không \\
+HAC liên kết & O(N\ensuremath{^{2}}) đến O(N\ensuremath{^{2}} log N) & O(N\ensuremath{^{2}}) & không \\
+CTE \cite{cte} / Mallow \cite{mallow} & huấn luyện + Viterbi & mô hình & có \\ \bottomrule\end{tabular}\end{table}
+\subsection{Kiểm thử và tính tất định}
+Bộ 212 kiểm thử tự động gồm: các tính chất của đồ thị 1-NN (giữ mọi hoà, bỏ tự thân, đối xứng hoá), tính bất biến của nhãn khi hoán vị tên cụm, tính giảm ít nhất một nửa số cụm theo từng mức, điều kiện dừng khi một mức chỉ còn một cụm, quy tắc chọn mức nhỏ nhất có số cụm không nhỏ hơn K, tính đơn điệu của Alg. 2, các trường hợp biên (N nhỏ, K lớn hơn số frame, mọi frame trùng nhau) và độ chính xác của các độ đo trên ví dụ tính tay. Mọi kết quả trong báo cáo được sinh lại từ mã đã khoá bằng một lệnh duy nhất, không dùng nguồn ngẫu nhiên ngoài K-Means (5 hạt giống) và bước loại 75\% nền ở giao thức A (hạt giống cố định theo chỉ số video), nên hai lần chạy cho cùng số liệu.
+
+Cần lưu ý giới hạn của các kiểm thử này: chúng chứng minh mã khớp với đặc tả đã khoá (SPEC) và với tính chất toán học của thuật toán, nhưng không chứng minh đặc tả khớp với bài báo ở mọi chi tiết mà bài báo không nêu rõ, chẳng hạn cách xử lý hoà và cách chọn K trung bình. Vì vậy phần đối chiếu với mã tác giả (chạy như hộp đen sau khi khoá) là bằng chứng độc lập duy nhất về tính đúng đắn của phân hoạch: trùng 936/937 video Hollywood Extended và 149/149 video YouTube Instructions, nhưng chỉ 4/7 chuỗi Gesture.
+
+Về chính sách chọn K: K trung bình được làm tròn nửa lên từ số nhãn phân biệt trung bình mỗi hoạt động (có tính nền), nên phụ thuộc vào cách đếm nhãn nền; còn K = gt dùng số nhãn thật của từng video và do đó là một cận trên có sử dụng nhãn kiểm tra. Hai chính sách này được ghi riêng trong mọi bảng kết quả để người đọc không so sánh nhầm một phương pháp có thông tin nhãn với một phương pháp không có. Cùng lý do đó, giao thức A (loại 75\% frame nền dựa trên nhãn) được gắn nhãn rõ là có hỗ trợ nhãn và được đối chiếu với giao thức B và C.
+
+\textbf{Khả năng tái lập số liệu.} Các tệp đặc trưng của tác giả có chiều dài lệch nhãn ở 849/937 video Hollywood Extended (từ \ensuremath{-}7 đến +11 frame); nhóm cắt cả hai về độ dài ngắn hơn và ghi lại quyết định này trong docs/DATA.md thay vì tự nội suy nhãn. Cột chỉ số frame đầu tiên của đặc trưng HE bị bỏ (65\ensuremath{\rightarrow}64 chiều). YouTube Instructions thiếu video repot\_0026 so với 150 video trong bài báo nên mọi số trên YTI tính trên 149 video. Những khác biệt dữ liệu nhỏ này có thể giải thích một phần chênh lệch tuyệt đối với bảng của bài báo, nhưng nhóm không thể tách riêng phần đóng góp của từng nguyên nhân, nên báo cáo chỉ nêu chúng như điều kiện đã biết chứ không dùng làm lời giải thích.
+
+\textbf{Chi phí tính toán thực tế.} Với N frame, bước đắt nhất là tích ma trận $N\times N$ cho $G_f$ ở mức 0; nhờ xử lý theo khối nên bộ nhớ đỉnh là $O(1024\cdot N)$ thay vì $O(N^2)$. Các mức sau chỉ tính trên số cụm, nhỏ hơn một nửa mức trước, nên tổng chi phí bị chi phối bởi mức đầu. Trên Hollywood Extended, thời gian trung bình đo được cho mỗi video chỉ cỡ 20 ms trên máy rảnh (bảng thời gian chạy ở Mục V). Do đó chi phí không phải là rào cản; độ chính xác của phân hoạch phụ thuộc nhiều hơn vào việc chọn α và K.
+
+\textbf{Phạm vi suy luận.} Mọi so sánh có ý nghĩa thống kê trong báo cáo đều dùng kiểm định Wilcoxon theo cặp trên từng video, vì các video của cùng một hoạt động không độc lập hoàn toàn nên p-value chỉ nên đọc như chỉ báo thô. Nhóm không hiệu chỉnh đa so sánh và không tinh chỉnh siêu tham số trên tập kiểm tra: α = 1, K trung bình và giao thức dữ liệu đều được khoá trong SPEC trước khi đo.
+
+\subsection{Chi tiết cài đặt}
+Ma trận W được tính theo khối 1024 hàng: $G_f$ là tích ma trận giữa khối đặc trưng đã chuẩn hoá và toàn bộ đặc trưng (BLAS), nhân với $|\Delta t|^{\alpha}/N^{\alpha}$, rồi đường chéo bị che bằng ∞, lấy giá trị nhỏ nhất mỗi hàng và mọi vị trí bằng giá trị đó theo so sánh \texttt{==} trên float64. Chỉ các cạnh 1-NN (O(N) cạnh) được giữ, và thành phần liên thông được lấy bằng SciPy. Nhãn cụm được đánh số theo frame nhỏ nhất của mỗi cụm nên toàn bộ thuật toán tất định, không dùng số ngẫu nhiên. Sai số làm tròn âm rất nhỏ của $G_f$ được kẹp về 0, nên hai frame gần như trùng appearance có thể hoà ở W = 0 và cùng được nối.
+
+Hệ quả của việc định nghĩa hoà bằng đẳng thức float64 là kết quả phụ thuộc vào thứ tự phép cộng trong tích ma trận và độ chính xác số khi hai giá trị W rất gần nhau. Nhóm nghi ngờ đây là một nguyên nhân khả dĩ khiến cài đặt của mình không trùng mã tác giả ở một số chuỗi Gesture, nhưng chưa chứng minh được điều đó (Mục V-F). Sau khi khoá mã, bước tinh chỉnh Alg. 2 được viết lại theo dạng tăng dần: ma trận W giữa các cụm được giữ lại và mỗi lần gộp chỉ tính lại hàng và cột của cụm mới (trung bình vẫn tính lại từ frame gốc). Dạng này cho cùng kết quả với vòng lặp đã khoá, đã được kiểm tra trên 100 cấu hình ngẫu nhiên và 471 video thật, và cần thiết để chạy các trường hợp suy biến khi α = 0 (chi phí từ $O(N^3 d)$ xuống $O(N^2 d)$ cho mỗi video).
+
+\textbf{Truy vết thực nghiệm.} Mỗi cấu hình (tập \ensuremath{\times} phương pháp \ensuremath{\times} K \ensuremath{\times} seed \ensuremath{\times} α) được ghi thành một run W\&B ở chế độ offline với tên ổn định, cấu hình (bảng K, giao thức, phiên bản thư viện, SHA-256 của mã đã khoá), metric theo từng video và tệp CSV theo video. Thu thập thông tin máy, mã nguồn và console bị tắt, và nhóm quét các tệp run để tìm tên máy, đường dẫn tuyệt đối, email và token trước khi cho phép tải lên (docs/WANDB\_PRIVACY.md). Chưa có run nào được đồng bộ lên W\&B công khai.
+
+\section{Phân tích phản biện}
+\subsection{Điểm mạnh (có bằng chứng)}
+\begin{itemize}\item \emph{Không cần huấn luyện, nhanh và tất định:} không có seed và không có tham số học. Đo trên máy rảnh (CPU cá nhân, NumPy, một tiến trình), một video HE (\ensuremath{\approx}760 frame) mất trung bình 20.3 ms với K chuẩn (Bảng \ref{tab:runtime}). Con số này không so trực tiếp được với 0.16 s/video của bài báo vì khác phần cứng và độ dài video.\item \emph{Trọng số thời gian thực sự có tác dụng khi video có nhiều hành động:} trên YTI-A, bỏ hệ số thời gian (α = 0) làm MoF giảm từ 57.8 xuống 55.1, và phân mảnh trung vị tăng từ 0.53 lên 1.13 (Bảng \ref{tab:ablation}).\item \emph{Dễ tái lập:} thuật toán đủ đơn giản để một bản cài đặt độc lập trùng phân hoạch với mã tác giả trên 936/937 video HE.\item \emph{Phân cấp có thể diễn giải:} mỗi mức là một phân đoạn thô dần. Người dùng có thể chọn mức theo nhu cầu mà không chạy lại thuật toán.\end{itemize}
+\subsection{Hạn chế}
+\begin{itemize}\item \emph{Cần biết K:} để báo cáo kết quả, bài báo dùng K bằng số hành động trung bình của \emph{activity}, mà activity là nhãn ở mức video. K = gt/video thì dùng hẳn nhãn của từng video. Phần "không giám sát" vì thế chỉ đúng với phân cấp, không đúng với kết quả cuối.\item \emph{Giả định một hành động là một khối thời gian:} trung bình thời gian $\bar t_c$ chỉ có nghĩa khi cụm gọn theo thời gian. Với các pha lặp lại (tập Gesture), TW-FINCH thua K-Means (39.8 so với 44.2). Đây cũng là hạn chế thứ hai mà bài báo tự nêu ở trang 8.\item \emph{O(N\ensuremath{^{2}}) theo số frame:} với video dài (50Salads trung bình 11 788 frame), ma trận W có khoảng 1.4\ensuremath{\cdot}10⁸ phần tử. Tính theo khối thì vẫn chạy được, nhưng không có lối tắt ANN như FINCH.\item \emph{Có thể nhạy với sai số số học khi W rất nhỏ:} trên toạ độ Kinect thô, W gần nhất cỡ 1e-8 (đo được). Mã tác giả không trùng với bản của nhóm trên 4/7 chuỗi Gesture. Nhóm nghi ngờ độ chính xác số nhưng chưa chứng minh được, nên đây chỉ là một giả thuyết.\end{itemize}
+\subsection{Giả định ngầm}
+\begin{itemize}\item Đặc trưng frame có ý nghĩa với cosine (IDT, VGG). Toạ độ tuyệt đối chưa chuẩn hoá theo vị trí người thì không thoả.\item Background được xử lý như một "hành động" và được tính trong K (HE) hoặc bị loại bớt nhờ nhãn (YTI). Bài báo không nêu rõ điều này, nhưng nó ảnh hưởng mạnh đến kết quả (Mục V-C).\item Thời gian đều: t = 1..N giả định tốc độ frame cố định và không có frame bị rơi.\end{itemize}
+\subsection{Phản biện thiết kế thực nghiệm của bài báo}
+\begin{itemize}\item \emph{Metric không được định nghĩa:} bài báo không cho công thức F1 và IoU. Driver của tác giả tính IoU = tổng Jaccard chia cho K (phạt khi số cụm khác số lớp), F1 là macro của sklearn trên mọi nhãn kể cả background, và MoF là trung bình theo video. Đây không phải MoF theo frame trên cả tập như tên "mean over frames" gợi ý.\item \emph{Lọc background bằng nhãn trên YTI:} việc loại 75\% background ("follow previous works") dùng nhãn GT. Kết quả Table 4 do đó không còn hoàn toàn không giám sát. Bài báo cũng không nói lọc ở bước nào.\item \emph{So sánh với Mallow/CTE không cùng giao thức:} Hungarian theo từng video (TW-FINCH) dễ hơn Hungarian trên toàn activity (Mallow, CTE). Bài báo có đánh dấu "*" nhưng vẫn so sánh trực tiếp.\item \emph{"Trường hợp đặc biệt của FINCH":} bài báo (tr. 4--5) gọi TW-FINCH là trường hợp đặc biệt của FINCH. Kết quả của nhóm cho thấy quan hệ ngược lại: khi bỏ hệ số thời gian (α = 0) và không có hoà, TW-FINCH cho đúng phân hoạch của FINCH-cosine (Mệnh đề 2), nên FINCH là trường hợp α = 0 của TW-FINCH. Điểm này quan trọng vì nó cho phép tách đóng góp của thời gian khỏi phần thừa kế từ FINCH.\item \emph{Kết luận "vượt baseline trên cả 5 tập":} chính Table 7 cho thấy TW-FINCH thấp hơn FINCH và K-Means trên HE. Bài báo có thừa nhận điều này ở trang 8, nhưng mục 4.1 vẫn viết "consistently outperforms all baselines".\end{itemize}
+\subsection{Hướng mở rộng}
+\begin{itemize}\item \emph{Trọng số thời gian thích nghi:} chọn α hoặc thang thời gian theo từng video, ví dụ từ tự tương quan của đặc trưng, thay cho G\_t tuyến tính cố định. Ablation cho thấy α tối ưu khác nhau giữa các tập.\item \emph{Ước lượng K không dùng nhãn:} chọn mức trong phân cấp bằng chỉ số nội tại (silhouette, độ ổn định) để bỏ phụ thuộc vào K của activity.\item \emph{Cụm theo đoạn thay vì theo khối:} với dữ liệu có hành động lặp lại (Gesture), có thể dùng TW-FINCH để tạo \emph{đoạn} rồi phân cụm các đoạn bằng appearance thuần, tách bài toán "tìm ranh giới" khỏi bài toán "gán nhãn".\item \emph{Xấp xỉ cho video dài:} chỉ tính W trong một cửa sổ thời gian (vì G\_t lớn thì W lớn), giảm chi phí từ O(N\ensuremath{^{2}}) xuống O(Nw).\end{itemize}
+\section{Tái lập thực nghiệm}
+\subsection{Các điểm bài báo chưa nêu và quyết định của nhóm}
+Bài báo không đủ chi tiết để tái lập mà không đưa ra quyết định. Bảng \ref{tab:decisions} liệt kê từng điểm, quyết định của nhóm (khoá trước khi đo, docs/SPEC.md) và cơ sở. Không quyết định nào được chọn theo mức khớp với số liệu đã công bố.
+
+\begin{table}[t]\centering\caption{Điểm chưa rõ trong bài báo và quyết định của nhóm.}\label{tab:decisions}\scriptsize\begin{tabular}{lrr}\toprule Điểm & Quyết định & Cơ sở \\ \midrule Làm tròn K theo activity & round half-up của số nhãn trung bình, tính cả background & bài báo chỉ nói "average number of actions" (tr. 6) \\
+Hoà chính xác trong 1-NN & nối mọi giá trị min & nghĩa đen của Eq. 4 (W \ensuremath{\leq} min) \\
+Đường chéo & loại tường minh (W = ∞) & G\_f có thể > 1 với đặc trưng có dấu \\
+Vector 0 & giữ nguyên 0, G\_f = 1 & chuẩn hoá L2 không xác định \\
+N ở các mức trên & số frame gốc & chia hằng số không đổi argmin \\
+Không có mức nào \ensuremath{\geq} K & bắt đầu từ N cụm đơn (mức 0) & Alg. 2 không nói rõ \\
+Cặp gộp (Alg. 2, dòng 7) & cặp 1-NN có W nhỏ nhất, hoà \ensuremath{\rightarrow} chỉ số nhỏ nhất & "one merge at a time" \\
+Background HE & là một lớp bình thường & "3 (including background)" (tr. 7) \\
+Lọc 75\% background YTI & ngẫu nhiên, trước khi phân cụm, seed 42 (giao thức A) & bài báo chỉ nói "remove a ratio τ = 75\%" \\
+Định nghĩa F1, IoU & định nghĩa riêng (Mục V-A), báo thêm định nghĩa của driver tác giả & bài báo không định nghĩa \\
+Tổng hợp MoF & theo frame (chính) và macro theo video & bài báo không nói rõ \\
+Lệch độ dài đặc trưng/nhãn (HE) & cắt về độ dài ngắn hơn & không có thông tin căn chỉnh \\
+Equal Split & nhãn = ⌊iK/N⌋ & bài báo: "chia K phần bằng nhau" \\ \bottomrule\end{tabular}\end{table}
+\subsection{Kiểm thử cài đặt}
+Bộ kiểm thử gồm 268 test (Bảng \ref{tab:tests}), đều đạt (112 test đầu tiên đạt trước khi khoá mã). Điểm quan trọng nhất là so với cài đặt \textbf{brute-force} viết tách biệt cho phân cấp và tinh chỉnh, với α ∈ \{0, 0.5, 1, 2\}, đặc trưng có dấu và nhiều kích thước khối. Sau khi khoá, nhóm đổi bước tinh chỉnh sang dạng tăng dần để chạy được trường hợp suy biến ở α = 0 (docs/FREEZE.md). Test tương đương so sánh dạng mới với dạng đã khoá trên 100 cấu hình ngẫu nhiên và trên 471 video thật, không có sai khác.
+
+\begin{table}[t]\centering\caption{Các nhóm test.}\label{tab:tests}\scriptsize\begin{tabular}{lrr}\toprule Tệp & Nội dung chính & \#test \\ \midrule test\_model.py & ví dụ tay Eq. 1--4; brute-force (4 giá trị α \ensuremath{\times} 8 seed, mọi K); dense = blocked; singleton, 2 frame; K và đầu vào không hợp lệ; vector 0/hằng; trùng lặp; thành phần rời; thời gian bằng nhau; lồng nhau và dừng; bất biến hoán vị chiều và thang đo & 52 \\
+test\_refine\_equivalence.py & tinh chỉnh tăng dần = vòng lặp đã khoá (α \ensuremath{\times} seed \ensuremath{\times} K) & 100 \\
+test\_metrics.py & Hungarian chữ nhật so với brute-force; hoán vị nhãn; IoU/F1 tính tay; mặt nạ background; MoF theo frame và macro & 36 \\
+test\_finch\_baseline.py & kiểm tra lại FINCH tiền nhiệm (ví dụ hình 1 của FINCH, lồng nhau, tinh chỉnh) & 21 \\
+test\_utils.py & Equal Split, làm tròn, độ lệch tương đối, baseline & 3 \\ \bottomrule\end{tabular}\end{table}
+\subsection{Dữ liệu, giao thức và kiểm chứng cài đặt}
+Dữ liệu đặc trưng do tác giả công bố (tar 4.05 GB, SHA-256 83e52d4b…f10f1), gồm Hollywood Extended \cite{bojanowski} và Inria Instructional Videos \cite{alayrac}. Bảng \ref{tab:data} so sánh thống kê với Table 2 của bài báo. Đặc trưng HE có 65 cột, trong đó cột 0 là chỉ số frame (0..N\ensuremath{-}1, kiểm tra trên cả 937 tệp) và bị loại. 849/937 video HE có số dòng đặc trưng khác số nhãn (lệch \ensuremath{-}7 đến +11 frame). Nhóm cắt cả hai về độ dài ngắn hơn. YTI chỉ có 149 video (thiếu repot\_0026).
+
+\begin{table}[t]\centering\caption{Dữ liệu dùng trong tái lập so với Table 2 của \cite{twfinch}.}\label{tab:data}\scriptsize\begin{tabular}{lrrrrr}\toprule Tập & \#video & frame/video & chiều & background & K chuẩn \\ \midrule HE (ours) & 937 & 833.7 & 64 & 60.5\% & 3 \\
+HE (bài báo) & 937 & 835 & 64 & 61\% & --- \\
+YTI (ours) & 149 & 516.6 & 3000 & 63.4\% & 6--10 \\
+YTI (bài báo) & 150 & 520 & 3000 & 63.5\% & --- \\
+Gesture (mới) & 7 chuỗi & 1414.4 & 18 & --- & 5 \\ \bottomrule\end{tabular}\end{table}
+Giao thức được khoá trước khi đo (docs/SPEC.md). Hungarian một-một trên từng video. \textbf{MoF theo frame} (chính) = tổng frame đúng / tổng frame của cả tập. \emph{MoF macro} là trung bình theo video. IoU là trung bình theo lớp GT trong video, rồi trung bình theo video. F1 là F1 mức frame trên các lớp không phải background. NMI dùng chuẩn hoá trung bình cộng \cite{vinh}, ARI theo \cite{hubert}, cả hai trung bình theo video, cài đặt bằng scikit-learn \cite{sklearn}. K chuẩn = làm tròn lên từ .5 của số nhãn khác nhau trung bình trong activity (tính cả background). Các K này trùng hoàn toàn với bảng K cài cứng trong mã tác giả. K-Means chạy 5 seed (42--46), các phương pháp còn lại tất định.
+
+\textbf{Kiểm chứng.} 112 test (brute-force với α ∈ \{0, 0.5, 1, 2\}, dense = blocked, hoà, frame trùng, đặc trưng hằng/0, K không hợp lệ, Hungarian chữ nhật) đều đạt trước khi freeze. Mã tác giả ở HEAD (aed08bc) báo \texttt{NameError} trong nhánh \texttt{req\_clust}, nên nhóm ghim commit c6cf7b6 (2022-09-07) và chạy không sửa đổi trong venv riêng với \emph{cùng mảng đầu vào}. Phân hoạch trùng tuyệt đối trên 936/937 video HE, 937/937 (K = gt), và 149/149, 149/149 trên YTI.
+
+\subsection{Hollywood Extended (Table 7)}
+\begin{table}[t]\centering\caption{HE, 937 video, giữ background như một lớp. Cột cuối: IoU / MoF của Table 7. Giá trị K-Means là trung bình \ensuremath{\pm} độ lệch chuẩn qua 5 seed.}\label{tab:he}\scriptsize\begin{tabular}{lrrrrrr}\toprule Phương pháp & MoF & MoF macro & IoU & NMI & ARI & Bài báo \\ \midrule Equal Split & 51.5 & 53.4 & 36.9 & 27.2 & 16.7 & 24.6 / 39.6 \\
+K-Means (5 seed) & 53.6\ensuremath{\pm}0.08 & 54.6 & 35.3 & 23.9 & 14.7 & 33.2 / 55.3 \\
+FINCH & 53.4 & 54.6 & 35.9 & 25.1 & 15.6 & 37.1 / 56.8 \\
+TW-FINCH (ours) & 54.2 & 55.2 & 37.0 & 27.9 & 17.3 & 35.0 / 55.0 \\
+TW-FINCH tác giả & 54.2 & 55.2 & 37.0 & 27.9 & 17.3 & --- \\
+TW-FINCH K=gt (ours) & 56.0 & 58.0 & 38.7 & 27.1 & 16.9 & 38.5 / 57.8 \\
+TW-FINCH K=gt tác giả & 56.0 & 58.0 & 38.7 & 27.1 & 16.9 & --- \\
+FINCH tác giả & 53.5 & 54.6 & 35.9 & 25.1 & 15.6 & --- \\ \bottomrule\end{tabular}\end{table}
+Bảng \ref{tab:he} cho thấy TW-FINCH (K chuẩn) đạt MoF 54.2 và IoU 37.0, gần với 55.0/35.0 của bài báo. Với K = gt/video, IoU 38.7 khớp sát 38.5. FINCH của chúng tôi (53.4) thấp hơn con số 56.8 của bài báo, nhưng trùng với FINCH của tác giả chạy trên cùng đầu vào (53.5). Equal Split cao hơn bài báo rất nhiều (51.5 so với 39.6). Bài báo không mô tả Equal Split chi tiết hơn "chia K phần bằng nhau". \textbf{So sánh âm của bài báo:} Table 7 cho FINCH (56.8) cao hơn TW-FINCH (55.0). Trên cùng đầu vào, nhóm đo được TW-FINCH thắng/thua/hoà FINCH ở 448/421/68 video, \ensuremath{\Delta}MoF trung bình 0.62 điểm (Wilcoxon p = 0.18). Như vậy dấu âm \textbf{không} được tái lập, nhưng khác biệt không có ý nghĩa thống kê: hai phương pháp tương đương trên HE. Tách theo số nhãn GT: TW-FINCH kém hơn ở 239 video chỉ có 2 nhãn (\ensuremath{\Delta}MoF -2.84) và tốt hơn ở 562 video có 3 nhãn (\ensuremath{\Delta}MoF 1.69). Kết quả này nhất quán với giải thích ở trang 8 của bài báo: với rất ít cụm, việc sắp thứ tự theo thời gian không giúp ích. Hình \ref{fig:he_tl} minh hoạ video mà TW-FINCH thua nhiều nhất.
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{he_timeline_lose.png}\caption{HE video 0302.all (TW-FINCH thua FINCH nhiều nhất về MoF): GT và dự đoán (đã ánh xạ Hungarian) của Equal Split, K-Means, FINCH, TW-FINCH. Xám nhạt = background.}\label{fig:he_tl}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{he_timeline_win.png}\caption{HE video 1222.all (TW-FINCH thắng FINCH nhiều nhất về MoF), cùng cách trình bày.}\label{fig:he_tl2}\end{figure*}
+\begin{table}[t]\centering\caption{HE: chênh lệch ghép cặp TW-FINCH \ensuremath{-} FINCH (K chuẩn = 3) theo số nhãn GT của video. Giá trị là trung bình theo video, đơn vị điểm \%.}\label{tab:hebyn}\scriptsize\begin{tabular}{lrrr}\toprule \#nhãn GT & \#video & \ensuremath{\Delta}MoF & \ensuremath{\Delta}IoU \\ \midrule 2 & 239 & -2.84 & -2.93 \\
+3 & 562 & 1.69 & 2.47 \\
+4 & 113 & 1.46 & 2.11 \\
+5 & 18 & 6.92 & 4.89 \\
+6 & 4 & 1.79 & 1.50 \\
+7 & 1 & 11.94 & 5.13 \\ \bottomrule\end{tabular}\end{table}
+Bảng \ref{tab:hebyn} cho thấy dấu của chênh lệch đổi theo số nhãn: với video chỉ có 2 nhãn (background và một hành động), K = 3 là K \emph{thừa} và TW-FINCH, vốn ưu tiên các đoạn liền mạch, chia nhỏ thêm một cụm theo thời gian. Với video có từ 3 nhãn, trọng số thời gian giúp ích. Vì K chuẩn của HE là một giá trị chung (3) cho cả tập, phần lớn khác biệt giữa hai phương pháp phụ thuộc vào mức độ khớp giữa K và số nhãn thật của từng video. Đây là diễn giải của nhóm dựa trên số liệu theo từng nhóm video, chưa được kiểm tra bằng một thực nghiệm riêng.
+
+\subsection{YTI (Table 4) và ảnh hưởng của background}
+\begin{table}[t]\centering\caption{YTI giao thức A (loại 75\% background trước khi phân cụm, seed 42; \emph{dùng nhãn}). Cột cuối: F1 / MoF của Table 4. F1 của nhóm có định nghĩa khác, không so sánh trực tiếp được.}\label{tab:yti}\scriptsize\begin{tabular}{lrrrrrr}\toprule Phương pháp & MoF & MoF macro & F1* & IoU & NMI & Bài báo \\ \midrule Equal Split & 50.2 & 49.5 & 50.1 & 36.0 & 54.4 & 27.8 / 30.2 \\
+K-Means (5 seed) & 54.6\ensuremath{\pm}0.23 & 54.5 & 51.9 & 40.0 & 58.5 & 29.4 / 38.5 \\
+FINCH & 55.1 & 54.5 & 47.7 & 37.3 & 57.7 & 35.4 / 44.8 \\
+TW-FINCH (ours) & 57.8 & 56.1 & 53.6 & 41.0 & 60.5 & 48.2 / 56.7 \\
+TW-FINCH tác giả & 57.8 & 56.1 & 53.6 & 41.0 & 60.5 & --- \\
+TW-FINCH K=gt (ours) & 59.2 & 57.9 & 54.0 & 41.7 & 60.5 & 51.9 / 58.6 \\
+TW-FINCH K=gt tác giả & 59.2 & 57.9 & 54.0 & 41.7 & 60.5 & --- \\ \bottomrule\end{tabular}\end{table}
+Theo giao thức A, TW-FINCH đạt MoF 57.8 so với 56.7 của bài báo, và cao hơn FINCH (55.1), K-Means (54.6) và Equal Split (50.2). \textbf{Thứ hạng TW-FINCH > FINCH/K-Means được giữ, nhưng biên độ nhỏ hơn nhiều so với bài báo} (chênh lệch với FINCH chỉ 2.7 điểm so với 11.9 điểm ở Table 4). Các baseline của nhóm mạnh hơn hẳn: Equal Split 50.2 so với 30.2, K-Means 54.6 so với 38.5, FINCH 55.1 so với 44.8. Vì Equal Split chỉ phụ thuộc K và N, chênh lệch lớn này nghĩa là cách tính hoặc tập frame của bài báo khác với nhóm, và nhóm không thể xác minh khác ở đâu. Một quan sát (không phải giải thích đã kiểm chứng): các baseline của nhóm trên giao thức B (K-Means 39.9, FINCH 43.6) gần với 38.5 và 44.8 của bài báo hơn nhiều so với giao thức A, trong khi Equal Split B (36.3) vẫn cao hơn 30.2; một khả năng là bài báo chạy baseline không loại background nhưng nhóm không có bằng chứng, và không chỉnh giao thức để khớp số. Trên giao thức B (Bảng \ref{tab:ytib}), FINCH (43.6) thậm chí nhỉnh hơn TW-FINCH (42.5) về MoF, trong khi TW-FINCH cao hơn về F1 của nhóm (37.1 so với 33.5). Seed lọc background chỉ làm MoF dao động trong khoảng 57.78--58.71 (độ lệch chuẩn 0.37). Bảng \ref{tab:ytib} cho thấy ảnh hưởng của background: giữ toàn bộ (B) cho MoF 42.5 (bài báo 43.4). Nếu phân cụm trên toàn bộ frame rồi chỉ loại background khi đánh giá (giao thức C), MoF là 58.1. Giao thức C (58.1) gần như trùng giao thức A (57.8): trên dữ liệu này, loại background \emph{trước} hay \emph{sau} khi phân cụm ít làm đổi MoF. Chênh lệch lớn nằm giữa A và B (42.5), tức là việc có chấm điểm các frame background hay không. Đây chính là hiệu ứng mà bài báo mô tả (56.7 \ensuremath{\rightarrow} 43.4).
+
+\begin{table}[t]\centering\caption{YTI: giao thức B (giữ toàn bộ background, 149 video) và C (phân cụm trên toàn bộ frame, đánh giá trên các frame giao thức A giữ lại).}\label{tab:ytib}\scriptsize\begin{tabular}{lrrrr}\toprule Phương pháp & MoF & MoF macro & F1* & IoU \\ \midrule Equal Split & 36.3 & 36.7 & 36.1 & 24.5 \\
+K-Means s42 & 39.9 & 41.0 & 34.9 & 26.3 \\
+FINCH & 43.6 & 44.0 & 33.5 & 25.9 \\
+TW-FINCH & 42.5 & 42.7 & 37.1 & 27.5 \\
+TW-FINCH K=gt & 42.8 & 43.4 & 36.8 & 27.6 \\
+TW-FINCH, giao thức C & 58.1 & 55.8 & 49.9 & 37.9 \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\caption{YTI giao thức A: MoF theo frame theo từng activity (K chuẩn của activity là 6--10).}\label{tab:yact}\scriptsize\begin{tabular}{lrrrrr}\toprule Activity & \#video & Equal Split & K-Means (s42) & FINCH & TW-FINCH \\ \midrule changing\_tire & 30 & 58.2 & 59.0 & 57.9 & 66.8 \\
+coffee & 30 & 47.9 & 55.9 & 58.2 & 57.8 \\
+cpr & 30 & 46.1 & 54.2 & 56.9 & 53.2 \\
+jump\_car & 30 & 42.8 & 44.9 & 40.7 & 44.5 \\
+repot & 29 & 46.5 & 50.2 & 53.3 & 52.8 \\ \bottomrule\end{tabular}\end{table}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{yti_timeline.png}\caption{YTI changing\_tire\_0023 (cũng là video ở Fig. 3b của bài báo), giao thức A: dự đoán của các phương pháp (đã ánh xạ Hungarian). Đây là một video minh hoạ, không phải bằng chứng thống kê.}\label{fig:yti_tl}\end{figure*}
+\subsection{Mẫu số: 149 hay 150 video YTI}
+Bảng 2 của bài báo ghi 150 video YTI. Archive của tác giả chứa 149 tệp đặc trưng, 149 tệp nhãn và 149 tệp nhãn \texttt{\_idt} (nhịp frame IDT, độ dài khác nên không dùng), tức 149 cặp hợp lệ. Với 5 activity \ensuremath{\times} 30 video đánh số liên tục, \textbf{chỉ repot\_0026 vắng ở cả đặc trưng lẫn nhãn} (repot có 29 video, bốn activity còn lại 30). Không có tệp thừa hay cặp bị loại do lỗi mã: mọi giao thức A/B/C và mọi phép so với mã tác giả đều dùng đủ 149/149 video (Bảng \ref{tab:den}). Giao thức A giữ 40337 trong 76974 frame (loại 75\% frame background, \texttt{default\_rng(42 + chỉ số video)}, dùng nhãn), còn B giữ toàn bộ. Nhóm không biết video thứ 150 là gì và không thay thế nó; mọi số YTI của nhóm vì thế tính trên 149 video, và so sánh tuyệt đối với bài báo chỉ mang tính định hướng. MoF của báo cáo là MoF theo frame trên toàn tập (tổng frame đúng / tổng frame); MoF trung bình theo video (macro) được báo cáo riêng. Phần số liệu phụ trợ NMI/ARI dùng \texttt{sklearn} (NMI trung bình số học). Phân hoạch của nhóm trùng mã tác giả ở 149/149 video với giao thức A, nhưng ở giao thức B chênh 1 video (MoF 42.46 so với 42.27); nhóm chưa phân tích video đó.
+
+\begin{table}[t]\centering\caption{Mẫu số thực tế của từng cấu hình YTI (K chuẩn, trừ khi ghi gt). Mọi cấu hình đánh giá cùng 149 video.}\label{tab:den}\scriptsize\begin{tabular}{lrrrr}\toprule Cấu hình & \#video & \#frame & MoF frame (\%) & MoF macro (\%) \\ \midrule A \ensuremath{\cdot} twfinch-avg & 149 & 40337 & 57.78 & 56.11 \\
+A \ensuremath{\cdot} twfinch-author-avg & 149 & 40337 & 57.78 & 56.11 \\
+A \ensuremath{\cdot} twfinch-gt & 149 & 40337 & 59.22 & 57.86 \\
+A \ensuremath{\cdot} finch-avg & 149 & 40337 & 55.07 & 54.49 \\
+A \ensuremath{\cdot} kmeans-avg-s42 & 149 & 40337 & 54.51 & 54.43 \\
+A \ensuremath{\cdot} equal\_split-avg & 149 & 40337 & 50.24 & 49.54 \\
+B \ensuremath{\cdot} twfinch-avg & 149 & 76974 & 42.46 & 42.67 \\
+B \ensuremath{\cdot} twfinch-author-avg & 149 & 76974 & 42.27 & 42.63 \\
+B \ensuremath{\cdot} twfinch-gt & 149 & 76974 & 42.79 & 43.41 \\
+B \ensuremath{\cdot} finch-avg & 149 & 76974 & 43.57 & 43.96 \\
+B \ensuremath{\cdot} kmeans-avg-s42 & 149 & 76974 & 39.93 & 40.95 \\
+B \ensuremath{\cdot} equal\_split-avg & 149 & 76974 & 36.27 & 36.72 \\ \bottomrule\end{tabular}\end{table}
+\subsection{Đối chiếu số liệu và phân tích sai lệch}
+Bảng \ref{tab:recon} liệt kê độ lệch tuyệt đối và tương đối 100\ensuremath{\cdot}|ours \ensuremath{-} paper|/|paper|. Các phép so sánh F1 được đánh dấu là \emph{không tương thích định nghĩa}. Vì phân hoạch đã trùng với mã tác giả, nhóm tìm nguyên nhân sai lệch ở giao thức. (i) \textbf{Cách tổng hợp metric:} áp dụng định nghĩa của driver tác giả (MoF trung bình theo video, IoU = ΣJaccard/K, F1 macro sklearn kể cả background) lên chính dự đoán của nhóm cho HE MoF/IoU = 55.2/35.1, gần như trùng 55.0/35.0. Trên YTI-A, cách tính này cho MoF/F1/IoU = 56.1/47.7/40.0. (ii) \textbf{Lọc background:} bài báo không công bố tập frame bị loại. Nhóm đo được MoF dao động nhỏ theo seed lọc, và giai đoạn lọc (A so với C) ít ảnh hưởng, nên yếu tố này khó giải thích sai lệch ở các baseline YTI. Nguyên nhân sai lệch ở baseline (đặc biệt Equal Split) vẫn chưa được xác định. (iii) \textbf{Đầu vào:} driver Python của tác giả đọc cả cột chỉ số frame (65 chiều) và không chạy được trên các video HE lệch độ dài. Như vậy số trong bài báo nhiều khả năng đến từ bản Matlab hoặc một pipeline khác mà nhóm không có. Nhóm không chỉnh bất kỳ thiết lập nào để khớp số liệu.
+
+\begin{table}[t]\centering\caption{Đối chiếu với bài báo (đơn vị \%). Rel. = 100\ensuremath{\cdot}|ours \ensuremath{-} paper|/|paper|. Dòng F1: định nghĩa không được xác minh nên chỉ mang tính tham khảo.}\label{tab:recon}\scriptsize\begin{tabular}{lrrrrrr}\toprule Tập & Cấu hình & Metric & Ours & Bài báo & |\ensuremath{\Delta}| & Rel.\% \\ \midrule HE & equal\_split/avg & IOU & 36.86 & 24.6 & 12.26 & 49.8 \\
+HE & equal\_split/avg & MOF & 51.55 & 39.6 & 11.95 & 30.2 \\
+HE & kmeans/avg & IOU & 35.26 \ensuremath{\pm} 0.11 & 33.2 & 2.06 & 6.2 \\
+HE & kmeans/avg & MOF & 53.58 \ensuremath{\pm} 0.08 & 55.3 & 1.72 & 3.1 \\
+HE & finch/avg & IOU & 35.89 & 37.1 & 1.21 & 3.3 \\
+HE & finch/avg & MOF & 53.45 & 56.8 & 3.35 & 5.9 \\
+HE & twfinch/avg & IOU & 36.99 & 35.0 & 1.99 & 5.7 \\
+HE & twfinch/avg & MOF & 54.18 & 55.0 & 0.82 & 1.5 \\
+HE & twfinch/gt & IOU & 38.73 & 38.5 & 0.23 & 0.6 \\
+HE & twfinch/gt & MOF & 56.00 & 57.8 & 1.80 & 3.1 \\
+YTI & equal\_split/avg/A & F1 & 50.08 & 27.8 & 22.28 & 80.2 \\
+YTI & equal\_split/avg/A & MOF & 50.24 & 30.2 & 20.04 & 66.3 \\
+YTI & kmeans/avg/A & F1 & 51.90 \ensuremath{\pm} 0.42 & 29.4 & 22.50 & 76.5 \\
+YTI & kmeans/avg/A & MOF & 54.58 \ensuremath{\pm} 0.23 & 38.5 & 16.08 & 41.8 \\
+YTI & finch/avg/A & F1 & 47.75 & 35.4 & 12.35 & 34.9 \\
+YTI & finch/avg/A & MOF & 55.07 & 44.8 & 10.27 & 22.9 \\
+YTI & twfinch/avg/A & F1 & 53.60 & 48.2 & 5.40 & 11.2 \\
+YTI & twfinch/avg/A & MOF & 57.78 & 56.7 & 1.08 & 1.9 \\
+YTI & twfinch/gt/A & F1 & 54.02 & 51.9 & 2.12 & 4.1 \\
+YTI & twfinch/gt/A & MOF & 59.22 & 58.6 & 0.62 & 1.1 \\
+YTI & equal\_split/avg/B & MOF & 36.27 & N/A & N/A & N/A \\
+YTI & kmeans/avg/B & MOF & 39.93 & N/A & N/A & N/A \\
+YTI & finch/avg/B & MOF & 43.57 & N/A & N/A & N/A \\
+YTI & twfinch/avg/B & MOF & 42.46 & 43.4 & 0.94 & 2.2 \\
+YTI & twfinch/gt/B & MOF & 42.79 & N/A & N/A & N/A \\ \bottomrule\end{tabular}\end{table}
+\subsection{Ablation: số mũ thời gian α}
+Mọi thiết lập được giữ nguyên, chỉ thay α ở cả Alg. 1 và Alg. 2 (Bảng \ref{tab:ablation}, Hình \ref{fig:ablation}). Trên YTI-A, thêm hệ số thời gian nâng MoF từ 55.1 (α = 0) lên 58.8 (α = 0.5) và 57.8 (α = 1, bài báo), với Wilcoxon p = 0.018 khi so α = 0 với α = 1. Giá trị α của bài báo không phải là tối ưu trên tập này. Nhóm chỉ báo cáo điều đó, không chọn lại α theo kết quả. Đồng thời độ dài đoạn dự đoán tăng từ 15 lên 33 frame (GT: 17). Đây đúng là cơ chế bài báo tuyên bố: hệ số thời gian làm giảm phân mảnh. α = 2 cho 57.4. Trên HE, α = 0 cho 53.0 so với 54.2 của α = 1. Chênh lệch nhỏ hơn nhiều so với YTI-A, và (xem dưới) một phần đến từ frame đặc trưng toàn 0 chứ không chỉ từ hệ số thời gian. Kiểm chứng Mệnh đề 2 (khi không có hoà): TW-FINCH α = 0 và FINCH cho MoF trùng tuyệt đối trên 36/937 video HE và 149/149 video YTI-A. Trên HE, mỗi video có đúng một frame đặc trưng toàn 0 (nhóm đếm được 937 hàng 0 trên 937 video, chưa xác minh vị trí hay nguyên nhân). Với α = 0, frame này hoà tuyệt đối (W = 1) với mọi frame khác. Eq. 4 nối tất cả các hoà, nên $P_1$ chỉ có 1 cụm và Alg. 2 phải xuất phát từ N cụm đơn, trong khi FINCH phá hoà theo chỉ số nhỏ nhất. Đây là cơ chế nhóm xác định được và kiểm chứng bằng test (frame 0 làm $P_1$ sụp về 1 cụm khi α = 0). Nhóm chưa loại trừ các nguyên nhân khác cho 901 video còn lại không trùng FINCH. Quy tắc hoà của Eq. 4 có thể làm sụp phân cấp khi có frame suy biến.
+
+\begin{table}[t]\centering\caption{Ablation α (K chuẩn). \ensuremath{\Delta}MoF: trung bình hiệu theo video so với α = 1. W/L/T: số video thắng/thua/hoà. Frag.: trung vị (\#đoạn dự đoán / \#đoạn GT). Seg.: độ dài đoạn dự đoán trung bình (frame).}\label{tab:ablation}\scriptsize\begin{tabular}{lrrrrrrr}\toprule Tập & α & MoF & \ensuremath{\Delta}MoF & W/L/T & p & Frag. & Seg. \\ \midrule HE & 0 & 53.0 & -1.16 & 433/484/20 & 0.0021 & 1.00 & 131 \\
+HE & 0.5 & 55.0 & 0.66 & 343/255/339 & 0.0016 & 0.60 & 267 \\
+HE & 1 & 54.2 & 0.00 & 0/0/937 & --- & 0.60 & 276 \\
+HE & 2 & 53.8 & -0.17 & 347/359/231 & 0.39 & 0.60 & 277 \\
+YTI-A & 0 & 55.1 & -1.62 & 62/84/3 & 0.018 & 1.13 & 15 \\
+YTI-A & 0.5 & 58.8 & 1.22 & 78/50/21 & 0.057 & 0.58 & 29 \\
+YTI-A & 1 & 57.8 & 0.00 & 0/0/149 & --- & 0.53 & 33 \\
+YTI-A & 2 & 57.4 & -0.01 & 62/54/33 & 0.48 & 0.53 & 33 \\ \bottomrule\end{tabular}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{ablation.png}\caption{MoF theo α trên HE và YTI-A. Đường chấm là FINCH, trùng với α = 0 trên YTI-A (Mệnh đề 2) nhưng không trùng trên HE.}\label{fig:ablation}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{abl_a1_better.png}\caption{YTI-A changing\_tire\_0009: video mà α = 1 tốt hơn α = 0 nhiều nhất (về MoF). Mỗi hàng là một giá trị α, xám = background.}\label{fig:abl1}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{abl_a0_better.png}\caption{YTI-A cpr\_0016: video mà α = 0 tốt hơn α = 1 nhiều nhất, tức trường hợp hệ số thời gian gây hại.}\label{fig:abl2}\end{figure*}
+\subsection{Hiệu ứng ghép cặp và giới hạn suy luận}
+Bài báo không có ablation theo số mũ α: so sánh "có/không trọng số thời gian" của nó chính là TW-FINCH so với FINCH (Bảng 7, Bảng 4) và các bảng Breakfast, mà nhóm không tái lập (ngoài phạm vi dữ liệu). Phép quét α ở trên do nhóm thêm vào, nên chỉ được diễn giải như phân tích độ nhạy. Bảng \ref{tab:paired} tổng hợp các hiệu ứng theo cặp trên cùng video: chênh lệch trung bình tính bằng điểm phần trăm, khoảng tin cậy 95\% bootstrap (10 000 lần, seed 0), kiểm định Wilcoxon hai phía, số video thắng/thua/hoà và việc khoảng tin cậy có nằm trong biên tương đương \ensuremath{\pm}1 điểm (biên mang tính minh hoạ, do nhóm chọn). Với Hollywood Extended, TW-FINCH hơn FINCH 0.62 điểm MoF, khoảng tin cậy [-0.01; 1.25] chứa 0 và p = 0.18: \textbf{dữ liệu không đủ để khẳng định TW-FINCH hơn FINCH về MoF, và cũng không đủ để khẳng định hai phương pháp tương đương}, vì khoảng tin cậy rộng hơn \ensuremath{\pm}1 điểm. Chênh lệch có ý nghĩa hơn ở NMI (+2.78 điểm) và IoU, nhưng nhóm chưa tìm hiểu vì sao các metric cho kết luận khác nhau về MoF, và các p-value này không hiệu chỉnh đa so sánh. Trên HE, tách theo số nhãn GT của video, dấu của hiệu ứng đảo chiều (2 nhãn: -2.84; 3 nhãn: +1.69). Đây là phân tích tách nhóm hậu nghiệm, không phải giả thuyết đặt trước.
+
+\begin{table}[t]\centering\caption{Hiệu ứng ghép cặp theo video (điểm \%). CI: bootstrap 95\%. W/L/T: video A thắng/thua/hoà B. \ensuremath{\pm}1: CI nằm trong \ensuremath{\pm}1 điểm (biên minh hoạ). Wilcoxon không hiệu chỉnh đa so sánh; p lớn không chứng minh tương đương.}\label{tab:paired}\scriptsize\begin{tabular}{lrrrrrrr}\toprule Tập & So sánh & n & \ensuremath{\Delta} TB & CI 95\% & p & W/L/T & \ensuremath{\pm}1 \\ \midrule HE & TW\ensuremath{-}FINCH, MOF & 937 & 0.62 & [-0.01; 1.25] & 0.18 & 448/421/68 & không \\
+HE & TW\ensuremath{-}FINCH, IOU & 937 & 1.09 & [0.43; 1.75] & 0.0027 & 495/400/42 & không \\
+HE & TW\ensuremath{-}FINCH, NMI & 937 & 2.78 & [2.02; 3.55] & 9.3e-10 & 506/389/42 & không \\
+HE & TW\ensuremath{-}FINCH, ARI & 937 & 1.68 & [0.85; 2.51] & 0.0023 & 479/416/42 & không \\
+YTI-A & TW\ensuremath{-}FINCH, MOF & 149 & 1.62 & [-0.14; 3.24] & 0.018 & 84/62/3 & không \\
+YTI-A & TW\ensuremath{-}FINCH, IOU & 149 & 3.69 & [1.84; 5.49] & 1.8e-05 & 93/56/0 & không \\
+YTI-A & TW\ensuremath{-}FINCH, NMI & 149 & 2.78 & [1.31; 4.19] & 1.5e-05 & 100/49/0 & không \\
+YTI-A & TW\ensuremath{-}FINCH, ARI & 149 & 2.13 & [0.04; 4.12] & 0.0078 & 90/59/0 & không \\
+YTI-B & TW\ensuremath{-}FINCH, MOF & 149 & -1.29 & [-2.57; -0.04] & 0.073 & 66/81/2 & không \\
+YTI-B & TW\ensuremath{-}FINCH, NMI & 149 & 1.76 & [0.66; 2.85] & 0.0033 & 87/61/1 & không \\
+Gesture & TW\ensuremath{-}FINCH, MOF & 7 & -3.45 & [-7.64; 0.26] & 0.22 & 2/5/0 & không \\
+HE & K = gt \ensuremath{-} K chuẩn, MOF & 937 & 2.81 & [2.32; 3.32] & 2.7e-25 & 267/87/583 & không \\
+YTI-A & K = gt \ensuremath{-} K chuẩn, MOF & 149 & 1.75 & [0.84; 2.81] & 0.0005 & 53/27/69 & không \\
+HE & α = 0 \ensuremath{-} α = 1, MOF & 937 & -1.16 & [-1.80; -0.52] & 0.0021 & 433/484/20 & không \\
+HE & α = 0.5 \ensuremath{-} α = 1, MOF & 937 & 0.66 & [0.18; 1.14] & 0.0016 & 343/255/339 & không \\
+HE & α = 2 \ensuremath{-} α = 1, MOF & 937 & -0.17 & [-0.63; 0.31] & 0.39 & 347/359/231 & có \\
+YTI-A & α = 0 \ensuremath{-} α = 1, MOF & 149 & -1.62 & [-3.24; 0.14] & 0.018 & 62/84/3 & không \\
+YTI-A & α = 0.5 \ensuremath{-} α = 1, MOF & 149 & 1.22 & [0.05; 2.43] & 0.056 & 78/50/21 & không \\
+YTI-A & α = 2 \ensuremath{-} α = 1, MOF & 149 & -0.01 & [-0.96; 0.90] & 0.48 & 62/54/33 & có \\
+HE & của nhóm \ensuremath{-} mã tác giả, MOF & 937 & -0.01 & [-0.01; 0.00] & 1 & 0/1/936 & có \\
+Gesture & của nhóm \ensuremath{-} mã tác giả, MOF & 7 & -0.31 & [-2.58; 2.05] & 1 & 1/2/4 & không \\ \bottomrule\end{tabular}\end{table}
+\subsection{Độ nhạy với K và cấu trúc phân cấp trên dữ liệu thật}
+Notebook 05 dịch K chuẩn đi một lượng cố định và so TW-FINCH với FINCH (Bảng \ref{tab:ksens}). Cả bảng được báo cáo, không chọn K theo kết quả. Trên YTI-A, TW-FINCH vượt FINCH khi K bằng hoặc nhỏ hơn K chuẩn cộng 2, nhưng thấp hơn khi K lớn hơn K chuẩn 4 đơn vị. Trên HE, TW-FINCH vượt FINCH ở K = 2--4 và thấp hơn ở K \ensuremath{\geq} 5. Cả hai phương pháp giảm MoF khi K tăng, và lợi thế của trọng số thời gian không còn khi bị chia quá nhỏ. Điều này nhất quán với việc bài báo chỉ ra MoF giảm còn 57.8 khi dùng K tối đa trên Breakfast (tr. 6), nhưng nhóm không kiểm tra Breakfast. Lưu ý MoF ở HE cao nhất tại K = 2, vì 60\% frame là background nên ít cụm hơn thì dễ khớp hơn.
+
+\begin{table}[t]\centering\caption{Độ nhạy với K. \ensuremath{\Delta}MoF = TW-FINCH \ensuremath{-} FINCH (điểm \%).}\label{tab:ksens}\scriptsize\begin{tabular}{lrrrr}\toprule Tập & δ hoặc K & TW-FINCH & FINCH & \ensuremath{\Delta}MoF \\ \midrule HE (K) & 2 & 61.8 & 60.1 & 1.74 \\
+HE (K) & 3 & 54.2 & 53.4 & 0.73 \\
+HE (K) & 4 & 48.7 & 48.4 & 0.33 \\
+HE (K) & 5 & 44.3 & 44.6 & -0.36 \\
+HE (K) & 6 & 40.3 & 41.6 & -1.27 \\
+HE (K) & 7 & 37.3 & 39.2 & -1.93 \\
+YTI-A (δ = K \ensuremath{-} K chuẩn) & -2 & 58.8 & 55.1 & 3.70 \\
+YTI-A (δ = K \ensuremath{-} K chuẩn) & -1 & 59.2 & 55.3 & 3.93 \\
+YTI-A (δ = K \ensuremath{-} K chuẩn) & +0 & 57.8 & 55.1 & 2.71 \\
+YTI-A (δ = K \ensuremath{-} K chuẩn) & +1 & 56.9 & 55.2 & 1.69 \\
+YTI-A (δ = K \ensuremath{-} K chuẩn) & +2 & 56.2 & 54.8 & 1.40 \\
+YTI-A (δ = K \ensuremath{-} K chuẩn) & +4 & 53.7 & 54.4 & -0.71 \\ \bottomrule\end{tabular}\end{table}
+Bảng \ref{tab:hier} thống kê phân cấp Alg. 1 trên dữ liệu thật. Giới hạn của Mệnh đề 1 ($C_{\ell+1} \le \lfloor C_\ell/2 \rfloor$ và số mức không quá $\lceil \log_2 N \rceil$) thoả trên mọi video. $P_1$ có khoảng 30\% số frame làm cụm, gần với tỉ lệ 254/800 \ensuremath{\approx} 0.32 trong ví dụ của bài báo (tr. 4), và phân cấp chỉ có 3--6 mức.
+
+\begin{table}[t]\centering\caption{Thống kê phân cấp (K không được dùng ở bước này).}\label{tab:hier}\scriptsize\begin{tabular}{lrrrrrrrr}\toprule Tập & \#video & N TB & |P1| TB & |P1|/N & \#mức TB & \#mức max & giảm \ensuremath{\geq} 2\ensuremath{\times} & \ensuremath{\leq} ⌈log\ensuremath{_{2}}N⌉ \\ \midrule HE & 937 & 831 & 251 & 0.30 & 4.45 & 6 & 937/937 & 937/937 \\
+YTI-A & 149 & 271 & 79 & 0.29 & 3.56 & 5 & 149/149 & 149/149 \\ \bottomrule\end{tabular}\end{table}
+Mệnh đề 3 được kiểm chứng trên dữ liệu thật (notebook 05, Bảng \ref{tab:lag}): với α \ensuremath{\geq} 0.5, \textbf{mọi} cạnh 1-NN ở mức $P_1$ nối hai frame kề nhau (tỉ lệ độ trễ 1 thấp nhất qua các tập là 99.8\% ở α = 1). $P_1$ vì thế là phân hoạch thành các đoạn liên tục, và tính liên tục thời gian mà bài báo khẳng định (tr. 4) xuất phát từ chính bước này. Ở α = 0, chỉ một phần cạnh nối frame kề (trên YTI-A: 93.8\%, trên HE thấp hơn do các hoà của frame toàn 0). Các mức cao hơn dùng trung bình thời gian của cụm, nên cụm không còn bị buộc phải liên tục.
+
+\begin{table}[t]\centering\caption{Tỉ lệ cạnh 1-NN ở mức P1 theo độ trễ thời gian |i \ensuremath{-} j| (\%).}\label{tab:lag}\scriptsize\begin{tabular}{lrrrrr}\toprule Tập & α & \#cạnh & độ trễ = 1 & độ trễ \ensuremath{\leq} 5 & trung vị \\ \midrule HE (150 video đầu) & 0 & 228857 & 49.9 & 50.5 & 2 \\
+HE (150 video đầu) & 0.5 & 114514 & 99.8 & 100.0 & 1 \\
+HE (150 video đầu) & 1 & 114514 & 99.8 & 100.0 & 1 \\
+HE (150 video đầu) & 2 & 114514 & 99.8 & 100.0 & 1 \\
+YTI-A & 0 & 40341 & 93.8 & 96.4 & 1 \\
+YTI-A & 0.5 & 40338 & 99.8 & 100.0 & 1 \\
+YTI-A & 1 & 40338 & 100.0 & 100.0 & 1 \\
+YTI-A & 2 & 40338 & 100.0 & 100.0 & 1 \\ \bottomrule\end{tabular}\end{table}
+\subsection{Tập dữ liệu mới: UCI Gesture Phase Segmentation}
+Tập này không xuất hiện trong bài báo. Nó gồm 7 chuỗi khớp xương Kinect (9 901 frame, 18 toạ độ) do Madeo và cộng sự công bố \cite{madeo,wagner}, mỗi frame gán một trong 5 pha: Rest, Preparation, Stroke, Hold, Retraction. Nhãn đơn lẻ "Preparação" trong b1 được chuẩn hoá thành Preparation. K = 5 cố định theo từ vựng pha. Khác với video hành động, mỗi pha \textbf{lặp lại hàng chục lần} trong một chuỗi, nên một cụm đúng nghĩa phải gồm nhiều đoạn rời nhau.
+
+\begin{table}[t]\centering\caption{Gesture (7 chuỗi, K = 5). Metric tính theo từng chuỗi, MoF theo frame.}\label{tab:gesture}\scriptsize\begin{tabular}{lrrrrr}\toprule Phương pháp & MoF & IoU & F1 & NMI & ARI \\ \midrule Equal Split & 34.1 & 19.8 & 32.3 & 10.7 & 6.9 \\
+K-Means (5 seed) & 44.2\ensuremath{\pm}0.17 & 23.1 & 35.1 & 21.5 & 18.1 \\
+FINCH & 44.1 & 21.3 & 32.4 & 19.5 & 15.3 \\
+TW-FINCH α=1 & 39.8 & 21.1 & 33.3 & 17.4 & 11.4 \\
+TW-FINCH α=0 & 44.1 & 21.3 & 32.4 & 19.5 & 15.3 \\
+TW-FINCH α=2 & 36.2 & 19.8 & 31.6 & 14.1 & 8.1 \\
+TW-FINCH tác giả & 40.2 & 20.5 & 32.2 & 17.8 & 11.5 \\ \bottomrule\end{tabular}\end{table}
+TW-FINCH (39.8) thua K-Means (44.2) và FINCH (44.1). Tăng α làm kết quả tệ thêm (α = 2: 36.2). F1 biên (τ = 5 frame) của TW-FINCH là 0.160, so với 0.324 của K-Means. Số đoạn dự đoán trung bình là 12 so với 56 đoạn GT. Hình \ref{fig:gconf} cho thấy ma trận nhầm lẫn của cả hai phương pháp đều phân tán, và TW-FINCH nhận diện Rest kém hơn K-Means (tỉ lệ đúng của pha Rest trong hình). Mã tác giả chỉ trùng 4/7 chuỗi trên cùng đầu vào. Nhóm so từng mức của phân cấp (so sánh phân hoạch bất biến theo hoán vị nhãn, mã tác giả chạy như hộp đen) trên ba chuỗi lệch (a3, b1, b3) và video HE 0910.all: **cả bốn ca lệch ngay từ mức $P_1$**, trước mọi bước tinh chỉnh (số cụm $P_1$ của mã tác giả / của nhóm: a3 417/405, b1 221/212, b3 401/410, HE 0910.all 132/131). Đã \textbf{loại trừ} bằng thực nghiệm: (i) hoà: ba chuỗi Gesture không có hàng nào hoà tuyệt đối trong $W$, và chọn argmin đầu hay cuối đều cho cùng số cụm của nhóm; (ii) kiểu dữ liệu: mã tác giả cho cùng phân hoạch $P_1$ với đầu vào float32 và float64; (iii) tính ngẫu nhiên: hai lần chạy mã tác giả cho kết quả y hệt. Nhóm cũng thử 15 biến thể của $W$ (khoảng cách cosine/Euclid/L1 thô hoặc sau chuẩn hoá, cộng lệch thời gian) và không biến thể nào tái tạo được $P_1$ của mã tác giả. \textbf{Nguyên nhân thật chưa xác định}: nhóm không đọc mã tác giả theo quy ước dự án, nên không thể chỉ ra chỗ khác biệt; mọi lời giải thích còn lại là giả thuyết. \textbf{Giả thuyết, chưa kiểm chứng:} TW-FINCH ngầm giả định mỗi lớp xuất hiện thành vài khối liền mạch, nên có thể không phù hợp khi các pha lặp lại hàng chục lần. Kết quả thực nghiệm chỉ cho thấy TW-FINCH thấp hơn K-Means và FINCH trên tập này, chưa phân tách được nguyên nhân.
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{gesture_confusion.png}\caption{Gesture: ma trận nhầm lẫn (chuẩn hoá theo hàng) sau Hungarian từng chuỗi. Cột cuối là các cụm không được ghép.}\label{fig:gconf}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{gesture_timeline.png}\caption{Gesture, chuỗi a1 (K = 5): GT và dự đoán đã ánh xạ Hungarian. Dự đoán của TW-FINCH có ít đoạn hơn hẳn GT.}\label{fig:gtl}\end{figure*}
+\subsection{Thời gian chạy}
+Thời gian đo trên máy rảnh, một tiến trình, lấy trung vị của 3 lần chạy cho mỗi video (scripts/time\_runtime.py). Đây là CPU cá nhân và NumPy, không so trực tiếp được với Table 8 của bài báo (khác phần cứng, khác tập dữ liệu).
+
+\begin{table}[t]\centering\caption{Thời gian trung bình mỗi video (ms), K chuẩn, K-Means n\_init = 10.}\label{tab:runtime}\scriptsize\begin{tabular}{lrrrrr}\toprule Tập & frame/video & Equal Split & K-Means & FINCH & TW-FINCH \\ \midrule HE (150 video đầu) & 762 & 0.0 & 31.5 & 21.3 & 20.3 \\
+YTI (149 video, đủ độ dài) & 517 & 0.0 & 1572.3 & 222.5 & 135.7 \\
+Gesture (7 chuỗi) & 1414 & 0.0 & 34.3 & 40.2 & 41.9 \\ \bottomrule\end{tabular}\end{table}
+\subsection{Tổng hợp các tuyên bố được kiểm tra}
+\begin{table}[t]\centering\caption{Từng tuyên bố của bài báo và bằng chứng của nhóm. Nhãn mô tả, không phải ngưỡng đạt: \emph{khớp gần} nghĩa là |\ensuremath{\Delta}| tương đối nhỏ hơn khoảng 6\%.}\label{tab:claims}\scriptsize\begin{tabular}{lrr}\toprule Tuyên bố (bài báo) & Bằng chứng của nhóm & Kết luận \\ \midrule TW-FINCH trên HE: MoF 55.0, IoU 35.0 & MoF 54.2, IoU 37.0 (metric của driver: 55.2/35.1) & khớp gần \\
+Trên HE TW-FINCH thấp hơn FINCH (Table 7) & thắng/thua/hoà 448/421/68, p = 0.18 & không tái lập dấu; không có ý nghĩa thống kê \\
+YTI: MoF 56.7 (loại 75\% background) & MoF 57.8 & khớp gần \\
+YTI: giữ toàn bộ background, MoF 43.4 & MoF 42.5 & khớp gần \\
+YTI: TW-FINCH > FINCH > K-Means > Equal Split & TW-FINCH 57.8 > FINCH 55.1 > K-Means 54.6 > Equal Split 50.2 & tái lập thứ hạng; biên độ và giá trị baseline lệch lớn \\
+K = gt/video tốt hơn K chuẩn & HE 56.0 so với 54.2; YTI-A 59.2 so với 57.8 & tái lập \\
+Không cần huấn luyện, mỗi video \ensuremath{\approx} 0.16 s & \ensuremath{\approx} 20 ms/video HE trên CPU cá nhân & khớp về bậc; phần cứng khác \\
+Thuật toán mô tả đủ để cài đặt & phân hoạch trùng mã tác giả ở 936/937 video HE & tái lập \\
+Hoàn toàn không giám sát & K lấy từ nhãn activity hoặc nhãn video; lọc background YTI dùng nhãn & chỉ đúng một phần \\ \bottomrule\end{tabular}\end{table}
+\subsection{Sai lệch so với bài báo và các mối đe doạ tính hợp lệ}
+\begin{itemize}\item \emph{Sai lệch đã khai báo:} loại cột chỉ số frame (HE), cắt độ dài khi lệch (HE), 149 thay vì 150 video (YTI), cách chọn frame background ngẫu nhiên (YTI), cách hiểu dòng 7 của Alg. 2, nối mọi giá trị hoà ở Eq. 4, loại tự liên kết tường minh.\item \emph{Định nghĩa metric:} F1 và IoU của bài báo không được định nghĩa. Nhóm báo cả định nghĩa riêng lẫn định nghĩa quan sát được từ driver tác giả, và không gộp hai loại khi so sánh.\item \emph{Baseline:} FINCH là bản cài đặt của nhóm (cosine), trùng với FINCH của tác giả trên cùng đầu vào. K-Means dùng scikit-learn với n\_init = 10. Cả hai có thể khác với cấu hình bài báo đã dùng (không được nêu).\item \emph{Phạm vi:} Breakfast, 50Salads và MPII (Table 3, 5, 6) không được chạy. Đây là phạm vi cốt lõi đã khai báo: Table 7, Table 4 cùng phân tích background, ablation và tập mới.\item \emph{Môi trường:} Windows 11, Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0. Thời gian chạy đo trên CPU cá nhân, không so trực tiếp được với Table 8.\end{itemize}
+\section{Kết luận}
+Nhóm đã tái lập TW-FINCH từ bài báo và xác nhận rằng thuật toán được mô tả đủ rõ: một bản cài đặt độc lập cho phân hoạch trùng với mã tác giả trên gần như mọi video. Các số liệu chính của Table 7 (HE) được tái lập trong khoảng vài điểm phần trăm, và gần như khớp khi dùng cùng cách tổng hợp metric với driver tác giả. Trên YTI, TW-FINCH đạt MoF gần giá trị của bài báo (57.8 so với 56.7 ở giao thức A), và vẫn cao hơn FINCH và K-Means, nhưng với biên độ nhỏ hơn nhiều so với Table 4 vì các baseline của nhóm mạnh hơn baseline được báo cáo (Equal Split 50.2 so với 30.2); nhóm không giải thích được chênh lệch này. Ablation α xác nhận đóng góp cốt lõi, trọng số thời gian, đúng như tuyên bố trên video nhiều hành động (YTI). Đồng thời nó cho thấy lợi ích trên HE nhỏ hơn nhiều, và chỉ ra α = 0 trùng FINCH khi không có hoà. Thực nghiệm trên Gesture chỉ ra giới hạn chuyển giao: khi các lớp lặp lại theo chu kỳ, trọng số thời gian gây hại.
+
+\textbf{Khó khăn:} bài báo không định nghĩa F1/IoU, không nêu chi tiết lọc background và K, dữ liệu có lỗi căn chỉnh, và driver Python của tác giả không chạy được ở HEAD. Không có trình biên dịch TeX trên máy nên báo cáo PDF được dựng bằng ReportLab, kèm mã nguồn IEEEtran (XeLaTeX) cho Overleaf. \textbf{Hướng tiếp theo:} chạy Breakfast/50Salads/MPII, thử trọng số thời gian thích nghi và chọn mức không dùng nhãn (Mục IV-E).
+
+\begin{thebibliography}{99}
+\bibitem{twfinch} M. S. Sarfraz, N. Murray, V. Sharma, A. Diba, L. Van Gool, and R. Stiefelhagen, ``Temporally-weighted hierarchical clustering for unsupervised action segmentation,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2021, pp. 11225--11234.
+\bibitem{cdfl} J. Li, P. Lei, and S. Todorovic, ``Weakly supervised energy-based learning for action segmentation,'' in \emph{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2019, pp. 6243--6251.
+\bibitem{mallow} F. Sener and A. Yao, ``Unsupervised learning and segmentation of complex activities from video,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2018, pp. 8368--8376.
+\bibitem{cte} A. Kukleva, H. Kuehne, F. Sener, and J. Gall, ``Unsupervised learning of action classes with continuous temporal embedding,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2019, pp. 12066--12074.
+\bibitem{finch} M. S. Sarfraz, V. Sharma, and R. Stiefelhagen, ``Efficient parameter-free clustering using first neighbor relations,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2019, pp. 8934--8943.
+\bibitem{kmeans} J. MacQueen, ``Some methods for classification and analysis of multivariate observations,'' in \emph{Proc. 5th Berkeley Symp. Mathematical Statistics and Probability}, vol. 1, 1967, pp. 281--297.
+\bibitem{idt} H. Wang and C. Schmid, ``Action recognition with improved trajectories,'' in \emph{Proc. IEEE Int. Conf. Computer Vision (ICCV)}, 2013, pp. 3551--3558.
+\bibitem{luxburg} U. von Luxburg, ``A tutorial on spectral clustering,'' \emph{Statistics and Computing}, vol. 17, no. 4, pp. 395--416, 2007.
+\bibitem{kuhn} H. W. Kuhn, ``The Hungarian method for the assignment problem,'' \emph{Naval Research Logistics Quarterly}, vol. 2, no. 1--2, pp. 83--97, 1955.
+\bibitem{vinh} N. X. Vinh, J. Epps, and J. Bailey, ``Information theoretic measures for clusterings comparison: Variants, properties, normalization and correction for chance,'' \emph{J. Machine Learning Research}, vol. 11, pp. 2837--2854, 2010.
+\bibitem{hubert} L. Hubert and P. Arabie, ``Comparing partitions,'' \emph{J. Classification}, vol. 2, no. 1, pp. 193--218, 1985.
+\bibitem{bojanowski} P. Bojanowski, R. Lajugie, F. Bach, I. Laptev, J. Ponce, C. Schmid, and J. Sivic, ``Weakly supervised action labeling in videos under ordering constraints,'' in \emph{Proc. European Conf. Computer Vision (ECCV)}, 2014, pp. 628--643.
+\bibitem{alayrac} J.-B. Alayrac, P. Bojanowski, N. Agrawal, J. Sivic, I. Laptev, and S. Lacoste-Julien, ``Unsupervised learning from narrated instruction videos,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 4575--4583.
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{madeo} R. C. B. Madeo, C. A. M. Lima, and S. M. Peres, ``Gesture unit segmentation using support vector machines: Segmenting gestures from rest positions,'' in \emph{Proc. 28th Annual ACM Symp. Applied Computing (SAC)}, 2013, pp. 46--52.
+\bibitem{wagner} P. K. Wagner, S. M. Peres, R. C. B. Madeo, C. A. M. Lima, and F. A. Freitas, ``Gesture unit segmentation using spatial-temporal information and machine learning,'' in \emph{Proc. 27th Int. Florida Artificial Intelligence Research Society Conf. (FLAIRS)}, 2014, pp. 101--106.
+\end{thebibliography}
+\appendix
+\section{Bảng đối chiếu đầy đủ}
+Mọi dòng đối chiếu, gồm cả các dòng chạy bằng mã tác giả (author) trên cùng đầu vào. Dòng F1 không so sánh được trực tiếp vì định nghĩa F1 của bài báo không được công bố.
+
+\begin{table}[h]\centering\caption{Đối chiếu đầy đủ HE và YTI (đơn vị \%).}\label{tab:reconfull}\scriptsize\begin{tabular}{lrrrrrr}\toprule Tập & Cấu hình & Metric & Ours & Bài báo & |\ensuremath{\Delta}| & Rel.\% \\ \midrule HE & equal\_split/avg & IOU & 36.86 & 24.6 & 12.26 & 49.8 \\
+HE & equal\_split/avg & MOF & 51.55 & 39.6 & 11.95 & 30.2 \\
+HE & kmeans/avg & IOU & 35.26 \ensuremath{\pm} 0.11 & 33.2 & 2.06 & 6.2 \\
+HE & kmeans/avg & MOF & 53.58 \ensuremath{\pm} 0.08 & 55.3 & 1.72 & 3.1 \\
+HE & finch/avg & IOU & 35.89 & 37.1 & 1.21 & 3.3 \\
+HE & finch/avg & MOF & 53.45 & 56.8 & 3.35 & 5.9 \\
+HE & twfinch/avg & IOU & 36.99 & 35.0 & 1.99 & 5.7 \\
+HE & twfinch/avg & MOF & 54.18 & 55.0 & 0.82 & 1.5 \\
+HE & twfinch/gt & IOU & 38.73 & 38.5 & 0.23 & 0.6 \\
+HE & twfinch/gt & MOF & 56.00 & 57.8 & 1.80 & 3.1 \\
+HE & twfinch\_author/avg & IOU & 36.99 & 35.0 & 1.99 & 5.7 \\
+HE & twfinch\_author/avg & MOF & 54.18 & 55.0 & 0.82 & 1.5 \\
+HE & twfinch\_author/gt & IOU & 38.73 & 38.5 & 0.23 & 0.6 \\
+HE & twfinch\_author/gt & MOF & 56.00 & 57.8 & 1.80 & 3.1 \\
+HE & finch\_author/avg & IOU & 35.89 & 37.1 & 1.21 & 3.3 \\
+HE & finch\_author/avg & MOF & 53.45 & 56.8 & 3.35 & 5.9 \\
+YTI & equal\_split/avg/A & F1 & 50.08 & 27.8 & 22.28 & 80.2 \\
+YTI & equal\_split/avg/A & MOF & 50.24 & 30.2 & 20.04 & 66.3 \\
+YTI & kmeans/avg/A & F1 & 51.90 \ensuremath{\pm} 0.42 & 29.4 & 22.50 & 76.5 \\
+YTI & kmeans/avg/A & MOF & 54.58 \ensuremath{\pm} 0.23 & 38.5 & 16.08 & 41.8 \\
+YTI & finch/avg/A & F1 & 47.75 & 35.4 & 12.35 & 34.9 \\
+YTI & finch/avg/A & MOF & 55.07 & 44.8 & 10.27 & 22.9 \\
+YTI & twfinch/avg/A & F1 & 53.60 & 48.2 & 5.40 & 11.2 \\
+YTI & twfinch/avg/A & MOF & 57.78 & 56.7 & 1.08 & 1.9 \\
+YTI & twfinch/gt/A & F1 & 54.02 & 51.9 & 2.12 & 4.1 \\
+YTI & twfinch/gt/A & MOF & 59.22 & 58.6 & 0.62 & 1.1 \\
+YTI & twfinch\_author/avg/A & F1 & 53.60 & 48.2 & 5.40 & 11.2 \\
+YTI & twfinch\_author/avg/A & MOF & 57.78 & 56.7 & 1.08 & 1.9 \\
+YTI & twfinch\_author/gt/A & F1 & 54.02 & 51.9 & 2.12 & 4.1 \\
+YTI & twfinch\_author/gt/A & MOF & 59.22 & 58.6 & 0.62 & 1.1 \\
+YTI & equal\_split/avg/B & MOF & 36.27 & N/A & N/A & N/A \\
+YTI & kmeans/avg/B & MOF & 39.93 & N/A & N/A & N/A \\
+YTI & finch/avg/B & MOF & 43.57 & N/A & N/A & N/A \\
+YTI & twfinch/avg/B & MOF & 42.46 & 43.4 & 0.94 & 2.2 \\
+YTI & twfinch/gt/B & MOF & 42.79 & N/A & N/A & N/A \\
+YTI & twfinch\_author/avg/B & MOF & 42.27 & 43.4 & 1.13 & 2.6 \\ \bottomrule\end{tabular}\end{table}
+\end{document}

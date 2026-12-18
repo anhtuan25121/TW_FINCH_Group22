@@ -1,0 +1,155 @@
+"""Generate README.md. Links are filled only from verified values given on the command line
+or in docs/links.json; unknown links are written as "chưa xuất bản" (never invented).
+
+Usage:
+    .venv\\Scripts\\python scripts\\make_readme.py
+    .venv\\Scripts\\python scripts\\make_readme.py --github https://github.com/<user>/<repo> \
+        --wandb https://wandb.ai/<entity>/tw-finch-group22
+docs/links.json may hold {"github": ..., "wandb_project": ..., "molab": {"01_hollywood": url, ...},
+"wandb_runs": {"01_hollywood": url, ...}} after the links were checked anonymously.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+NB = [("01_hollywood", "T06 — Table 7, Hollywood Extended", "T06-HE-*"),
+      ("02_yti", "T07 — Table 4 + background, YTI", "T07-YTI-*"),
+      ("03_ablation", "T08 — Ablation số mũ thời gian α", "T08-*"),
+      ("04_gesture", "T09 — Tập mới UCI Gesture Phase", "T09-GES-*"),
+      ("05_k_sensitivity", "T08B — Độ nhạy K và thống kê phân cấp", "T08B-*")]
+PENDING = "chưa xuất bản"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--github")
+    ap.add_argument("--wandb")
+    a = ap.parse_args()
+    lp = ROOT / "docs" / "links.json"
+    links = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else {}
+    if a.github:
+        links["github"] = a.github
+    if a.wandb:
+        links["wandb_project"] = a.wandb
+    lp.write_text(json.dumps(links, indent=1), encoding="utf-8")
+    gh = links.get("github")
+    wb = links.get("wandb_project")
+    sums = json.loads((ROOT / "data" / "CHECKSUMS.json").read_text(encoding="utf-8"))
+    rows = []
+    for nb, desc, runs in NB:
+        mol = links.get("molab", {}).get(nb, PENDING)
+        wr = links.get("wandb_runs", {}).get(nb, (f"{wb} (group/runs `{runs}`)" if wb else f"{PENDING} (offline runs `{runs}`)"))
+        rows.append(f"| [`notebooks/{nb}.py`](notebooks/{nb}.py) | {desc} | {mol} | {wr} |")
+    txt = f"""# TW-FINCH — Tái lập *Temporally-Weighted Hierarchical Clustering for Unsupervised Action Segmentation* (CVPR 2021)
+
+Đồ án môn CSC14004 Khai thác dữ liệu và ứng dụng (24KHMT1), **Nhóm 22**, đề tài phân cụm, phạm vi cốt lõi.
+
+| Thành viên | MSSV |
+|---|---|
+| Nguyễn Hồng Phúc | 22127333 |
+| Nguyễn Anh Tuấn | 19127615 |
+
+- Bài báo: M. S. Sarfraz, N. Murray, V. Sharma, A. Diba, L. Van Gool, R. Stiefelhagen, CVPR 2021, pp. 11225–11234 — [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `349e71c70e55c961537a9fbb8cf413bcbbe402896c783c0140388bd5fa8b1201`, nguồn CVF Open Access). Hội nghị CVPR: CORE A*.
+- Báo cáo: [`Report.pdf`](Report.pdf) (tiếng Việt, định dạng IEEE conference). Mã nguồn LaTeX: [`report/main.tex`](report/main.tex), gói Overleaf: `report/build/overleaf_TW_FINCH.zip` (biên dịch bằng XeLaTeX).
+- Repository GitHub: {gh or PENDING}
+- Dự án W&B: {wb or (PENDING + " — các run được ghi offline trong `logs/wandb/`, hướng dẫn đồng bộ ở `docs/WANDB_PRIVACY.md`")}
+
+## Phân công (factual)
+
+| Hạng mục | Nguyễn Hồng Phúc | Nguyễn Anh Tuấn |
+|---|---|---|
+| Đọc hiểu, phân tích bài báo (Phần A) | PENDING | PENDING |
+| Cài đặt `src/`, kiểm thử | PENDING | PENDING |
+| Thực nghiệm T06–T09, W&B | PENDING | PENDING |
+| Báo cáo, README, bảo vệ | PENDING | PENDING |
+
+*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Chưa có lịch sử Git nào cho dự án này, nên chưa có bằng chứng đóng góp để trích dẫn.)*
+
+## Cấu trúc
+
+```
+src/model.py           TW-FINCH cài đặt độc lập (Eq. 1–4, Alg. 1–2)
+src/metrics.py         Hungarian, MoF (frame/macro), IoU, F1, NMI, ARI
+src/finch_baseline.py  FINCH 2019 (baseline tiền nhiệm, bản cài đặt của nhóm)
+src/utils.py           baseline, IO, hash, W&B (offline mặc định, tắt thu thập máy/mã)
+src/experiments.py     chạy theo video, đối chiếu, chạy mã tác giả hộp đen
+notebooks/             5 notebook marimo: 01–04 bắt buộc (T06–T09), 05 bổ sung (độ nhạy K)
+tests/                 pytest (brute-force, biên, metric)
+scripts/               tải/chuẩn bị dữ liệu, launcher, README, kiểm tra W&B, audit
+results/               CSV/JSON đầy đủ độ chính xác + hình
+report/                main.tex, content.py, build_report.py, figures/
+docs/                  SCOPE, PAPER_NOTES, SPEC, FREEZE, DATA, RECONCILIATION, WANDB_PRIVACY, AUDIT, PROGRESS
+```
+
+## Cài đặt và chạy (Windows, PowerShell)
+
+```powershell
+python -m venv .venv
+.venv\\Scripts\\python -m pip install -r requirements.txt
+.venv\\Scripts\\python -m pytest -q tests
+# dữ liệu: notebook tự tải + kiểm tra + dựng cache lần đầu (src/data.py; TWFINCH_AUTO_DOWNLOAD=0 để tắt). Chạy tay nếu muốn:
+.venv\\Scripts\\python -I -X utf8 scripts\\fetch_data.py gesture
+.venv\\Scripts\\python -I -X utf8 scripts\\fetch_data.py authors
+.venv\\Scripts\\python -I -X utf8 scripts\\prepare_data.py extract Hollywood_extended YTI
+.venv\\Scripts\\python -I -X utf8 scripts\\prepare_data.py cache Hollywood_extended YTI gesture
+# so sánh với mã tác giả (hộp đen, commit c6cf7b6, venv riêng) — bắt buộc cho các cột "author"
+git clone https://github.com/ssarfraz/FINCH-Clustering.git tools\\author_repo
+mkdir tools\\author_c6cf7b6; git -C tools\\author_repo archive c6cf7b6 TW-FINCH | tar -x -C tools\\author_c6cf7b6
+python -m venv tools\\author_venv; tools\\author_venv\\Scripts\\python -m pip install numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0 pandas==3.1.2
+# chạy notebook (mỗi notebook một tiến trình, từ trạng thái sạch)
+$env:WANDB_MODE="offline"
+.venv\\Scripts\\python -X utf8 notebooks\\01_hollywood.py
+.venv\\Scripts\\python -X utf8 notebooks\\02_yti.py
+.venv\\Scripts\\python -X utf8 notebooks\\03_ablation.py
+.venv\\Scripts\\python -X utf8 notebooks\\04_gesture.py
+.venv\\Scripts\\python -X utf8 notebooks\\05_k_sensitivity.py
+.venv\\Scripts\\python scripts\\collect_results.py
+.venv\\Scripts\\python -X utf8 report\\build_report.py
+```
+
+Hoặc chạy toàn bộ (idempotent, có thể chạy lại sau khi gián đoạn): `powershell -ExecutionPolicy Bypass -File scripts\\run_all.ps1`.
+Xem tương tác: `.venv\\Scripts\\marimo edit notebooks\\01_hollywood.py`.
+
+## Notebook ↔ Molab ↔ W&B
+
+| Notebook | Thực nghiệm | Molab (công khai) | W&B |
+|---|---|---|---|
+{chr(10).join(rows)}
+
+## Trạng thái các yêu cầu công bố (trung thực)
+
+| Yêu cầu | Trạng thái |
+|---|---|
+| Repository GitHub công khai | {("**CÓ** — " + gh + " (kiểm tra truy cập ẩn danh ở `docs/PUBLICATION_STATUS.md`)") if gh else "**CHƯA**"} |
+| 4 notebook Molab công khai (01–04) | {"**Liên kết đã tạo** (xem bảng trên); xem trước tĩnh, chưa xác nhận thực thi trên cloud — chi tiết ở `docs/PUBLICATION_STATUS.md`" if all(links.get("molab", {}).get(n) for n in ("01_hollywood","02_yti","03_ablation","04_gesture")) else "**CHƯA** — bảng trên ghi `chưa xuất bản`"} |
+| Một dự án W&B công khai chứa mọi thí nghiệm cuối | {("**CÓ** — " + wb + " — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`)") if wb else "**CHƯA**"} |
+| Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
+| `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
+| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — chưa có lịch sử commit; bảng phân công ở trên là PENDING |
+| Biên dịch XeLaTeX | **CHƯA** — chưa có TeX trên máy; `Report.pdf` hiện là bản ReportLab (dự phòng) |
+
+## Dữ liệu
+
+Dữ liệu **không** nằm trong repo (giấy phép phân phối lại của các bộ đặc trưng không rõ ràng). Tải từ nguồn chính thức bằng `scripts/fetch_data.py`:
+
+| Tệp | Nguồn | Kích thước | SHA-256 |
+|---|---|---|---|
+| data.tar.gz | {sums['data.tar.gz']['share']} (tác giả TW-FINCH) | {sums['data.tar.gz']['size']} B | `{sums['data.tar.gz']['sha256']}` |
+| gesture_phase_segmentation.zip | {sums['gesture_phase_segmentation.zip']['share']} | {sums['gesture_phase_segmentation.zip']['size']} B | `{sums['gesture_phase_segmentation.zip']['sha256']}` |
+
+Chi tiết căn chỉnh và kiểm tra: [`docs/DATA.md`](docs/DATA.md).
+
+## Kết quả chính
+
+Xem [`docs/RECONCILIATION.md`](docs/RECONCILIATION.md) và `results/`. Mã tác giả chỉ được chạy như hộp đen để đối chiếu (không sao chép, không import vào phương pháp của nhóm). Mã của nhóm được khoá bằng băm trước khi xem mã tác giả ([`docs/FREEZE.md`](docs/FREEZE.md)).
+"""
+    (ROOT / "README.md").write_text(txt, encoding="utf-8")
+    print("README.md written; github:", bool(gh), "wandb:", bool(wb))
+
+
+if __name__ == "__main__":
+    main()

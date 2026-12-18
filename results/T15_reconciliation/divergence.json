@@ -1,0 +1,235 @@
+{
+ "Hollywood_extended/0910.all": {
+  "n": 471,
+  "dim": 64,
+  "dtype": "float64",
+  "K": 3,
+  "zero_norm_frames": 1,
+  "author_levels_counts": [
+   132,
+   38,
+   11,
+   3
+  ],
+  "author_c_shape": [
+   471,
+   4
+  ],
+  "our_levels_counts": [
+   131,
+   37,
+   10,
+   3
+  ],
+  "final_same_partition": false,
+  "final_clusters_ours/author": [
+   3,
+   3
+  ],
+  "level_compare": [
+   {
+    "level": 1,
+    "author_k": 132,
+    "our_k": 131,
+    "same": false
+   },
+   {
+    "level": 2,
+    "author_k": 38,
+    "our_k": 37,
+    "same": false
+   },
+   {
+    "level": 3,
+    "author_k": 11,
+    "our_k": 10,
+    "same": false
+   },
+   {
+    "level": 4,
+    "author_k": 3,
+    "our_k": 3,
+    "same": false
+   }
+  ]
+ },
+ "gesture/a3": {
+  "n": 1834,
+  "dim": 18,
+  "dtype": "float64",
+  "K": 5,
+  "zero_norm_frames": 0,
+  "author_levels_counts": [
+   417,
+   106,
+   31,
+   9,
+   2
+  ],
+  "author_c_shape": [
+   1834,
+   5
+  ],
+  "our_levels_counts": [
+   405,
+   104,
+   31,
+   9,
+   3
+  ],
+  "final_same_partition": false,
+  "final_clusters_ours/author": [
+   5,
+   5
+  ],
+  "level_compare": [
+   {
+    "level": 1,
+    "author_k": 417,
+    "our_k": 405,
+    "same": false
+   },
+   {
+    "level": 2,
+    "author_k": 106,
+    "our_k": 104,
+    "same": false
+   },
+   {
+    "level": 3,
+    "author_k": 31,
+    "our_k": 31,
+    "same": false
+   },
+   {
+    "level": 4,
+    "author_k": 9,
+    "our_k": 9,
+    "same": false
+   },
+   {
+    "level": 5,
+    "author_k": 2,
+    "our_k": 3,
+    "same": false
+   }
+  ]
+ },
+ "gesture/b1": {
+  "n": 1073,
+  "dim": 18,
+  "dtype": "float64",
+  "K": 5,
+  "zero_norm_frames": 0,
+  "author_levels_counts": [
+   221,
+   50,
+   17,
+   6,
+   2
+  ],
+  "author_c_shape": [
+   1073,
+   5
+  ],
+  "our_levels_counts": [
+   212,
+   52,
+   18,
+   7,
+   2
+  ],
+  "final_same_partition": false,
+  "final_clusters_ours/author": [
+   5,
+   5
+  ],
+  "level_compare": [
+   {
+    "level": 1,
+    "author_k": 221,
+    "our_k": 212,
+    "same": false
+   },
+   {
+    "level": 2,
+    "author_k": 50,
+    "our_k": 52,
+    "same": false
+   },
+   {
+    "level": 3,
+    "author_k": 17,
+    "our_k": 18,
+    "same": false
+   },
+   {
+    "level": 4,
+    "author_k": 6,
+    "our_k": 7,
+    "same": false
+   },
+   {
+    "level": 5,
+    "author_k": 2,
+    "our_k": 2,
+    "same": true
+   }
+  ]
+ },
+ "gesture/b3": {
+  "n": 1424,
+  "dim": 18,
+  "dtype": "float64",
+  "K": 5,
+  "zero_norm_frames": 0,
+  "author_levels_counts": [
+   401,
+   105,
+   28,
+   5
+  ],
+  "author_c_shape": [
+   1424,
+   4
+  ],
+  "our_levels_counts": [
+   410,
+   102,
+   30,
+   7,
+   3
+  ],
+  "final_same_partition": false,
+  "final_clusters_ours/author": [
+   5,
+   5
+  ],
+  "level_compare": [
+   {
+    "level": 1,
+    "author_k": 401,
+    "our_k": 410,
+    "same": false
+   },
+   {
+    "level": 2,
+    "author_k": 105,
+    "our_k": 102,
+    "same": false
+   },
+   {
+    "level": 3,
+    "author_k": 28,
+    "our_k": 30,
+    "same": false
+   },
+   {
+    "level": 4,
+    "author_k": 5,
+    "our_k": 7,
+    "same": false
+   }
+  ]
+ }
+}

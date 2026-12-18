@@ -1,0 +1,2848 @@
+{
+ "rows": [
+  {
+   "experiment": "T06-HE-equal_split-avg",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112526-nr3iow3e",
+   "excluded_duplicates": [
+    "offline-run-20261218_031954-06ernu01"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "ef46481a9b86ab356dcecb990000b921f8108a7963ec00bf8643dce210c9aaa9",
+   "local_log_sha256": "81f73687ef75f33ef01ccd8ab121888d4e53e3441249b1645a3305742b5d5334"
+  },
+  {
+   "experiment": "T06-HE-finch-author-avg",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_113131-ztscjrfi",
+   "excluded_duplicates": [
+    "offline-run-20261218_040614-xhkmm608"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "65ae44639a0fd77a0fe258b936493c42d13760bc46e94866c35d339ec7f2a052",
+   "local_log_sha256": "cc17a5bbe49a09537d989d72a671c7f6778ed5263d8902cd11f6fc4fb8e920e3"
+  },
+  {
+   "experiment": "T06-HE-finch-avg",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112904-xh80oq85",
+   "excluded_duplicates": [
+    "offline-run-20261218_035553-spefpxv8"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "538bf67d1a048cc8e91854608968d3a095ce75595552816b574369af97e13714",
+   "local_log_sha256": "5f8e456e360a6326a0a91b26a32eb1b9a382c93ef37da3930bd7acca0da470e9"
+  },
+  {
+   "experiment": "T06-HE-kmeans-avg-s42",
+   "notebook": "01_hollywood",
+   "seed": 42,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112605-1yyckm9b",
+   "excluded_duplicates": [
+    "offline-run-20261218_032211-odtpyr15"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "c46531ff3325f85dfef21816d40f9f54ff0995c43e1688bb31b159c7528119ac",
+   "local_log_sha256": "02bb44589ad35417e53aa9470ffeb49577d006531e8811f022b7fc5f355c22ca"
+  },
+  {
+   "experiment": "T06-HE-kmeans-avg-s43",
+   "notebook": "01_hollywood",
+   "seed": 43,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112642-xci8iphw",
+   "excluded_duplicates": [
+    "offline-run-20261218_032555-414evtbb"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "85255d97b63d3b415bf57a299f1abd45bef74d3b90247007a0faa95ad8826236",
+   "local_log_sha256": "fccb34951dc70dae199141780fbaba16aa6276803d30eac514926f38190cb122"
+  },
+  {
+   "experiment": "T06-HE-kmeans-avg-s44",
+   "notebook": "01_hollywood",
+   "seed": 44,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112720-lvmo0wtc",
+   "excluded_duplicates": [
+    "offline-run-20261218_033453-zxccipcp"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "7fe7ff8f2607eeabbee2227c79d0a6f90bbb33549e91317c0c2af59098052fca",
+   "local_log_sha256": "e246c7823859e550b2dd88bf829971c84a210bd14b67fd59eaa89283618ca42b"
+  },
+  {
+   "experiment": "T06-HE-kmeans-avg-s45",
+   "notebook": "01_hollywood",
+   "seed": 45,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112757-5vfd3jl9",
+   "excluded_duplicates": [
+    "offline-run-20261218_035403-r1okytti"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "725c4644c8b9902e10af30a3dec98d07bac907367623ba9e309cab232daf772e",
+   "local_log_sha256": "2f7a4fa4a26b44e874c6fc9f20d996b1636e8f93645048e84029ddf5e5abada0"
+  },
+  {
+   "experiment": "T06-HE-kmeans-avg-s46",
+   "notebook": "01_hollywood",
+   "seed": 46,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112835-39ym6fdi",
+   "excluded_duplicates": [
+    "offline-run-20261218_035455-vt7t24at"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "68b4330bdfb808f863821b538b8167e7b60d51cf1a4c275cb5646c7fa039b0c0",
+   "local_log_sha256": "79bbe215d8842e2c626de9ceb19650c17d995c58674c5c1d186243a2b848c213"
+  },
+  {
+   "experiment": "T06-HE-twfinch-author-avg",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_113031-b5domola",
+   "excluded_duplicates": [
+    "offline-run-20261218_040152-39iovq8j"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "24865e79223d75bed586e996d92c6ae281c31905baa922e3670cd23c5525ab25",
+   "local_log_sha256": "0a42bde923cd650ad9b08075bd5b996f5f77e1cae147094dbfbbb05d88df079a"
+  },
+  {
+   "experiment": "T06-HE-twfinch-author-gt",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "gt",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_113103-1pkumo34",
+   "excluded_duplicates": [
+    "offline-run-20261218_040358-jcame1gy"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "0359314d36eb6801bc421c87e0e7d97c0e76fe9fe4902050f74bdd1c2c58f67d",
+   "local_log_sha256": "12f0b626ae52070291c6742de5e3b7f1d6d10b5b026cd2cba0a2b7daa0626a19"
+  },
+  {
+   "experiment": "T06-HE-twfinch-avg",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112932-y96m43r3",
+   "excluded_duplicates": [
+    "offline-run-20261218_035747-vy9gb6sm"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "fbc7b060655f13643eadd9a45d2bedfa36dc1909d2f1538c9fb171fdd22d0059",
+   "local_log_sha256": "1368a7f8bce63f11ae8ef39df4419ef6fd9342c41d26f8db5c8e49bbcac40166"
+  },
+  {
+   "experiment": "T06-HE-twfinch-gt",
+   "notebook": "01_hollywood",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "gt",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112959-95r8p6ks",
+   "excluded_duplicates": [
+    "offline-run-20261218_035944-na1ilh56"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "ecd9e578063e9fb16ace0dee048be27bbdd881b0e53a41c832c31a9b6927907e",
+   "local_log_sha256": "47fa850bba35a5b10823d15ba22bf1e6fdfd30e45ef65d7189ab36c30e7334e4"
+  },
+  {
+   "experiment": "T07-YTI-A-equal_split-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110841-bjzxmgrj",
+   "excluded_duplicates": [
+    "offline-run-20261218_032004-xg2htbub",
+    "offline-run-20261218_063718-kqt8tymf"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "d5e31a5edceac228ce5a95fd9b580d2a63d48737883204bae743074091273186",
+   "local_log_sha256": "dfcc65ec1ab8c69e06c49889fc63320aa07078f3ad9ee18ecddd3ec7ce90e4e1"
+  },
+  {
+   "experiment": "T07-YTI-A-finch-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111649-y8b5cwo7",
+   "excluded_duplicates": [
+    "offline-run-20261218_035438-xj4nphwo",
+    "offline-run-20261218_065229-3fsxmf9n"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "a4246b78fb6f6de31741109cbf7f873ec7913247a28c1a3d5c5574a1c72c6a2f",
+   "local_log_sha256": "9e530c9f5fa576333fa419f1d7f47f08b85ca8ac52799f5f27a1852bdc8aaaf5"
+  },
+  {
+   "experiment": "T07-YTI-A-kmeans-avg-s42",
+   "notebook": "02_yti",
+   "seed": 42,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111034-x8j5or8z",
+   "excluded_duplicates": [
+    "offline-run-20261218_032212-1y1hd4lq",
+    "offline-run-20261218_064531-yzfyv4sl"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "cc5d0812b715c81fefc0008c37ac016e1e6894db8b74b38eacccdbf77a43d68d",
+   "local_log_sha256": "a11e2cbf2d8bd33b12012089ed6c91c5983fde8eb7401cbd486148e7ee674316"
+  },
+  {
+   "experiment": "T07-YTI-A-kmeans-avg-s43",
+   "notebook": "02_yti",
+   "seed": 43,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111209-4dban2ii",
+   "excluded_duplicates": [
+    "offline-run-20261218_032450-yi2tmfzo",
+    "offline-run-20261218_064711-er2d6qtl"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "b921fe4c5a8fe44411d2edc0b4d3364f2b44c8e651091cca411a87e1cb53a70a",
+   "local_log_sha256": "d445dfa787107a6e3499c80efc37c883c6fe4ae39f1dc00643e3d442bbc11eef"
+  },
+  {
+   "experiment": "T07-YTI-A-kmeans-avg-s44",
+   "notebook": "02_yti",
+   "seed": 44,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111337-bme1w8nq",
+   "excluded_duplicates": [
+    "offline-run-20261218_033027-8lhnyva2",
+    "offline-run-20261218_064849-emgf1bki"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "1e598a1349e110a5b17276f64effe53a413064796ac65bb0f88f98ef3984e34b",
+   "local_log_sha256": "63663c234cdc4999d928628d933fd43fdb2cc502c1a7b047844e1fb32f307646"
+  },
+  {
+   "experiment": "T07-YTI-A-kmeans-avg-s45",
+   "notebook": "02_yti",
+   "seed": 45,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111504-43vd0x7n",
+   "excluded_duplicates": [
+    "offline-run-20261218_033538-030mixaf",
+    "offline-run-20261218_065030-x9cp8kat"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "1faa3294536efa0c8ea59606c0e1669986107bb04e6a37f089fa355252e42b1c",
+   "local_log_sha256": "6320dca23e1cf9b2fc96917d9e3646666f6a6363a61515180aeb936b8c87aecf"
+  },
+  {
+   "experiment": "T07-YTI-A-kmeans-avg-s46",
+   "notebook": "02_yti",
+   "seed": 46,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111632-v6jyx3t4",
+   "excluded_duplicates": [
+    "offline-run-20261218_035409-sn55jji0",
+    "offline-run-20261218_065211-z1ltvfr4"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "ea1a6d2c4f65416b84ad99b69262fac34a4473bf77d8d15a41d7efb1ed66f3ba",
+   "local_log_sha256": "353f5e3d1e4b4efdbebaa7a84c5a68ac6d9bbd6758a1fb08ef8e36e3843a39e4"
+  },
+  {
+   "experiment": "T07-YTI-A-twfinch-author-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111722-xbjox0jp",
+   "excluded_duplicates": [
+    "offline-run-20261218_035523-9vnmaxtn",
+    "offline-run-20261218_065304-a8f9r1ls"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "b2c9e10bc5a0f31156f0a1f8497d2957d3cfbbea1bac4e83c7c8c070e1755af1",
+   "local_log_sha256": "05b580b591339f191e921c385add439486b37fa7a33a410baaa608dc69398c15"
+  },
+  {
+   "experiment": "T07-YTI-A-twfinch-author-gt",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "gt",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111733-0h7w16e6",
+   "excluded_duplicates": [
+    "offline-run-20261218_035535-hu27px1b",
+    "offline-run-20261218_065314-60ibv6qp"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "92229edd845ae87068023115aafc98ca4e4a78d99b55de654ca938f5d4fd970e",
+   "local_log_sha256": "80e458a64cf7b04d0a1105c8643876df8a1f29d312fb249a43f1e1c6b42c31b3"
+  },
+  {
+   "experiment": "T07-YTI-A-twfinch-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111700-8nojy274",
+   "excluded_duplicates": [
+    "offline-run-20261218_035453-vu0wyd9c",
+    "offline-run-20261218_065241-638m07ea"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "c91c1737da4a468ccca0f5aaedb642fbb3309ab03b79c375e454be0a0957afa3",
+   "local_log_sha256": "e4d71bc32605c98792f55d032ed702969d2fb14379d836ebb11be076213d69e0"
+  },
+  {
+   "experiment": "T07-YTI-A-twfinch-gt",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "gt",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111711-f461iu3n",
+   "excluded_duplicates": [
+    "offline-run-20261218_035507-5f629szy",
+    "offline-run-20261218_065252-0flb8oet"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "bc42359e1aefe6467c581bcfeb104040efcabaf2b6c185b59a3067beb5022789",
+   "local_log_sha256": "39dc02e304eeaab63ba1962947462a6cd58b91d7304ea8a615c0ec363518f028"
+  },
+  {
+   "experiment": "T07-YTI-B-equal_split-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_111733-cuy2lbph",
+   "excluded_duplicates": [
+    "offline-run-20261218_035535-q9vujou8",
+    "offline-run-20261218_065315-vyhsm3sy"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "6792bce0797b0a636480989ec7c15376de05e29da760cc0661bdfbba8f176b82",
+   "local_log_sha256": "fcb19d9f292dcf82d0852c946b57d63e1731605251cf325780df42ea84cbb076"
+  },
+  {
+   "experiment": "T07-YTI-B-finch-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112235-r3r72qvt",
+   "excluded_duplicates": [
+    "offline-run-20261218_065828-injqiw7y"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "f82c958c26011484fc6c5408aa903f06548a0599be6ea8db7627d58669c38dfe",
+   "local_log_sha256": "cf0df50439e4ddfa1587f6d939d1cfc21c0e4958b3cd3540808958b4913a32bb"
+  },
+  {
+   "experiment": "T07-YTI-B-kmeans-avg-s42",
+   "notebook": "02_yti",
+   "seed": 42,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112200-1gaa3pdn",
+   "excluded_duplicates": [
+    "offline-run-20261218_065753-rub8iub4"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "b14328a35bd24227a2a4211351a97e904d9b17f6cd2960fca7d54f374ee87bb0",
+   "local_log_sha256": "34989f216c44735c738b0e53b828730eeab1233b5dbc32575ac2a235f13a3d58"
+  },
+  {
+   "experiment": "T07-YTI-B-twfinch-author-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112336-3age7xlw",
+   "excluded_duplicates": [
+    "offline-run-20261218_065927-dhrkl9ds"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "6dbb2e25284ca4ee7e88750c864d25e3ebbd33c1b3c817ae15b5f9e2e81ba095",
+   "local_log_sha256": "3c773f81ad9e843b1472d4a7749b739af709baba3c49c933377b186b497dce9c"
+  },
+  {
+   "experiment": "T07-YTI-B-twfinch-avg",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112257-zu05l649",
+   "excluded_duplicates": [
+    "offline-run-20261218_065850-gwrk3pug"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "4b5eff44d6d652b0318b8d0bbfeff72f10ae564045a5be2be63259c9103420f5",
+   "local_log_sha256": "38b34818aad56dedc1405288d3c7ae3ec9fb5333cd26a2fbc2eb5a20b8342323"
+  },
+  {
+   "experiment": "T07-YTI-B-twfinch-gt",
+   "notebook": "02_yti",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "gt",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_112319-kcdnrwgj",
+   "excluded_duplicates": [
+    "offline-run-20261218_065912-t4nyul7z"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "955476fbb6a10ac44784c5949addc2cec859d089cc4ee8ada86b3ad07285b72e",
+   "local_log_sha256": "cb2d68ea08bcdde0fe42395db0afec9d15023f6f8739e53bd1fccd1aaf5c6938"
+  },
+  {
+   "experiment": "T08-HE-finch-avg",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123330-wuj8bodj",
+   "excluded_duplicates": [
+    "offline-run-20261218_054904-juk1qm7v"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "f7842bb21f6d8b18a01c3c484cab11c5f3f75a0f1ebf2ec06a30dd019226b1fe",
+   "local_log_sha256": "1f3b3e7f675b8a8dcfe61f8037736b00f5d8be22a09690ccbf234ffe2ec85515"
+  },
+  {
+   "experiment": "T08-HE-twfinch-avg-a0",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 0,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123156-ysswklgn",
+   "excluded_duplicates": [
+    "offline-run-20261218_054729-z47cqbml"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "88a4beaedff5f2cffcb5282d9658786ac1e62754a0cc4c89e820ca50b9282bac",
+   "local_log_sha256": "da79a57d1b240863688650367a85e69737caa6e30949f67bcd97c64c21bfda7d"
+  },
+  {
+   "experiment": "T08-HE-twfinch-avg-a0.5",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 0.5,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123220-9njvx65v",
+   "excluded_duplicates": [
+    "offline-run-20261218_054755-1k2qjwi2"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "0009405142910622ef5f6f34a277fd21abbd49569a1f7d26dcbdd9c92b9a32b6",
+   "local_log_sha256": "16c68fb19e7d77ae2cc0d1c118547caab232f0e5f20da2c16d6ac3e20eb910d7"
+  },
+  {
+   "experiment": "T08-HE-twfinch-avg-a1",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 1,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123243-ur9ijvht",
+   "excluded_duplicates": [
+    "offline-run-20261218_054817-mq6a9v0j"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "ea57212c4772416de4f07c4f44073f85ef07c8cdfe99fc93399e1139a27a7796",
+   "local_log_sha256": "bc8bf5958f45d171d45906c6fab4ff1eea69f9518695681253d4dc5e96bec06e"
+  },
+  {
+   "experiment": "T08-HE-twfinch-avg-a2",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 2,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123305-wh7lrpmm",
+   "excluded_duplicates": [
+    "offline-run-20261218_054840-nbt0hjjh"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "efa076fd79047399ab9435efef07b6d594897a086b955525dba870f99ea8792d",
+   "local_log_sha256": "02f3a402a7ebb2acdb2c2bf90f346d2a357ef5f95431bd39c6b10deaf43c9bcf"
+  },
+  {
+   "experiment": "T08-YTI-A-finch-avg",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123414-jf2k5101",
+   "excluded_duplicates": [
+    "offline-run-20261218_054949-cj0q9821"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "564060173c054937e86e269fffd08920369cc76d88a4694bd1e5bce89d94fbd0",
+   "local_log_sha256": "d18aa779d1c20e84ccfda7a968de143cfd4dc377878172130fa7079fd1f8b58d"
+  },
+  {
+   "experiment": "T08-YTI-A-twfinch-avg-a0",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 0,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123339-0vk4ror6",
+   "excluded_duplicates": [
+    "offline-run-20261218_054912-beb8h1iq"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "9477d609ccf22012551f79cc463f98e8d90b8e030de5eb587e3f02b2752bc571",
+   "local_log_sha256": "58f51969ced588e0957b7d66b2fcc89f8d4483cc92441c75baa32d0a06387d22"
+  },
+  {
+   "experiment": "T08-YTI-A-twfinch-avg-a0.5",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 0.5,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123346-zx6zgz0v",
+   "excluded_duplicates": [
+    "offline-run-20261218_054920-vi50stvd"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "c4193634ccce80c8f37427f36f36ba222a40f57e74e2d802ab7edcb02de59dfa",
+   "local_log_sha256": "28f7a083bb2d3fde6fd120a657e19e52c61baaa61f0c677a3c2696a3ce102f31"
+  },
+  {
+   "experiment": "T08-YTI-A-twfinch-avg-a1",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 1,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123354-oifmsxag",
+   "excluded_duplicates": [
+    "offline-run-20261218_054928-efubdzvq"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "f59e0bec956582f24daaccf0695b2eaaf0b5fcbc604b5454704842bc1aac0079",
+   "local_log_sha256": "5fd7d7461dd62a54fdd034e6a97e374b241c86faf950538c1f75133fd31c659d"
+  },
+  {
+   "experiment": "T08-YTI-A-twfinch-avg-a2",
+   "notebook": "03_ablation",
+   "seed": null,
+   "alpha": 2,
+   "k_mode": "avg",
+   "n_candidates": 2,
+   "selected_run": "offline-run-20261218_123402-euawbiov",
+   "excluded_duplicates": [
+    "offline-run-20261218_054935-p9jw9glr"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "b8dc63831923354b3e4478124d15452597ac801d7179cce0adc0d51559c7a6f7",
+   "local_log_sha256": "7856a7fd3a9fb07ee77fb65690492849be8058321e9b22fdc951d6ce2260be6e"
+  },
+  {
+   "experiment": "T08B-HE-K2-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113633-v00prz2g",
+   "excluded_duplicates": [
+    "offline-run-20261218_073351-6okhwjnd",
+    "offline-run-20261218_074435-l22ewod8"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "d0f4ea0b389d77612aff3f822be135d879510182cf1b871687b6393122715967",
+   "local_log_sha256": "64df06216f23ace617799cd75eea02d1a947b1d3958ac9f52095f6e53138be04"
+  },
+  {
+   "experiment": "T08B-HE-K2-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113603-l37acu7n",
+   "excluded_duplicates": [
+    "offline-run-20261218_073322-4l7s2f2s",
+    "offline-run-20261218_074407-o9gymebg"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "f556c69bfd2cc8faa492fc1464c5b1ecdda6af68da401ea92055cb436de8548d",
+   "local_log_sha256": "8225decb8a4a2b709ea4b5bea628b4d766678e6255cb6fa871d310d565b5315c"
+  },
+  {
+   "experiment": "T08B-HE-K3-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113730-ax31lylj",
+   "excluded_duplicates": [
+    "offline-run-20261218_073445-ryptamr9",
+    "offline-run-20261218_074530-fcvvr1dh"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "39b0c42ab30373aa9ae499364d5b8f257e591f70b0b42c5d99f41f54683039b8",
+   "local_log_sha256": "d388374f43d95e083f09ceca4cf5394b117f968dc2dd31a9814b56ba6475136b"
+  },
+  {
+   "experiment": "T08B-HE-K3-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113701-2cida5zz",
+   "excluded_duplicates": [
+    "offline-run-20261218_073417-zhj5d0fq",
+    "offline-run-20261218_074502-tvsyrd85"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "633949d76db2043d945403abc600ceae78b79c719389bf9fef83f0d1dbfca6bb",
+   "local_log_sha256": "9dc26ff6c397729e5d36b1e373955ff5cc7123f1689dcec42f518b4ea90d23da"
+  },
+  {
+   "experiment": "T08B-HE-K4-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113828-n99pnzsc",
+   "excluded_duplicates": [
+    "offline-run-20261218_073540-387xgf56",
+    "offline-run-20261218_074624-37pnle0a"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "b360d9167bf72c83f02007cfded95f844cae1bb2a35835a8c8c1202797e8e377",
+   "local_log_sha256": "9823d97ee29741f2316fe7b743cbd37aede857cf85aa5f6563d3c352a0f6e817"
+  },
+  {
+   "experiment": "T08B-HE-K4-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113758-dctjiifd",
+   "excluded_duplicates": [
+    "offline-run-20261218_073511-xchimlp4",
+    "offline-run-20261218_074556-8b8ijsms"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "16500fbc61bb283deacacea227e9a15916b26c9100dd80e928b80e6c1ce671fb",
+   "local_log_sha256": "aeff00aae2ad95cb644deca0e61a38e19753cf145708f0bf41124e54c2124324"
+  },
+  {
+   "experiment": "T08B-HE-K5-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113926-jxqvuxgu",
+   "excluded_duplicates": [
+    "offline-run-20261218_073634-k340dl5q",
+    "offline-run-20261218_074719-sp4lu3dl"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "8710b8da1091ddc84944cc9c6adb29accd36c8d67119103a508f76386ba19668",
+   "local_log_sha256": "bf025f3309a089dfccfd483837ef7e592cf71dc5e93f1b26c6a0e4c2839c58b1"
+  },
+  {
+   "experiment": "T08B-HE-K5-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113856-m0q3ahr5",
+   "excluded_duplicates": [
+    "offline-run-20261218_073606-iqnjy6lv",
+    "offline-run-20261218_074651-2r91ugqe"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "4dc5af14e864a41cc383fdbf2e24268dcc104bb2a7940f238a5e83e4bcad0306",
+   "local_log_sha256": "287565d870f9bfd66abd32924ecb1eefba1f6794bf7ae3e30b1aa7db2ad62b5f"
+  },
+  {
+   "experiment": "T08B-HE-K6-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_114024-ipwjwiib",
+   "excluded_duplicates": [
+    "offline-run-20261218_073730-0xzv7b3a",
+    "offline-run-20261218_074814-o5gipd67"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "dd0e88ba7058fc894cd576ccd9039402573cfe0522436b7fe0a6d03a28954ef0",
+   "local_log_sha256": "3c2799a4d305f480ff52c76445f6dce00498d32cd3bee9d20eacab495e3ea99a"
+  },
+  {
+   "experiment": "T08B-HE-K6-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113954-ja0xw8hj",
+   "excluded_duplicates": [
+    "offline-run-20261218_073701-e93og5x4",
+    "offline-run-20261218_074745-dg8anxx1"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "13fed63927bbca4f523e020d766e01f1f630fd679f20583b5daf364340e7c20d",
+   "local_log_sha256": "8c1f516df10f48a7188170e5d8fb5f5d30ff1c93b1384fed3c6044b51628705f"
+  },
+  {
+   "experiment": "T08B-HE-K7-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_114121-ugl1pqi7",
+   "excluded_duplicates": [
+    "offline-run-20261218_073826-k2srmwg2",
+    "offline-run-20261218_074909-13d8wc94"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "d513638d3c021e8c8fab10b4da90c9dbdd513e35d1f23970b8d799992ffdaaca",
+   "local_log_sha256": "13c5af9d3108c535f25a5a95b096250c184429bc3b6ae54a3dd598506d36f460"
+  },
+  {
+   "experiment": "T08B-HE-K7-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_114052-l63hy8sc",
+   "excluded_duplicates": [
+    "offline-run-20261218_073757-7tr7t3f2",
+    "offline-run-20261218_074840-qgkg7edi"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "afb0592c472035d21d27eb6d6aaf61f89c015542e082cc9fe1d267609f91f34a",
+   "local_log_sha256": "12d5ccc37ab5d1bff9748913593fc746d538ebafc8d0420c1b44ffb1253fc673"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+0-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113412-7jzj20mn",
+   "excluded_duplicates": [
+    "offline-run-20261218_073136-whhzerp5",
+    "offline-run-20261218_074215-50zomahr"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "2997131929090de6b62fa701a81c5025be4b518016f47085883908ab80bea042",
+   "local_log_sha256": "11cdcc4e7aa38efa3c240f41823f0bcbab311a92a6c7ddf929f8733bdea80f96"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+0-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113354-64vph5me",
+   "excluded_duplicates": [
+    "offline-run-20261218_073120-4imy4weq",
+    "offline-run-20261218_074156-9x7jxi5u"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "13c7ec61b16fb3d02c92d0a67cf30eb738727c56b7cc6f7a134e077b40687160",
+   "local_log_sha256": "7283f752b7495c0dffb4ab329e91762c2872f19062af6f943573b1871c3795b2"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+1-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113440-bk4pged8",
+   "excluded_duplicates": [
+    "offline-run-20261218_073202-d5zq06lk",
+    "offline-run-20261218_074248-3r1pq4n2"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "40ea52cb716dcff6a6997b37e5e13bf6984b7d50f1869707c423440a1d7ee52c",
+   "local_log_sha256": "a2121d156b8857e44ee532d4f1f75897028c5367048ff468e90b07de9d6fe701"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+1-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113423-jtznrtmv",
+   "excluded_duplicates": [
+    "offline-run-20261218_073146-czb4bzlj",
+    "offline-run-20261218_074226-y1w6f5ot"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "95a1b2a83f11acde77deba25f19a801763b6517a728736b838951ca5744051a7",
+   "local_log_sha256": "41c4c0af27dc5020149d03d9ef1141b1c9b3207b37375d2c756659589f4dbd78"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+2-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113508-gjnq1mx9",
+   "excluded_duplicates": [
+    "offline-run-20261218_073230-31cwi2i8",
+    "offline-run-20261218_074314-vkvjxm97"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "25881c2a41357f847ec6bcc4e3cc14e171467f4e9e88d91d672de6f7e710c424",
+   "local_log_sha256": "5c0c4da8608ccba7d8fd55c62f1e5e0275a5a41bfa8f9fc0ec7e14b7c5e02b83"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+2-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113450-4dshdq5f",
+   "excluded_duplicates": [
+    "offline-run-20261218_073212-m3nkf7e2",
+    "offline-run-20261218_074258-nypztjtb"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "f291f6e8c07c74ace7166a51a40aae669a2a617eed62b017e0c70c1b31e65df5",
+   "local_log_sha256": "719d75a8bc3e58b52015d06722a2dfef8ec78408a205eda6d499cdda20ddad3b"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+4-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113536-1mqh5bkz",
+   "excluded_duplicates": [
+    "offline-run-20261218_073257-p81kmnaf",
+    "offline-run-20261218_074342-645bnkl0"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "a08ec7864d1c3df809094b881068fe605e27c08db0cd577ba1e05ca3d4e16fbc",
+   "local_log_sha256": "8645dce0d9295a9ef713cefd3a53d0e1a911b237a5efe14fb50e6f64113c624c"
+  },
+  {
+   "experiment": "T08B-YTI-A-d+4-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113518-xkigeq3a",
+   "excluded_duplicates": [
+    "offline-run-20261218_073240-78pq698z",
+    "offline-run-20261218_074325-6w8933tu"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "c9908302464abd2467d2fdd65b05530861c401a84d9d112c5d01e0a823d8f63d",
+   "local_log_sha256": "87966b01c30ded3b8301df0e8f8833fd7dcdece83d2de1019cda8dcf41167cb1"
+  },
+  {
+   "experiment": "T08B-YTI-A-d-1-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113343-77rwz7bt",
+   "excluded_duplicates": [
+    "offline-run-20261218_073110-myltnsns",
+    "offline-run-20261218_074143-fexytup0"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "dfbad1bdc5baefb117d7ad81a3161901674f1e8181fcc756a5cd79f4be45c853",
+   "local_log_sha256": "74afcded21131801ec1435f3e1c93e6e2ca626afa03a3dcea56cd81e9481c758"
+  },
+  {
+   "experiment": "T08B-YTI-A-d-1-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113324-ivge3j8t",
+   "excluded_duplicates": [
+    "offline-run-20261218_073054-3ntx2wrf",
+    "offline-run-20261218_074126-j4fkr4wa"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "d246f6dd1ae4874df20f5df7341d3535bf996b12a2313987baac25373cd88b5d",
+   "local_log_sha256": "51c7e63100f6d676f731e659b7b5b58b04f165766bf16544b63a52650208a0f4"
+  },
+  {
+   "experiment": "T08B-YTI-A-d-2-finch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113312-z2rbd4lq",
+   "excluded_duplicates": [
+    "offline-run-20261218_073043-pf5sgh6i",
+    "offline-run-20261218_074116-ss5mauwf"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "5377714e896a13bd971d516de8277b5f4f85cd3ebf30b2ab5daa2a442121fd87",
+   "local_log_sha256": "76b0de3fbbc72e1f3e06cc5313013e182380ec58f1fc1b0979cb3b5ade202d9f"
+  },
+  {
+   "experiment": "T08B-YTI-A-d-2-twfinch-avg",
+   "notebook": "05_k_sensitivity",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_113252-e69c6ail",
+   "excluded_duplicates": [
+    "offline-run-20261218_073025-9i2lwzd0",
+    "offline-run-20261218_074056-mys4m4yt"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "8503226d3888c2f3c55630f5ec9dd94c2e70a117386703ff91eceb402f9eb6b6",
+   "local_log_sha256": "b4a8e490f81cb99d9b8be1ac66e351f41f7aa8385fc17b2fb5f3204c883d86bc"
+  },
+  {
+   "experiment": "T09-GES-equal_split-avg",
+   "notebook": "04_gesture",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110819-ifkegukj",
+   "excluded_duplicates": [
+    "offline-run-20261218_032125-g43qhrrc",
+    "offline-run-20261218_070108-hhz43uku"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "ea35857602eb4ed81452615faf82a6b05c11ce6201435537d6b0ba6df52f70c9",
+   "local_log_sha256": "6a1de04827ac9a7c385a5e5f5f0fd9e9142273d5e46c035c9fed6abc29c09566"
+  },
+  {
+   "experiment": "T09-GES-finch-avg",
+   "notebook": "04_gesture",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110824-b9pvripm",
+   "excluded_duplicates": [
+    "offline-run-20261218_032138-wciy1v3y",
+    "offline-run-20261218_070113-q7kxgfxh"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "340f1a993eb6ea20545c598efb845c2ded66688ae0dfc767985c4d4e016183d0",
+   "local_log_sha256": "75552e401c0c0f48a2c23311165b53fd23158a90873089431bbbb845b577ad61"
+  },
+  {
+   "experiment": "T09-GES-kmeans-avg-s42",
+   "notebook": "04_gesture",
+   "seed": 42,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110822-ppb46bcl",
+   "excluded_duplicates": [
+    "offline-run-20261218_032130-gn9daqej",
+    "offline-run-20261218_070111-hi364m70"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "445cf167588a501a67edd0d470c3913f08062796681c11ebdf6a88b24e3c65df",
+   "local_log_sha256": "a50004f5cdd617aa3c1491e1c6248a735543d78926641cac0901d2d5307953f4"
+  },
+  {
+   "experiment": "T09-GES-kmeans-avg-s43",
+   "notebook": "04_gesture",
+   "seed": 43,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110823-4etf4n1p",
+   "excluded_duplicates": [
+    "offline-run-20261218_032131-sttzpx10",
+    "offline-run-20261218_070112-7f9yx8l7"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "4d3de86d9271567e18eb1e69ba56fabfcfb9a94346e77521a44a907245416ee3",
+   "local_log_sha256": "bf70c51056ea479d3f290ec7a5bb4d0bd015edb61d3b6cf46798076510355b84"
+  },
+  {
+   "experiment": "T09-GES-kmeans-avg-s44",
+   "notebook": "04_gesture",
+   "seed": 44,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110823-nv8lyz7d",
+   "excluded_duplicates": [
+    "offline-run-20261218_032133-sxmjnc07",
+    "offline-run-20261218_070112-bs9eu7yd"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "83066f659918ed13dedcf518d8e1b73eb64f37eda5852b4b3f31cbd9c56c9552",
+   "local_log_sha256": "93e5f49c6d781893db4757cbb30200dfea7c26b8a7be2741e7fa028f5bd47909"
+  },
+  {
+   "experiment": "T09-GES-kmeans-avg-s45",
+   "notebook": "04_gesture",
+   "seed": 45,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110823-q2nghas5",
+   "excluded_duplicates": [
+    "offline-run-20261218_032135-hm0ayncg",
+    "offline-run-20261218_070112-cb3dyw6s"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "7d8f27e5612f2f43df9869738ae38f13c0abd4185a19de96798dc88167e9b189",
+   "local_log_sha256": "f11f6619179bd701a1996ea56b2429c8639e75385096dce95f96011d89aea876"
+  },
+  {
+   "experiment": "T09-GES-kmeans-avg-s46",
+   "notebook": "04_gesture",
+   "seed": 46,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110824-eku93z82",
+   "excluded_duplicates": [
+    "offline-run-20261218_032137-ysi5xdjw",
+    "offline-run-20261218_070113-tsnsqr8l"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "3ff127b4382b4a14a28a5538641151ffc6d0c57c6ac83ac3747143163304730d",
+   "local_log_sha256": "bf4ab5573338e6e3ffe8e33db578c8b0aa3dbc04b7012484fca516f129112f34"
+  },
+  {
+   "experiment": "T09-GES-twfinch-author-avg",
+   "notebook": "04_gesture",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110827-b12muwgs",
+   "excluded_duplicates": [
+    "offline-run-20261218_032144-0g1de77z",
+    "offline-run-20261218_070116-hhfhzask"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "47f08491d062a0f720a5a7f6b7d737991832c4ff2d71f2b9fb7ce23f0e3827a2",
+   "local_log_sha256": "753c49114df4367fc37576db5b27f4dc265df1bff10732879901a271953291ff"
+  },
+  {
+   "experiment": "T09-GES-twfinch-avg",
+   "notebook": "04_gesture",
+   "seed": null,
+   "alpha": null,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110824-jv05tt1o",
+   "excluded_duplicates": [
+    "offline-run-20261218_032139-rtnvilc6",
+    "offline-run-20261218_070113-k93des3p"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "eee3a93b4a1753a52d70756ab83481c2cd1bde9d4cccfe530d93aca464925d3a",
+   "local_log_sha256": "ba52dfa3cb9e59f818aafacf30e1fb2cd2ba8a70f6d42d89ca0755b2575fc1f7"
+  },
+  {
+   "experiment": "T09-GES-twfinch-avg-a0",
+   "notebook": "04_gesture",
+   "seed": null,
+   "alpha": 0,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110827-yg81j83w",
+   "excluded_duplicates": [
+    "offline-run-20261218_032145-28kd8h82",
+    "offline-run-20261218_070116-w3cpeqnf"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "6bfe2414fb40c4a399099858fa002297fe1aec4b959918085e626cce118efa5e",
+   "local_log_sha256": "eb76d9c2deb8e66b8bf86508d0fdf6b3430793e8a2c4d852fc44765eb508f8bf"
+  },
+  {
+   "experiment": "T09-GES-twfinch-avg-a2",
+   "notebook": "04_gesture",
+   "seed": null,
+   "alpha": 2,
+   "k_mode": "avg",
+   "n_candidates": 3,
+   "selected_run": "offline-run-20261218_110828-w6u3d2uc",
+   "excluded_duplicates": [
+    "offline-run-20261218_032145-dh9x0sr6",
+    "offline-run-20261218_070117-gg3f0p8g"
+   ],
+   "status": "OK (older duplicates excluded)",
+   "wandb_file_sha256": "8c189eea89c28939b6e802cca20b136d3b2ad1aab41b44402898fc0ceb1b7518",
+   "local_log_sha256": "6e52082e0140b1263aee889b633798539c558c4e8d9473eb8a1b2314943f79f0"
+  }
+ ],
+ "summary": {
+  "final_experiments": 74,
+  "selected_runs": 74,
+  "missing": [],
+  "excluded": [
+   {
+    "run": "offline-run-20261218_031954-06ernu01",
+    "name": "T06-HE-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032004-xg2htbub",
+    "name": "T07-YTI-A-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032125-g43qhrrc",
+    "name": "T09-GES-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032130-gn9daqej",
+    "name": "T09-GES-kmeans-avg-s42",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032131-sttzpx10",
+    "name": "T09-GES-kmeans-avg-s43",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032133-sxmjnc07",
+    "name": "T09-GES-kmeans-avg-s44",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032135-hm0ayncg",
+    "name": "T09-GES-kmeans-avg-s45",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032137-ysi5xdjw",
+    "name": "T09-GES-kmeans-avg-s46",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032138-wciy1v3y",
+    "name": "T09-GES-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032139-rtnvilc6",
+    "name": "T09-GES-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032144-0g1de77z",
+    "name": "T09-GES-twfinch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032145-28kd8h82",
+    "name": "T09-GES-twfinch-avg-a0",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032145-dh9x0sr6",
+    "name": "T09-GES-twfinch-avg-a2",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032211-odtpyr15",
+    "name": "T06-HE-kmeans-avg-s42",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032212-1y1hd4lq",
+    "name": "T07-YTI-A-kmeans-avg-s42",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032450-yi2tmfzo",
+    "name": "T07-YTI-A-kmeans-avg-s43",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_032555-414evtbb",
+    "name": "T06-HE-kmeans-avg-s43",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_033027-8lhnyva2",
+    "name": "T07-YTI-A-kmeans-avg-s44",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_033453-zxccipcp",
+    "name": "T06-HE-kmeans-avg-s44",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_033538-030mixaf",
+    "name": "T07-YTI-A-kmeans-avg-s45",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035403-r1okytti",
+    "name": "T06-HE-kmeans-avg-s45",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035409-sn55jji0",
+    "name": "T07-YTI-A-kmeans-avg-s46",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035438-xj4nphwo",
+    "name": "T07-YTI-A-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035453-vu0wyd9c",
+    "name": "T07-YTI-A-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035455-vt7t24at",
+    "name": "T06-HE-kmeans-avg-s46",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035507-5f629szy",
+    "name": "T07-YTI-A-twfinch-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035523-9vnmaxtn",
+    "name": "T07-YTI-A-twfinch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035535-hu27px1b",
+    "name": "T07-YTI-A-twfinch-author-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035535-q9vujou8",
+    "name": "T07-YTI-B-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035553-spefpxv8",
+    "name": "T06-HE-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035747-vy9gb6sm",
+    "name": "T06-HE-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_035944-na1ilh56",
+    "name": "T06-HE-twfinch-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_040152-39iovq8j",
+    "name": "T06-HE-twfinch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_040358-jcame1gy",
+    "name": "T06-HE-twfinch-author-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_040614-xhkmm608",
+    "name": "T06-HE-finch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054729-z47cqbml",
+    "name": "T08-HE-twfinch-avg-a0",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054755-1k2qjwi2",
+    "name": "T08-HE-twfinch-avg-a0.5",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054817-mq6a9v0j",
+    "name": "T08-HE-twfinch-avg-a1",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054840-nbt0hjjh",
+    "name": "T08-HE-twfinch-avg-a2",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054904-juk1qm7v",
+    "name": "T08-HE-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054912-beb8h1iq",
+    "name": "T08-YTI-A-twfinch-avg-a0",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054920-vi50stvd",
+    "name": "T08-YTI-A-twfinch-avg-a0.5",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054928-efubdzvq",
+    "name": "T08-YTI-A-twfinch-avg-a1",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054935-p9jw9glr",
+    "name": "T08-YTI-A-twfinch-avg-a2",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_054949-cj0q9821",
+    "name": "T08-YTI-A-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_063718-kqt8tymf",
+    "name": "T07-YTI-A-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_064531-yzfyv4sl",
+    "name": "T07-YTI-A-kmeans-avg-s42",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_064711-er2d6qtl",
+    "name": "T07-YTI-A-kmeans-avg-s43",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_064849-emgf1bki",
+    "name": "T07-YTI-A-kmeans-avg-s44",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065030-x9cp8kat",
+    "name": "T07-YTI-A-kmeans-avg-s45",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065211-z1ltvfr4",
+    "name": "T07-YTI-A-kmeans-avg-s46",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065229-3fsxmf9n",
+    "name": "T07-YTI-A-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065241-638m07ea",
+    "name": "T07-YTI-A-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065252-0flb8oet",
+    "name": "T07-YTI-A-twfinch-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065304-a8f9r1ls",
+    "name": "T07-YTI-A-twfinch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065314-60ibv6qp",
+    "name": "T07-YTI-A-twfinch-author-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065315-vyhsm3sy",
+    "name": "T07-YTI-B-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065753-rub8iub4",
+    "name": "T07-YTI-B-kmeans-avg-s42",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065828-injqiw7y",
+    "name": "T07-YTI-B-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065850-gwrk3pug",
+    "name": "T07-YTI-B-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065912-t4nyul7z",
+    "name": "T07-YTI-B-twfinch-gt",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_065927-dhrkl9ds",
+    "name": "T07-YTI-B-twfinch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070108-hhz43uku",
+    "name": "T09-GES-equal_split-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070111-hi364m70",
+    "name": "T09-GES-kmeans-avg-s42",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070112-7f9yx8l7",
+    "name": "T09-GES-kmeans-avg-s43",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070112-bs9eu7yd",
+    "name": "T09-GES-kmeans-avg-s44",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070112-cb3dyw6s",
+    "name": "T09-GES-kmeans-avg-s45",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070113-k93des3p",
+    "name": "T09-GES-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070113-q7kxgfxh",
+    "name": "T09-GES-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070113-tsnsqr8l",
+    "name": "T09-GES-kmeans-avg-s46",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070116-hhfhzask",
+    "name": "T09-GES-twfinch-author-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070116-w3cpeqnf",
+    "name": "T09-GES-twfinch-avg-a0",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_070117-gg3f0p8g",
+    "name": "T09-GES-twfinch-avg-a2",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073025-9i2lwzd0",
+    "name": "T08B-YTI-A-d-2-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073043-pf5sgh6i",
+    "name": "T08B-YTI-A-d-2-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073054-3ntx2wrf",
+    "name": "T08B-YTI-A-d-1-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073110-myltnsns",
+    "name": "T08B-YTI-A-d-1-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073120-4imy4weq",
+    "name": "T08B-YTI-A-d+0-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073136-whhzerp5",
+    "name": "T08B-YTI-A-d+0-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073146-czb4bzlj",
+    "name": "T08B-YTI-A-d+1-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073202-d5zq06lk",
+    "name": "T08B-YTI-A-d+1-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073212-m3nkf7e2",
+    "name": "T08B-YTI-A-d+2-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073230-31cwi2i8",
+    "name": "T08B-YTI-A-d+2-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073240-78pq698z",
+    "name": "T08B-YTI-A-d+4-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073257-p81kmnaf",
+    "name": "T08B-YTI-A-d+4-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073322-4l7s2f2s",
+    "name": "T08B-HE-K2-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073351-6okhwjnd",
+    "name": "T08B-HE-K2-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073417-zhj5d0fq",
+    "name": "T08B-HE-K3-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073445-ryptamr9",
+    "name": "T08B-HE-K3-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073511-xchimlp4",
+    "name": "T08B-HE-K4-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073540-387xgf56",
+    "name": "T08B-HE-K4-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073606-iqnjy6lv",
+    "name": "T08B-HE-K5-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073634-k340dl5q",
+    "name": "T08B-HE-K5-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073701-e93og5x4",
+    "name": "T08B-HE-K6-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073730-0xzv7b3a",
+    "name": "T08B-HE-K6-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073757-7tr7t3f2",
+    "name": "T08B-HE-K7-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_073826-k2srmwg2",
+    "name": "T08B-HE-K7-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074056-mys4m4yt",
+    "name": "T08B-YTI-A-d-2-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074116-ss5mauwf",
+    "name": "T08B-YTI-A-d-2-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074126-j4fkr4wa",
+    "name": "T08B-YTI-A-d-1-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074143-fexytup0",
+    "name": "T08B-YTI-A-d-1-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074156-9x7jxi5u",
+    "name": "T08B-YTI-A-d+0-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074215-50zomahr",
+    "name": "T08B-YTI-A-d+0-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074226-y1w6f5ot",
+    "name": "T08B-YTI-A-d+1-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074248-3r1pq4n2",
+    "name": "T08B-YTI-A-d+1-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074258-nypztjtb",
+    "name": "T08B-YTI-A-d+2-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074314-vkvjxm97",
+    "name": "T08B-YTI-A-d+2-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074325-6w8933tu",
+    "name": "T08B-YTI-A-d+4-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074342-645bnkl0",
+    "name": "T08B-YTI-A-d+4-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074407-o9gymebg",
+    "name": "T08B-HE-K2-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074435-l22ewod8",
+    "name": "T08B-HE-K2-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074502-tvsyrd85",
+    "name": "T08B-HE-K3-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074530-fcvvr1dh",
+    "name": "T08B-HE-K3-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074556-8b8ijsms",
+    "name": "T08B-HE-K4-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074624-37pnle0a",
+    "name": "T08B-HE-K4-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074651-2r91ugqe",
+    "name": "T08B-HE-K5-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074719-sp4lu3dl",
+    "name": "T08B-HE-K5-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074745-dg8anxx1",
+    "name": "T08B-HE-K6-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074814-o5gipd67",
+    "name": "T08B-HE-K6-finch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074840-qgkg7edi",
+    "name": "T08B-HE-K7-twfinch-avg",
+    "reason": "duplicate of newer run"
+   },
+   {
+    "run": "offline-run-20261218_074909-13d8wc94",
+    "name": "T08B-HE-K7-finch-avg",
+    "reason": "duplicate of newer run"
+   }
+  ],
+  "uploaded_files_scanned": 148,
+  "uploaded_findings": [
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112526-nr3iow3e\\run-nr3iow3e.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112904-xh80oq85\\run-xh80oq85.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112605-1yyckm9b\\run-1yyckm9b.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112757-5vfd3jl9\\run-5vfd3jl9.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113031-b5domola\\run-b5domola.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113103-1pkumo34\\run-1pkumo34.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112932-y96m43r3\\run-y96m43r3.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112959-95r8p6ks\\run-95r8p6ks.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110841-bjzxmgrj\\run-bjzxmgrj.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111649-y8b5cwo7\\run-y8b5cwo7.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111209-4dban2ii\\run-4dban2ii.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111632-v6jyx3t4\\run-v6jyx3t4.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111722-xbjox0jp\\run-xbjox0jp.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111700-8nojy274\\run-8nojy274.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111711-f461iu3n\\run-f461iu3n.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111733-cuy2lbph\\run-cuy2lbph.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112235-r3r72qvt\\run-r3r72qvt.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112200-1gaa3pdn\\run-1gaa3pdn.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112336-3age7xlw\\run-3age7xlw.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112257-zu05l649\\run-zu05l649.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112319-kcdnrwgj\\run-kcdnrwgj.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123330-wuj8bodj\\run-wuj8bodj.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123220-9njvx65v\\run-9njvx65v.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123243-ur9ijvht\\run-ur9ijvht.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123339-0vk4ror6\\run-0vk4ror6.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123354-oifmsxag\\run-oifmsxag.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123402-euawbiov\\run-euawbiov.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113633-v00prz2g\\run-v00prz2g.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113603-l37acu7n\\run-l37acu7n.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113730-ax31lylj\\run-ax31lylj.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113828-n99pnzsc\\run-n99pnzsc.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113758-dctjiifd\\run-dctjiifd.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113926-jxqvuxgu\\run-jxqvuxgu.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113856-m0q3ahr5\\run-m0q3ahr5.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113954-ja0xw8hj\\run-ja0xw8hj.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114052-l63hy8sc\\run-l63hy8sc.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113412-7jzj20mn\\run-7jzj20mn.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113354-64vph5me\\run-64vph5me.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113440-bk4pged8\\run-bk4pged8.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113423-jtznrtmv\\run-jtznrtmv.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113508-gjnq1mx9\\run-gjnq1mx9.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113536-1mqh5bkz\\run-1mqh5bkz.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113518-xkigeq3a\\run-xkigeq3a.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113324-ivge3j8t\\run-ivge3j8t.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113312-z2rbd4lq\\run-z2rbd4lq.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113252-e69c6ail\\run-e69c6ail.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110819-ifkegukj\\run-ifkegukj.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-b9pvripm\\run-b9pvripm.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110822-ppb46bcl\\run-ppb46bcl.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-4etf4n1p\\run-4etf4n1p.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-nv8lyz7d\\run-nv8lyz7d.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-q2nghas5\\run-q2nghas5.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110827-b12muwgs\\run-b12muwgs.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110827-yg81j83w\\run-yg81j83w.wandb",
+    "pattern": "uuid",
+    "context": "[redacted]",
+    "benign_per_run_uuid": true
+   }
+  ],
+  "uploaded_non_benign_findings": 0,
+  "uploaded_pass": true,
+  "distinct_uuid_values": 54,
+  "max_runs_sharing_a_uuid": 1,
+  "local_only_files_scanned": 148,
+  "local_only_findings": [
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112526-nr3iow3e\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112526-nr3iow3e\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113131-ztscjrfi\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113131-ztscjrfi\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112904-xh80oq85\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112904-xh80oq85\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112605-1yyckm9b\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112605-1yyckm9b\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112642-xci8iphw\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112642-xci8iphw\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112720-lvmo0wtc\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112720-lvmo0wtc\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112757-5vfd3jl9\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112757-5vfd3jl9\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112835-39ym6fdi\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112835-39ym6fdi\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113031-b5domola\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113031-b5domola\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113103-1pkumo34\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113103-1pkumo34\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112932-y96m43r3\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112932-y96m43r3\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112959-95r8p6ks\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112959-95r8p6ks\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110841-bjzxmgrj\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110841-bjzxmgrj\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111649-y8b5cwo7\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111649-y8b5cwo7\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111034-x8j5or8z\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111034-x8j5or8z\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111209-4dban2ii\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111209-4dban2ii\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111337-bme1w8nq\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111337-bme1w8nq\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111504-43vd0x7n\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111504-43vd0x7n\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111632-v6jyx3t4\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111632-v6jyx3t4\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111722-xbjox0jp\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111722-xbjox0jp\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111733-0h7w16e6\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111733-0h7w16e6\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111700-8nojy274\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111700-8nojy274\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111711-f461iu3n\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111711-f461iu3n\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111733-cuy2lbph\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_111733-cuy2lbph\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112235-r3r72qvt\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112235-r3r72qvt\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112200-1gaa3pdn\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112200-1gaa3pdn\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112336-3age7xlw\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112336-3age7xlw\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112257-zu05l649\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112257-zu05l649\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112319-kcdnrwgj\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_112319-kcdnrwgj\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123330-wuj8bodj\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123330-wuj8bodj\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123156-ysswklgn\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123156-ysswklgn\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123220-9njvx65v\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123220-9njvx65v\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123243-ur9ijvht\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123243-ur9ijvht\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123305-wh7lrpmm\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123305-wh7lrpmm\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123414-jf2k5101\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123414-jf2k5101\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123339-0vk4ror6\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123339-0vk4ror6\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123346-zx6zgz0v\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123346-zx6zgz0v\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123354-oifmsxag\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123354-oifmsxag\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123402-euawbiov\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_123402-euawbiov\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113633-v00prz2g\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113633-v00prz2g\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113603-l37acu7n\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113603-l37acu7n\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113730-ax31lylj\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113730-ax31lylj\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113701-2cida5zz\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113701-2cida5zz\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113828-n99pnzsc\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113828-n99pnzsc\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113758-dctjiifd\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113758-dctjiifd\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113926-jxqvuxgu\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113926-jxqvuxgu\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113856-m0q3ahr5\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113856-m0q3ahr5\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114024-ipwjwiib\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114024-ipwjwiib\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113954-ja0xw8hj\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113954-ja0xw8hj\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114121-ugl1pqi7\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114121-ugl1pqi7\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114052-l63hy8sc\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_114052-l63hy8sc\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113412-7jzj20mn\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113412-7jzj20mn\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113354-64vph5me\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113354-64vph5me\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113440-bk4pged8\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113440-bk4pged8\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113423-jtznrtmv\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113423-jtznrtmv\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113508-gjnq1mx9\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113508-gjnq1mx9\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113450-4dshdq5f\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113450-4dshdq5f\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113536-1mqh5bkz\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113536-1mqh5bkz\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113518-xkigeq3a\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113518-xkigeq3a\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113343-77rwz7bt\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113343-77rwz7bt\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113324-ivge3j8t\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113324-ivge3j8t\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113312-z2rbd4lq\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113312-z2rbd4lq\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113252-e69c6ail\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_113252-e69c6ail\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110819-ifkegukj\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110819-ifkegukj\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-b9pvripm\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-b9pvripm\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110822-ppb46bcl\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110822-ppb46bcl\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-4etf4n1p\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-4etf4n1p\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-nv8lyz7d\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-nv8lyz7d\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-q2nghas5\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110823-q2nghas5\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-eku93z82\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-eku93z82\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110827-b12muwgs\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110827-b12muwgs\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-jv05tt1o\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110824-jv05tt1o\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110827-yg81j83w\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110827-yg81j83w\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110828-w6u3d2uc\\logs\\debug.log",
+    "pattern": "windows_path",
+    "context": "[redacted]"
+   },
+   {
+    "file": "logs\\wandb\\offline-run-20261218_110828-w6u3d2uc\\logs\\debug.log",
+    "pattern": "project_path",
+    "context": "[redacted]"
+   }
+  ],
+  "note": "local-only = run-dir logs/*.log; `wandb sync` uploads run-*.wandb and files/*, not logs/. Still not to be published."
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "paired": {
+    "wins": 448,
+    "losses": 421,
+    "ties": 68,
+    "mean_d_mof": 0.6207570981291402,
+    "median_d_mof": 0.0,
+    "mean_d_iou": 1.0928169955452922,
+    "wilcoxon_p": 0.17575754842876357
+  },
+  "by_n_gt": [
+    {
+      "n_gt": 2,
+      "d_mof_mean": -2.84,
+      "d_mof_count": 239,
+      "d_iou_mean": -2.93,
+      "d_iou_count": 239
+    },
+    {
+      "n_gt": 3,
+      "d_mof_mean": 1.69,
+      "d_mof_count": 562,
+      "d_iou_mean": 2.47,
+      "d_iou_count": 562
+    },
+    {
+      "n_gt": 4,
+      "d_mof_mean": 1.46,
+      "d_mof_count": 113,
+      "d_iou_mean": 2.11,
+      "d_iou_count": 113
+    },
+    {
+      "n_gt": 5,
+      "d_mof_mean": 6.92,
+      "d_mof_count": 18,
+      "d_iou_mean": 4.89,
+      "d_iou_count": 18
+    },
+    {
+      "n_gt": 6,
+      "d_mof_mean": 1.79,
+      "d_mof_count": 4,
+      "d_iou_mean": 1.5,
+      "d_iou_count": 4
+    },
+    {
+      "n_gt": 7,
+      "d_mof_mean": 11.94,
+      "d_mof_count": 1,
+      "d_iou_mean": 5.13,
+      "d_iou_count": 1
+    }
+  ]
+}

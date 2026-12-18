@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "HE",
+    "videos": 937,
+    "N_mean": 830.6872998932764,
+    "P1_mean": 250.92636072572037,
+    "P1_over_N": 0.30223443305791836,
+    "levels_mean": 4.451440768409818,
+    "levels_max": 6,
+    "halving_ok": 937,
+    "levels_le_log2N": 937,
+    "strictly_decreasing": 937
+  },
+  {
+    "dataset": "YTI-A",
+    "videos": 149,
+    "N_mean": 270.71812080536915,
+    "P1_mean": 78.59731543624162,
+    "P1_over_N": 0.2906869087159146,
+    "levels_mean": 3.557046979865772,
+    "levels_max": 5,
+    "halving_ok": 149,
+    "levels_le_log2N": 149,
+    "strictly_decreasing": 149
+  }
+]

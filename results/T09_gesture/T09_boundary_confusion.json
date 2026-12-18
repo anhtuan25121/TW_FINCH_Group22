@@ -1,0 +1,392 @@
+{
+  "boundary": [
+    {
+      "seq": "a1",
+      "method": "equal_split",
+      "boundary_P": 0.25,
+      "boundary_R": 0.021739130434782608,
+      "boundary_F1": 0.04,
+      "segments_pred": 5,
+      "segments_gt": 47
+    },
+    {
+      "seq": "a1",
+      "method": "kmeans",
+      "boundary_P": 0.23148148148148148,
+      "boundary_R": 0.5434782608695652,
+      "boundary_F1": 0.3246753246753247,
+      "segments_pred": 109,
+      "segments_gt": 47
+    },
+    {
+      "seq": "a1",
+      "method": "finch",
+      "boundary_P": 0.18571428571428572,
+      "boundary_R": 0.2826086956521739,
+      "boundary_F1": 0.22413793103448276,
+      "segments_pred": 71,
+      "segments_gt": 47
+    },
+    {
+      "seq": "a1",
+      "method": "twfinch",
+      "boundary_P": 0.6,
+      "boundary_R": 0.13043478260869565,
+      "boundary_F1": 0.21428571428571427,
+      "segments_pred": 11,
+      "segments_gt": 47
+    },
+    {
+      "seq": "a2",
+      "method": "equal_split",
+      "boundary_P": 0.0,
+      "boundary_R": 0.0,
+      "boundary_F1": 0.0,
+      "segments_pred": 5,
+      "segments_gt": 49
+    },
+    {
+      "seq": "a2",
+      "method": "kmeans",
+      "boundary_P": 0.4230769230769231,
+      "boundary_R": 0.4583333333333333,
+      "boundary_F1": 0.43999999999999995,
+      "segments_pred": 53,
+      "segments_gt": 49
+    },
+    {
+      "seq": "a2",
+      "method": "finch",
+      "boundary_P": 0.4098360655737705,
+      "boundary_R": 0.5208333333333334,
+      "boundary_F1": 0.45871559633027525,
+      "segments_pred": 62,
+      "segments_gt": 49
+    },
+    {
+      "seq": "a2",
+      "method": "twfinch",
+      "boundary_P": 0.7692307692307693,
+      "boundary_R": 0.20833333333333334,
+      "boundary_F1": 0.32786885245901637,
+      "segments_pred": 14,
+      "segments_gt": 49
+    },
+    {
+      "seq": "a3",
+      "method": "equal_split",
+      "boundary_P": 0.75,
+      "boundary_R": 0.04477611940298507,
+      "boundary_F1": 0.08450704225352113,
+      "segments_pred": 5,
+      "segments_gt": 68
+    },
+    {
+      "seq": "a3",
+      "method": "kmeans",
+      "boundary_P": 0.44680851063829785,
+      "boundary_R": 0.31343283582089554,
+      "boundary_F1": 0.3684210526315789,
+      "segments_pred": 48,
+      "segments_gt": 68
+    },
+    {
+      "seq": "a3",
+      "method": "finch",
+      "boundary_P": 0.4,
+      "boundary_R": 0.3283582089552239,
+      "boundary_F1": 0.36065573770491804,
+      "segments_pred": 56,
+      "segments_gt": 68
+    },
+    {
+      "seq": "a3",
+      "method": "twfinch",
+      "boundary_P": 0.5,
+      "boundary_R": 0.05970149253731343,
+      "boundary_F1": 0.10666666666666667,
+      "segments_pred": 9,
+      "segments_gt": 68
+    },
+    {
+      "seq": "b1",
+      "method": "equal_split",
+      "boundary_P": 0.5,
+      "boundary_R": 0.03508771929824561,
+      "boundary_F1": 0.06557377049180328,
+      "segments_pred": 5,
+      "segments_gt": 58
+    },
+    {
+      "seq": "b1",
+      "method": "kmeans",
+      "boundary_P": 0.4117647058823529,
+      "boundary_R": 0.24561403508771928,
+      "boundary_F1": 0.3076923076923077,
+      "segments_pred": 35,
+      "segments_gt": 58
+    },
+    {
+      "seq": "b1",
+      "method": "finch",
+      "boundary_P": 0.5652173913043478,
+      "boundary_R": 0.22807017543859648,
+      "boundary_F1": 0.32499999999999996,
+      "segments_pred": 24,
+      "segments_gt": 58
+    },
+    {
+      "seq": "b1",
+      "method": "twfinch",
+      "boundary_P": 0.7142857142857143,
+      "boundary_R": 0.08771929824561403,
+      "boundary_F1": 0.15625,
+      "segments_pred": 8,
+      "segments_gt": 58
+    },
+    {
+      "seq": "b3",
+      "method": "equal_split",
+      "boundary_P": 0.75,
+      "boundary_R": 0.05,
+      "boundary_F1": 0.09375000000000001,
+      "segments_pred": 5,
+      "segments_gt": 61
+    },
+    {
+      "seq": "b3",
+      "method": "kmeans",
+      "boundary_P": 0.3125,
+      "boundary_R": 0.3333333333333333,
+      "boundary_F1": 0.3225806451612903,
+      "segments_pred": 65,
+      "segments_gt": 61
+    },
+    {
+      "seq": "b3",
+      "method": "finch",
+      "boundary_P": 0.46511627906976744,
+      "boundary_R": 0.3333333333333333,
+      "boundary_F1": 0.3883495145631068,
+      "segments_pred": 44,
+      "segments_gt": 61
+    },
+    {
+      "seq": "b3",
+      "method": "twfinch",
+      "boundary_P": 0.25,
+      "boundary_R": 0.016666666666666666,
+      "boundary_F1": 0.03125,
+      "segments_pred": 5,
+      "segments_gt": 61
+    },
+    {
+      "seq": "c1",
+      "method": "equal_split",
+      "boundary_P": 0.5,
+      "boundary_R": 0.04,
+      "boundary_F1": 0.07407407407407407,
+      "segments_pred": 5,
+      "segments_gt": 51
+    },
+    {
+      "seq": "c1",
+      "method": "kmeans",
+      "boundary_P": 0.37142857142857144,
+      "boundary_R": 0.26,
+      "boundary_F1": 0.30588235294117644,
+      "segments_pred": 36,
+      "segments_gt": 51
+    },
+    {
+      "seq": "c1",
+      "method": "finch",
+      "boundary_P": 0.3076923076923077,
+      "boundary_R": 0.24,
+      "boundary_F1": 0.26966292134831465,
+      "segments_pred": 40,
+      "segments_gt": 51
+    },
+    {
+      "seq": "c1",
+      "method": "twfinch",
+      "boundary_P": 0.35714285714285715,
+      "boundary_R": 0.1,
+      "boundary_F1": 0.15625,
+      "segments_pred": 15,
+      "segments_gt": 51
+    },
+    {
+      "seq": "c3",
+      "method": "equal_split",
+      "boundary_P": 0.75,
+      "boundary_R": 0.05,
+      "boundary_F1": 0.09375000000000001,
+      "segments_pred": 5,
+      "segments_gt": 61
+    },
+    {
+      "seq": "c3",
+      "method": "kmeans",
+      "boundary_P": 0.22,
+      "boundary_R": 0.18333333333333332,
+      "boundary_F1": 0.2,
+      "segments_pred": 51,
+      "segments_gt": 61
+    },
+    {
+      "seq": "c3",
+      "method": "finch",
+      "boundary_P": 0.22033898305084745,
+      "boundary_R": 0.21666666666666667,
+      "boundary_F1": 0.21848739495798322,
+      "segments_pred": 60,
+      "segments_gt": 61
+    },
+    {
+      "seq": "c3",
+      "method": "twfinch",
+      "boundary_P": 0.2777777777777778,
+      "boundary_R": 0.08333333333333333,
+      "boundary_F1": 0.1282051282051282,
+      "segments_pred": 19,
+      "segments_gt": 61
+    }
+  ],
+  "confusion": {
+    "kmeans": [
+      [
+        2267,
+        446,
+        13,
+        28,
+        15,
+        0
+      ],
+      [
+        758,
+        486,
+        216,
+        396,
+        241,
+        0
+      ],
+      [
+        413,
+        372,
+        1018,
+        549,
+        598,
+        0
+      ],
+      [
+        200,
+        190,
+        100,
+        388,
+        120,
+        0
+      ],
+      [
+        502,
+        126,
+        114,
+        157,
+        188,
+        0
+      ]
+    ],
+    "finch": [
+      [
+        2255,
+        319,
+        0,
+        135,
+        60,
+        0
+      ],
+      [
+        594,
+        697,
+        188,
+        295,
+        323,
+        0
+      ],
+      [
+        510,
+        778,
+        877,
+        321,
+        464,
+        0
+      ],
+      [
+        186,
+        251,
+        83,
+        352,
+        126,
+        0
+      ],
+      [
+        471,
+        240,
+        101,
+        88,
+        187,
+        0
+      ]
+    ],
+    "twfinch": [
+      [
+        1579,
+        547,
+        75,
+        274,
+        294,
+        0
+      ],
+      [
+        564,
+        694,
+        336,
+        274,
+        229,
+        0
+      ],
+      [
+        594,
+        570,
+        1076,
+        307,
+        403,
+        0
+      ],
+      [
+        141,
+        275,
+        130,
+        330,
+        122,
+        0
+      ],
+      [
+        383,
+        159,
+        149,
+        132,
+        264,
+        0
+      ]
+    ]
+  },
+  "phases": [
+    "Rest",
+    "Preparation",
+    "Stroke",
+    "Hold",
+    "Retraction",
+    "unmatched"
+  ]
+}

@@ -1,0 +1,29 @@
+# PROGRESS — TW-FINCH Group 22 (cập nhật 2026-12-18)
+
+Hạn chót: 2026-12-19 23:59 (+07), mục tiêu nội bộ 20:00.
+
+| Task | Trạng thái | Bằng chứng |
+|---|---|---|
+| T00 Scope | DONE | docs/SCOPE.md; SHA-256 PDF khớp; CORE A*; nhóm 22 đã đăng ký TW-FINCH; không xung đột |
+| T01 Data | DONE | data/CHECKSUMS.json; docs/DATA.md (HE 937, YTI 149/150, Gesture 9 901) |
+| T02 Setup | DONE | .venv riêng; requirements.txt (pin); scripts/run_all.ps1 + .state.json; TeX: không có engine, tải tectonic bị từ chối → PDF ReportLab + nguồn Overleaf |
+| T03 Spec | DONE | docs/SPEC.md (khoá trước khi đo) |
+| T04 Model | DONE | src/model.py |
+| T05 Tests/Freeze | DONE | 112 tests pass trước freeze; docs/FREEZE.md; mã tác giả ghim c6cf7b6 (HEAD aed08bc lỗi NameError) |
+| T06 HE | DONE | notebooks/01_hollywood.py → results/T06_hollywood |
+| T07 YTI | DONE | notebooks/02_yti.py → results/T07_yti |
+| T08 Ablation | DONE | notebooks/03_ablation.py → results/T08_ablation |
+| T09 Gesture | DONE | notebooks/04_gesture.py → results/T09_gesture |
+| T10 Reconcile/W&B | xem docs/RECONCILIATION.md, docs/WANDB_PRIVACY.md |
+| T11 Report | xem report/ |
+| T12 README | README.md |
+| T13 Audit | docs/AUDIT.md |
+| T14 Handoff | ../TW_FINCH_handoff/ |
+
+Lệnh tiếp theo khi resume: `powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1` (stage đã xong sẽ được bỏ qua).
+
+| T10 Đối chiếu + W&B offline | DONE | docs/RECONCILIATION.md; quét riêng tư 121 run: 0 phát hiện; chưa đồng bộ |
+| T11 Báo cáo | DONE (TeX BLOCKED) | Report.pdf (ReportLab), report/main.tex, report/build/overleaf_TW_FINCH.zip; thân ≈10.2 trang |
+| T12 README | DONE | liên kết công khai: chưa xuất bản |
+| T13 Audit | DONE | docs/AUDIT.md |
+| T14 Bàn giao | DONE | ../TW_FINCH_Group22_submission, ../TW_FINCH_handoff |

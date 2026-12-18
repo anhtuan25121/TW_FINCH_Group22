@@ -1,0 +1,8 @@
+{
+ "remote_runs": 74,
+ "experiment_names_match_manifest": true,
+ "duplicate_names": 0,
+ "metric_means_compared": 370,
+ "mismatches": 0,
+ "method": "mean over per-video records in logs/<exp>.json x100 vs remote summary"
+}

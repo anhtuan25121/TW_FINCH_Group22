@@ -1,0 +1,14 @@
+{
+  "gesture_phase_segmentation.zip": {
+    "sha256": "58e7259cf700fa5001ade8983bea853508c529ede030e97e76decb9952352693",
+    "size": 1943494,
+    "url": "https://archive.ics.uci.edu/static/public/302/gesture+phase+segmentation.zip",
+    "share": "https://archive.ics.uci.edu/dataset/302/gesture+phase+segmentation"
+  },
+  "data.tar.gz": {
+    "sha256": "83e52d4b1bb6785e0338824758ff0b801626a9807cf9aab5b5d867e45adf10f1",
+    "size": 4045063655,
+    "url": "https://bwsyncandshare.kit.edu/s/GtWYdcHckJNtRzJ/download",
+    "share": "https://bwsyncandshare.kit.edu/s/GtWYdcHckJNtRzJ"
+  }
+}
