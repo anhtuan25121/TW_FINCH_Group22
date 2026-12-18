@@ -39,3 +39,4 @@ Lệnh tiếp theo khi resume: `powershell -ExecutionPolicy Bypass -File scripts
 | T28 Dọn FINCH cũ | PARTIAL | chuyển vào FINCH2019_ARCHIVE_20261218; thư mục logs còn dở (bị khóa) |
 | T29 Phân công | DONE | README mục "Phân công công việc" |
 | T30 Báo cáo cuối | DONE | Report.pdf = PDF XeLaTeX (docs/REPORT_STATUS.json) |
+| T31 Tương thích WebAssembly | DONE (phạm vi 04) | notebook 04 chạy trong trình duyệt; 01/02/03/05 không hỗ trợ theo thiết kế; Cloud Server chưa xác minh |

@@ -43,6 +43,7 @@ def main():
         _d = json.loads(_st.read_text(encoding="utf-8"))
         compiled = bool(_d.get("compiled_with_xelatex")) and _d.get("report_pdf_sha256") == hashlib.sha256((ROOT / "Report.pdf").read_bytes()).hexdigest()
     gh = links.get("github")
+    mol_wasm04 = links.get("molab_wasm", {}).get("04_gesture", PENDING)
     wb = links.get("wandb_project")
     sums = json.loads((ROOT / "data" / "CHECKSUMS.json").read_text(encoding="utf-8"))
     rows = []
@@ -126,6 +127,24 @@ Xem tương tác: `.venv\\Scripts\\marimo edit notebooks\\01_hollywood.py`.
 | Notebook | Thực nghiệm | Molab (công khai) | W&B |
 |---|---|---|---|
 {chr(10).join(rows)}
+
+## Chế độ chạy của từng notebook
+
+Trạng thái chỉ ghi **PASS** khi đã được chạy/kiểm thật (ngày kiểm: 2026-12-18/19). Xem trước tĩnh dùng tệp `notebooks/__marimo__/session/*.json`.
+
+| Notebook | Xem trước tĩnh (Molab) | WebAssembly (`…/wasm`) | Molab Cloud Server | Python trên máy (Windows) |
+|---|---|---|---|---|
+| `01_hollywood` | PASS (ẩn danh) | Không hỗ trợ theo thiết kế: cần archive 4 GB và nhiều giờ tính toán; báo `BrowserUnsupportedError` rõ ràng (đã thử trên trình duyệt) | Chưa xác minh | PASS (chạy sạch, ~5–7 phút) |
+| `02_yti` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~17 phút) |
+| `03_ablation` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~52 phút) |
+| `04_gesture` | PASS (ẩn danh) | **PASS** — chạy đủ trong trình duyệt (Edge, hồ sơ sạch, không đăng nhập), số liệu khớp bản chạy trên máy: MoF TW-FINCH 39,8 / FINCH 44,1 / K-Means 44,2 / Equal Split 34,1. Liên kết: {mol_wasm04} | Chưa xác minh | PASS (~15 giây) |
+| `05_k_sensitivity` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~10 phút) |
+
+Ghi chú:
+- **Molab Cloud Server chưa được xác minh** cho bất kỳ notebook nào (nhóm chưa đăng nhập được Molab). Xem trước tĩnh và WebAssembly **không** phải là thực thi trên máy chủ Molab.
+- Trong WebAssembly, notebook 04 bỏ qua cấu hình so sánh với mã tác giả (cần tiến trình con); bảng có ít hơn một dòng "twfinch_author" so với bản chạy trên máy. Dữ liệu Gesture được nạp từ bản sao nguyên byte `data/gesture/` (UCI, CC BY 4.0, kiểm SHA-256) vì trình duyệt không tải trực tiếp được từ UCI (thiếu CORS).
+- Hollywood Extended và YouTube Instructions **không** được đăng lên GitHub/HF/Kaggle (quyền phân phối lại chưa rõ); tái tạo đầy đủ bằng cách chạy trên máy (xem các lệnh ở trên).
+- Yêu cầu của trang môn học là xuất bản notebook lên Molab và đặt liên kết công khai trong README để người chấm đọc mã mà không cần cài marimo; không yêu cầu chạy trên máy chủ Molab.
 
 ## Trạng thái các yêu cầu công bố (trung thực)
 

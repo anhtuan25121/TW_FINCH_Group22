@@ -29,3 +29,7 @@ Tái tạo: `scripts\fetch_data.py authors|gesture` → `scripts\prepare_data.py
 - **b1_raw.csv có đúng 1 dòng nhãn "Preparação"** (dòng dữ liệu 0-based 324). Nhãn này được chuẩn hoá thành `Preparation` khi đánh giá, cách xử lý được ghi trong manifest.
 - Từ vựng 5 pha: Rest, Preparation, Stroke, Hold, Retraction, nên K = 5 cố định. Các pha lặp lại nhiều lần (nhiều đoạn liên tục cùng nhãn). Phân cụm gom theo nhãn chứ không theo đoạn.
 - Các tệp `*_va3.csv` (đặc trưng đã xử lý: vận tốc/gia tốc) không được dùng.
+
+## Bản sao Gesture trong repo (T31)
+
+data/gesture/*_raw.csv là bản sao **nguyên byte** của 7 tệp UCI #302 (CC BY 4.0, ghi công trong data/gesture/README.md), dùng cho chế độ trình duyệt (WebAssembly) vì UCI không gửi CORS. SHA-256 từng tệp nằm trong src/data.py và được kiểm mỗi lần nạp; .gitattributes tắt chuyển đổi EOL để blob trên GitHub giữ đúng byte. Hollywood Extended và YTI không được sao chép.
