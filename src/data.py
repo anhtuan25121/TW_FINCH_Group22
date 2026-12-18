@@ -112,14 +112,13 @@ def _verified(vid: str, text: str) -> str:
     raise ValueError(f"{vid}_raw.csv failed SHA-256 verification")
 
 
-def build_gesture_cache(texts: dict, proc_dir: Path) -> Path:
-    """In-process equivalent of scripts/prepare_data.py ``cache gesture`` (no subprocess, no raw folder).
+def gesture_arrays(texts: dict):
+    """Parse verified gesture CSV texts exactly like scripts/prepare_data.py ``cache gesture`` (in process, no files).
 
     Args:
         texts: sequence id -> verified CSV text.
-        proc_dir: output folder for gesture.npz and gesture_manifest.json.
     Returns:
-        path of gesture.npz. The arrays are identical to the natively built cache (tests/test_data_autoload.py).
+        (dict id -> (X float64 [n, 18], y str array), manifest dict).
     """
     out, manifest = {}, {"dataset": "gesture", "videos": []}
     for vid in sorted(texts):
@@ -137,31 +136,57 @@ def build_gesture_cache(texts: dict, proc_dir: Path) -> Path:
         manifest["videos"].append({"video": vid, "frames": len(body), "already_sorted": bool(np.all(order == np.arange(len(order)))),
                                    "canonicalized_rows": [int(i) for i, p in enumerate(raw) if p == "Preparação"],
                                    "sha256": GESTURE_SHA256[vid]})
+    manifest["total_frames"] = int(sum(v["frames"] for v in manifest["videos"]))
+    return out, manifest
+
+
+def build_gesture_cache(texts: dict, proc_dir: Path) -> Path:
+    """Write gesture.npz + gesture_manifest.json from verified CSV texts (no subprocess).
+
+    Args:
+        texts: sequence id -> verified CSV text.
+        proc_dir: output folder.
+    Returns:
+        path of gesture.npz (arrays identical to the natively built cache; see tests).
+    """
+    out, manifest = gesture_arrays(texts)
     keys = sorted(out)
     proc_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(proc_dir / "gesture.npz", **{f"X__{k}": out[k][0] for k in keys},
                         **{f"y__{k}": out[k][1] for k in keys}, activity=np.array([""] * len(keys)), videos=np.array(keys))
-    manifest["total_frames"] = int(sum(v["frames"] for v in manifest["videos"]))
     (proc_dir / "gesture_manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     return proc_dir / "gesture.npz"
 
 
-def _ensure_in_process(name: str) -> Path:
-    """Browser (WebAssembly) path: no subprocess; Gesture only (small, CC BY 4.0, mirrored in the repo).
+_MEM: dict = {}
+
+
+def browser_dataset(name: str):
+    """Browser (WebAssembly) loader: verified in-memory dataset, no subprocess and no .npz round trip.
+
+    Pyodide's zlib fails to re-read the compressed .npz just written, so the arrays are kept in memory and only the
+    small manifest JSON (read by notebook 04) is written.
 
     Args:
         name: dataset name.
     Returns:
-        path of the cached .npz.
+        list of {"video", "activity", "X", "y"} in sorted video order, or None when not running in the browser.
     Raises:
-        BrowserUnsupportedError: for datasets that need the 4 GB archive and long computation.
+        BrowserUnsupportedError: for datasets that need the 4 GB archive.
     """
+    if not IS_WASM:
+        return None
     if name != "gesture":
         raise BrowserUnsupportedError(
             f"{name} needs the authors' 4 GB archive and hours of computation; it cannot run inside the browser. "
             "Use the static preview (saved outputs) or run natively (see README, 'Chế độ chạy').")
-    texts = {v: _verified(v, _read_gesture_text(v)) for v in GESTURE_SHA256}
-    return build_gesture_cache(texts, PROC)
+    if name not in _MEM:
+        texts = {v: _verified(v, _read_gesture_text(v)) for v in GESTURE_SHA256}
+        out, manifest = gesture_arrays(texts)
+        PROC.mkdir(parents=True, exist_ok=True)
+        (PROC / "gesture_manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+        _MEM[name] = [{"video": k, "activity": "", "X": out[k][0].astype(np.float64), "y": out[k][1]} for k in sorted(out)]
+    return [dict(v) for v in _MEM[name]]
 
 
 def ensure_dataset(name: str) -> Path:
@@ -179,7 +204,7 @@ def ensure_dataset(name: str) -> Path:
     if p.exists():
         return p
     if IS_WASM:
-        return _ensure_in_process(name)
+        raise BrowserUnsupportedError("use browser_dataset(name) inside the browser (see src/experiments.load_dataset)")
     if os.environ.get("TWFINCH_AUTO_DOWNLOAD", "1") == "0":
         raise FileNotFoundError(f"{p} missing and TWFINCH_AUTO_DOWNLOAD=0")
     src, prep = _PLAN[name]

@@ -26,8 +26,11 @@ def load_dataset(name: str) -> List[Dict]:
     Returns:
         list of {"video", "activity", "X", "y"} in sorted video order.
     """
-    from src.data import ensure_dataset  # downloads + verifies + caches on first use
+    from src.data import browser_dataset, ensure_dataset  # downloads + verifies + caches on first use
 
+    mem = browser_dataset(name)  # None natively; verified in-memory data inside the WebAssembly runtime
+    if mem is not None:
+        return mem
     p = ensure_dataset(name)
     z = np.load(p, allow_pickle=False)
     return [{"video": str(v), "activity": str(a), "X": z[f"X__{v}"].astype(np.float64), "y": z[f"y__{v}"]}

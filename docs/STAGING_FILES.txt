@@ -1,3 +1,4 @@
+       131  .gitattributes
        231  .gitignore
       9101  README.md
     503077  Report.pdf
@@ -11,7 +12,7 @@
     252965  data/gesture/b3_raw.csv
     196335  data/gesture/c1_raw.csv
     256512  data/gesture/c3_raw.csv
-     13786  docs/AUDIT.md
+     15002  docs/AUDIT.md
       4628  docs/DATA.md
      21171  docs/FINAL_HASH_MANIFEST.json
       5692  docs/FREEZE.md
@@ -24,6 +25,7 @@
        322  docs/REPORT_STATUS.json
       3274  docs/REQUIREMENTS_CHECKLIST.md
       1077  docs/RESUME_T19_T26.md
+       621  docs/RESUME_T31.md
       3120  docs/SCOPE.md
       8895  docs/SPEC.md
      12350  docs/STAGING_FILES.txt
@@ -39,7 +41,7 @@
      12914  notebooks/01_hollywood.py
      10321  notebooks/02_yti.py
       9768  notebooks/03_ablation.py
-      9070  notebooks/04_gesture.py
+      9214  notebooks/04_gesture.py
       7388  notebooks/05_k_sensitivity.py
     503515  paper/paper.pdf
     767281  report/build/Report_before_T21.pdf
@@ -202,7 +204,7 @@
       2508  results/T15_reconciliation/yti_denominators.json
       4346  results/reconciliation_all.csv
       2706  results/runtime.json
-     14015  scripts/audit.py
+     14033  scripts/audit.py
        922  scripts/author_blackbox.py
       3915  scripts/collect_results.py
       6989  scripts/fetch_data.py
@@ -227,15 +229,15 @@
       6581  scripts/wandb_manifest.py
       2048  scripts/wandb_privacy_check.py
          0  src/__init__.py
-      8020  src/data.py
-     13820  src/experiments.py
+      9013  src/data.py
+     13985  src/experiments.py
      14820  src/finch_baseline.py
       4105  src/metrics.py
      11465  src/model.py
       1051  src/paper_values.py
       3024  src/plots.py
       8575  src/utils.py
-      3795  tests/test_data_autoload.py
+      4685  tests/test_data_autoload.py
       8671  tests/test_finch_baseline.py
       3164  tests/test_metrics.py
      10441  tests/test_model.py

@@ -40,19 +40,31 @@ def test_repo_gesture_csvs_match_embedded_checksums():
 
 
 def test_wasm_gesture_load_without_subprocess(tmp_path, monkeypatch):
+    import src.experiments as E
+
     monkeypatch.setattr(D, "PROC", tmp_path)
     monkeypatch.setattr(D, "IS_WASM", True)
+    monkeypatch.setattr(D, "_MEM", {})
 
     def boom(*a, **k):  # Emscripten raises OSError(138) here
         raise OSError(138, "emscripten does not support processes")
 
     monkeypatch.setattr(subprocess, "run", boom)
-    p = D.ensure_dataset("gesture")
-    z = np.load(p, allow_pickle=False)
-    assert list(z["videos"]) == ["a1", "a2", "a3", "b1", "b3", "c1", "c3"]
-    assert sum(len(z[f"y__{v}"]) for v in z["videos"]) == 9901
+    vids = E.load_dataset("gesture")
+    assert [v["video"] for v in vids] == ["a1", "a2", "a3", "b1", "b3", "c1", "c3"]
+    assert sum(len(v["y"]) for v in vids) == 9901 and vids[0]["X"].dtype == np.float64 and vids[0]["X"].shape[1] == 18
+    assert not (tmp_path / "gesture.npz").exists()  # no compressed .npz round trip in the browser
     man = json.loads((tmp_path / "gesture_manifest.json").read_text(encoding="utf-8"))
     assert [m["canonicalized_rows"] for m in man["videos"]] == [[], [], [], [324], [], [], []]
+    native = ROOT / "data" / "processed" / "gesture.npz"
+    if native.exists():  # identical to the natively cached dataset
+        monkeypatch.setattr(D, "IS_WASM", False)
+        monkeypatch.setattr(D, "PROC", ROOT / "data" / "processed")
+        monkeypatch.setattr(E, "PROC", ROOT / "data" / "processed")
+        ref = E.load_dataset("gesture")
+        assert len(ref) == len(vids)
+        for r, m in zip(ref, vids):
+            assert r["video"] == m["video"] and np.array_equal(r["X"], m["X"]) and np.array_equal(r["y"], m["y"])
 
 
 def test_wasm_cache_equals_native_cache(tmp_path):
@@ -70,7 +82,9 @@ def test_wasm_large_datasets_refuse_clearly(tmp_path, monkeypatch):
     monkeypatch.setattr(D, "PROC", tmp_path)
     monkeypatch.setattr(D, "IS_WASM", True)
     with pytest.raises(D.BrowserUnsupportedError, match="4 GB"):
-        D.ensure_dataset("YTI")
+        D.browser_dataset("YTI")
+    with pytest.raises(D.BrowserUnsupportedError, match="4 GB"):
+        __import__("src.experiments", fromlist=["x"]).load_dataset("Hollywood_extended")
 
 
 def test_tampered_gesture_text_rejected():
