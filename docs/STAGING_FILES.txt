@@ -3,10 +3,18 @@
     503077  Report.pdf
         94  conftest.py
        600  data/CHECKSUMS.json
-     11420  docs/AUDIT.md
+      1400  data/gesture/README.md
+    307711  data/gesture/a1_raw.csv
+    222794  data/gesture/a2_raw.csv
+    325436  data/gesture/a3_raw.csv
+    190855  data/gesture/b1_raw.csv
+    252965  data/gesture/b3_raw.csv
+    196335  data/gesture/c1_raw.csv
+    256512  data/gesture/c3_raw.csv
+     13786  docs/AUDIT.md
       4628  docs/DATA.md
      21171  docs/FINAL_HASH_MANIFEST.json
-      4775  docs/FREEZE.md
+      5692  docs/FREEZE.md
       1435  docs/OVERLEAF_HUONG_DAN.md
       3255  docs/PAPER_NOTES.md
       2979  docs/PROGRESS.md
@@ -18,7 +26,7 @@
       1077  docs/RESUME_T19_T26.md
       3120  docs/SCOPE.md
       8895  docs/SPEC.md
-     12018  docs/STAGING_FILES.txt
+     12350  docs/STAGING_FILES.txt
       2946  docs/T15_T18_SUMMARY.md
       2338  docs/WANDB_PRIVACY.md
         76  docs/WANDB_PRIVACY_SCAN.json
@@ -194,7 +202,7 @@
       2508  results/T15_reconciliation/yti_denominators.json
       4346  results/reconciliation_all.csv
       2706  results/runtime.json
-     13999  scripts/audit.py
+     14015  scripts/audit.py
        922  scripts/author_blackbox.py
       3915  scripts/collect_results.py
       6989  scripts/fetch_data.py
@@ -219,15 +227,15 @@
       6581  scripts/wandb_manifest.py
       2048  scripts/wandb_privacy_check.py
          0  src/__init__.py
-      2939  src/data.py
-     13616  src/experiments.py
+      8020  src/data.py
+     13820  src/experiments.py
      14820  src/finch_baseline.py
       4105  src/metrics.py
      11465  src/model.py
       1051  src/paper_values.py
       3024  src/plots.py
-      8651  src/utils.py
-       750  tests/test_data_autoload.py
+      8575  src/utils.py
+      3795  tests/test_data_autoload.py
       8671  tests/test_finch_baseline.py
       3164  tests/test_metrics.py
      10441  tests/test_model.py

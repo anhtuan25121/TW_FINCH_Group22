@@ -119,7 +119,13 @@ def code_hashes() -> Dict[str, str]:
         mapping relative path -> SHA-256.
     """
     files = ["src/model.py", "src/metrics.py", "src/finch_baseline.py", "docs/SPEC.md"]
-    return {f: file_sha256(ROOT / f) for f in files}
+    out = {}
+    for f in files:
+        try:
+            out[f] = file_sha256(ROOT / f)
+        except FileNotFoundError:  # e.g. browser (WebAssembly) runtime where only the .py modules are mounted
+            out[f] = "unavailable"
+    return out
 
 
 def env_info() -> Dict[str, str]:

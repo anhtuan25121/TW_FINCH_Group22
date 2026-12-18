@@ -229,6 +229,9 @@ def run_suite(exp: str, dataset: str, videos: List[Dict], configs: List[Dict], b
         name = cfg.get("name") or "-".join(
             [exp, dataset, cfg["method"] + ("-author" if cfg.get("author") else ""), cfg["k_mode"]]
             + ([f"s{cfg['seed']}"] if "seed" in cfg else []) + ([f"a{cfg['alpha']}"] if "alpha" in cfg else []))
+        if cfg.get("author") and sys.platform == "emscripten":
+            print(f"[skip] {name}: the authors' black-box comparator needs a subprocess and cannot run in the browser")
+            continue
         if cfg.get("author"):
             import time as _t
 
