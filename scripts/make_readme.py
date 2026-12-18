@@ -36,6 +36,12 @@ def main():
     if a.wandb:
         links["wandb_project"] = a.wandb
     lp.write_text(json.dumps(links, indent=1), encoding="utf-8")
+    import hashlib
+    _st = ROOT / "docs" / "REPORT_STATUS.json"
+    compiled = False
+    if _st.exists() and (ROOT / "Report.pdf").exists():
+        _d = json.loads(_st.read_text(encoding="utf-8"))
+        compiled = bool(_d.get("compiled_with_xelatex")) and _d.get("report_pdf_sha256") == hashlib.sha256((ROOT / "Report.pdf").read_bytes()).hexdigest()
     gh = links.get("github")
     wb = links.get("wandb_project")
     sums = json.loads((ROOT / "data" / "CHECKSUMS.json").read_text(encoding="utf-8"))
@@ -131,7 +137,7 @@ Xem tương tác: `.venv\\Scripts\\marimo edit notebooks\\01_hollywood.py`.
 | Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
 | Phân công công việc | **Do nhóm xác nhận** (một người phụ trách cả bốn hạng mục); chưa có bằng chứng độc lập về đóng góp từng người (lịch sử Git chỉ là commit tổng hợp) |
-| Biên dịch XeLaTeX | **CHƯA** — chưa có TeX trên máy; `Report.pdf` hiện là bản ReportLab (dự phòng) |
+| Biên dịch XeLaTeX | {"**CÓ** — `Report.pdf` được biên dịch bằng XeLaTeX trên Overleaf từ `report/main.tex` (PDF do nhóm cung cấp, đã kiểm tra bằng `scripts/install_compiled_pdf.py`)" if compiled else "**CHƯA** — `Report.pdf` hiện là bản ReportLab dự phòng; biên dịch `report/build/overleaf_TW_FINCH.zip` bằng XeLaTeX trên Overleaf rồi chạy `scripts/install_compiled_pdf.py`"} |
 
 ## Dữ liệu
 

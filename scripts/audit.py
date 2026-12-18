@@ -178,8 +178,17 @@ def check_links_and_pdf():
 
 
 def check_tex():
-    rec("TeX compilation", "BLOCKED", "no TeX engine installed; portable tectonic download denied by environment policy. "
-        "Report.pdf rendered with ReportLab from the same content; main.tex + overleaf_TW_FINCH.zip provided for XeLaTeX on Overleaf")
+    st = ROOT / "docs" / "REPORT_STATUS.json"
+    pdf = ROOT / "Report.pdf"
+    ok = False
+    if st.exists() and pdf.exists():
+        d = json.loads(st.read_text(encoding="utf-8"))
+        ok = d.get("compiled_with_xelatex") and d.get("report_pdf_sha256") == hashlib.sha256(pdf.read_bytes()).hexdigest()
+        if ok:
+            rec("TeX compilation", "PASS", f"Report.pdf compiled with XeLaTeX on Overleaf (team-provided PDF, validated by install_compiled_pdf.py): {d['pages_total']} pages, body ~{d['body_pages']}")
+    if not ok:
+        rec("TeX compilation", "BLOCKED", "no compiled XeLaTeX PDF installed yet (docs/REPORT_STATUS.json absent or stale); Report.pdf is the ReportLab fallback. "
+            "Compile report/build/overleaf_TW_FINCH.zip on Overleaf and run scripts/install_compiled_pdf.py")
     import zipfile
 
     z = ROOT / "report" / "build" / "overleaf_TW_FINCH.zip"

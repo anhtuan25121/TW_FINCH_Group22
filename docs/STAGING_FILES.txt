@@ -1,13 +1,13 @@
        231  .gitignore
-      9011  README.md
+      9111  README.md
     767281  Report.pdf
         94  conftest.py
        600  data/CHECKSUMS.json
-      8945  docs/AUDIT.md
+     10173  docs/AUDIT.md
       4628  docs/DATA.md
      21065  docs/FINAL_HASH_MANIFEST.json
       4775  docs/FREEZE.md
-      1347  docs/OVERLEAF_HUONG_DAN.md
+      1475  docs/OVERLEAF_HUONG_DAN.md
       3255  docs/PAPER_NOTES.md
       2589  docs/PROGRESS.md
       1741  docs/PUBLICATION_STATUS.md
@@ -34,9 +34,11 @@
       7388  notebooks/05_k_sensitivity.py
     503515  paper/paper.pdf
     767281  report/build/Report_before_T21.pdf
-    320889  report/build/overleaf_TW_FINCH.zip
-     29659  report/build_report.py
-     93327  report/content.py
+    767281  report/build/Report_previous.pdf
+    767479  report/build/Report_reportlab_preview.pdf
+    320988  report/build/overleaf_TW_FINCH.zip
+     29740  report/build_report.py
+     93152  report/content.py
      17533  report/figures/abl_a0_better.png
      19388  report/figures/abl_a1_better.png
      44604  report/figures/ablation.png
@@ -52,7 +54,7 @@
      47303  report/figures/pipeline.png
      45004  report/figures/worked.png
      22114  report/figures/yti_timeline.png
-     85312  report/main.tex
+     85703  report/main.tex
        242  requirements.txt
     177094  results/T06_hollywood/T06-HE-equal_split-avg.csv
     173674  results/T06_hollywood/T06-HE-finch-author-avg.csv
@@ -191,12 +193,13 @@
       2508  results/T15_reconciliation/yti_denominators.json
       4346  results/reconciliation_all.csv
       2706  results/runtime.json
-     13609  scripts/audit.py
+     13914  scripts/audit.py
        922  scripts/author_blackbox.py
       3915  scripts/collect_results.py
       6989  scripts/fetch_data.py
        937  scripts/hash_manifest.py
-      9784  scripts/make_readme.py
+      4027  scripts/install_compiled_pdf.py
+     10446  scripts/make_readme.py
       3767  scripts/make_review_zip.py
       2162  scripts/make_submission.py
       4542  scripts/paired_effects.py

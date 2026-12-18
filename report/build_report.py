@@ -1,9 +1,9 @@
 """Build the report from one content source into two outputs.
 
 * report/main.tex - editable IEEEtran (conference) LaTeX source.
-* Report.pdf      - two-column IEEE-style PDF rendered with ReportLab (fallback used
-                    because no TeX engine is available on the build machine and the
-                    download of a portable engine was not permitted).
+* report/build/Report_reportlab_preview.pdf - quick ReportLab preview of the same content
+                    (NOT the deliverable). The deliverable Report.pdf is the PDF compiled from
+                    main.tex with XeLaTeX on Overleaf; this script never overwrites Report.pdf.
 
 Layout utility reused from the team's earlier FINCH report (generic block -> LaTeX/PDF
 emitter); all content is new and lives in report/content.py.
@@ -655,7 +655,7 @@ def main():
     LABELS.update(number_labels(blocks + meta.get("appendix", [])))
     emit_tex(meta, blocks, refs, order, ROOT / "report" / "main.tex")
     write_overleaf_zip(ROOT / "report" / "main.tex", ROOT / "report" / "build" / "overleaf_TW_FINCH.zip")
-    stats = emit_pdf(meta, blocks, refs, order, ROOT / "Report.pdf")
+    stats = emit_pdf(meta, blocks, refs, order, ROOT / "report" / "build" / "Report_reportlab_preview.pdf")
     main_pages = (stats["references_start_page"] or stats["pages"])
     print(f"pages={stats['pages']} references_start_page={stats['references_start_page']} main_pages~{main_pages}")
 
