@@ -1,9 +1,9 @@
        231  .gitignore
-      8888  README.md
+      9011  README.md
     767281  Report.pdf
         94  conftest.py
        600  data/CHECKSUMS.json
-      5962  docs/AUDIT.md
+      8945  docs/AUDIT.md
       4628  docs/DATA.md
      21065  docs/FINAL_HASH_MANIFEST.json
       4775  docs/FREEZE.md
@@ -13,11 +13,11 @@
       1741  docs/PUBLICATION_STATUS.md
       5476  docs/RECONCILIATION.md
        386  docs/REFINE_EQUIVALENCE.txt
-      3245  docs/REQUIREMENTS_CHECKLIST.md
+      3259  docs/REQUIREMENTS_CHECKLIST.md
       1077  docs/RESUME_T19_T26.md
       3120  docs/SCOPE.md
       8895  docs/SPEC.md
-     11832  docs/STAGING_FILES.txt
+     11872  docs/STAGING_FILES.txt
       2946  docs/T15_T18_SUMMARY.md
       2338  docs/WANDB_PRIVACY.md
         76  docs/WANDB_PRIVACY_SCAN.json
@@ -34,8 +34,8 @@
       7388  notebooks/05_k_sensitivity.py
     503515  paper/paper.pdf
     767281  report/build/Report_before_T21.pdf
-    320660  report/build/overleaf_TW_FINCH.zip
-     28792  report/build_report.py
+    320889  report/build/overleaf_TW_FINCH.zip
+     29659  report/build_report.py
      93327  report/content.py
      17533  report/figures/abl_a0_better.png
      19388  report/figures/abl_a1_better.png
@@ -52,7 +52,7 @@
      47303  report/figures/pipeline.png
      45004  report/figures/worked.png
      22114  report/figures/yti_timeline.png
-     82875  report/main.tex
+     85312  report/main.tex
        242  requirements.txt
     177094  results/T06_hollywood/T06-HE-equal_split-avg.csv
     173674  results/T06_hollywood/T06-HE-finch-author-avg.csv
@@ -196,7 +196,7 @@
       3915  scripts/collect_results.py
       6989  scripts/fetch_data.py
        937  scripts/hash_manifest.py
-      9662  scripts/make_readme.py
+      9784  scripts/make_readme.py
       3767  scripts/make_review_zip.py
       2162  scripts/make_submission.py
       4542  scripts/paired_effects.py

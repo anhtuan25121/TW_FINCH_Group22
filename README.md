@@ -12,16 +12,17 @@
 - Repository GitHub: https://github.com/anhtuan25121/TW_FINCH_Group22
 - Dự án W&B: https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22
 
-## Phân công (factual)
+## Phân công công việc
 
-| Hạng mục | Nguyễn Hồng Phúc | Nguyễn Anh Tuấn |
-|---|---|---|
-| Đọc hiểu, phân tích bài báo (Phần A) | PENDING | PENDING |
-| Cài đặt `src/`, kiểm thử | PENDING | PENDING |
-| Thực nghiệm T06–T09, W&B | PENDING | PENDING |
-| Báo cáo, README, bảo vệ | PENDING | PENDING |
+| Hạng mục | Người phụ trách |
+|---|---|
+| Đọc hiểu, phân tích bài báo (Phần A) | Nguyễn Anh Tuấn (19127615) |
+| Cài đặt `src/`, kiểm thử | Nguyễn Anh Tuấn (19127615) |
+| Thực nghiệm T06–T09, W&B | Nguyễn Anh Tuấn (19127615) |
+| Báo cáo, README, bảo vệ | Nguyễn Anh Tuấn (19127615) |
 
-*(PENDING: chỉ nhóm mới biết ai làm gì; điền theo bằng chứng thật — lịch sử commit, lịch sử Overleaf/W&B — trước khi nộp. Lịch sử Git hiện chỉ gồm các commit tổng hợp do một tài khoản đẩy lên, không phản ánh đóng góp từng người, nên chưa có bằng chứng đóng góp để trích dẫn.)*
+*Bảng phân công do nhóm xác nhận; không phải bằng chứng đóng góp được kiểm chứng độc lập (lịch sử Git chỉ gồm các commit tổng hợp). Mã nguồn, thực nghiệm và báo cáo được thực hiện với sự hỗ trợ của trợ lý AI (Claude, Anthropic); người phụ trách chịu trách nhiệm giải thích toàn bộ nội dung khi vấn đáp.*
+
 
 ## Cấu trúc
 
@@ -87,7 +88,7 @@ Xem tương tác: `.venv\Scripts\marimo edit notebooks\01_hollywood.py`.
 | Một dự án W&B công khai chứa mọi thí nghiệm cuối | **CÓ** — https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`) |
 | Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
-| Bằng chứng đóng góp thực tế của từng thành viên | **CHƯA** — lịch sử commit chỉ là commit tổng hợp; bảng phân công ở trên là PENDING |
+| Phân công công việc | **Do nhóm xác nhận** (một người phụ trách cả bốn hạng mục); chưa có bằng chứng độc lập về đóng góp từng người (lịch sử Git chỉ là commit tổng hợp) |
 | Biên dịch XeLaTeX | **CHƯA** — chưa có TeX trên máy; `Report.pdf` hiện là bản ReportLab (dự phòng) |
 
 ## Dữ liệu

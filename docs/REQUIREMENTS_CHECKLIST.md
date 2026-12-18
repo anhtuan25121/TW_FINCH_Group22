@@ -19,6 +19,6 @@ Trạng thái được cập nhật sau mỗi lần xác minh; chỉ ghi PASS kh
 | 13 | Một dự án W&B công khai, link trong README, mỗi kết quả khớp một run | 74 run cuối → `tw-finch-group22` | `docs/WANDB_REMOTE_VERIFY.json` |
 | 14 | Dữ liệu lớn có thể ở HF/Kaggle; README ghi tên/phiên bản/nguồn/SHA-256; notebook tự tải & chuẩn bị | tự tải từ nguồn chính thức + checksum (`src/data.py`); không đăng lại lên HF/Kaggle | `docs/DATA.md`, `tests/test_data_autoload.py` |
 | 15 | Repo công khai, cấu trúc README/Report.pdf/requirements/paper/notebooks/src/data | xem `docs/PUBLICATION_STATUS.md` | — |
-| 16 | README: thành viên + MSSV, **bảng phân công**, hướng dẫn, bảng notebook↔Molab↔W&B, link W&B | Có; bảng phân công là PENDING (chưa có bằng chứng đóng góp) | `README.md` |
+| 16 | README: thành viên + MSSV, **bảng phân công**, hướng dẫn, bảng notebook↔Molab↔W&B, link W&B | Có; bảng phân công do nhóm xác nhận (không phải bằng chứng độc lập) | `README.md` |
 | 17 | Report.pdf theo mẫu IEEE, thân bài 10–15 trang, đủ mục, 1 ngôn ngữ, ≥5 tài liệu liên quan | Bản ReportLab dự phòng 13 trang; nguồn IEEEtran + gói Overleaf chưa biên dịch được cục bộ | `docs/OVERLEAF_HUONG_DAN.md` |
 | 18 | Nộp một link GitHub trên Moodle | Thủ công, nhóm thực hiện | — |

@@ -300,6 +300,48 @@ _TEX_UNICODE = {"–": "--", "—": "---", "“": "``", "”": "''", "†": r"\e
                 "−": r"\ensuremath{-}", "·": r"\ensuremath{\cdot}", "∅": r"\ensuremath{\emptyset}", "μ": r"\ensuremath{\mu}"}
 
 
+def _plain(s) -> str:
+    """Rough printable text of a LaTeX/markup cell (for width estimates only)."""
+    return re.sub(r"\\[A-Za-z]+|[${}\\]", "", str(s))
+
+
+def tex_table(cap, head, rows, label) -> str:
+    """LaTeX table that fits its column: tabularx with wrapping text columns.
+
+    Short/numeric columns are right-aligned and sized to their content; all other
+    columns are ragged-right X columns that wrap. The float is a single-column
+    ``table`` when the estimated minimum width fits, else a full-width ``table*``.
+
+    Args:
+        cap: caption markup.
+        head: header cells.
+        rows: body rows.
+        label: label suffix (tab:<label>).
+    Returns:
+        LaTeX source of the float.
+    """
+    n = len(head)
+    need_chars, num = [], []
+    for j in range(n):
+        cells = [len(_plain(r[j])) for r in rows]
+        words = [len(w) for w in _plain(head[j]).split()] or [0]
+        num.append(j > 0 and max(cells, default=0) <= 9 and max(words) <= 9)
+        need_chars.append(max(cells + words))
+    n_text = sum(not x for x in num)
+    size, wide = r"\footnotesize", True
+    for sz, ch, is_wide in ((r"\footnotesize", 4.0, False), (r"\scriptsize", 3.5, False), (r"\footnotesize", 4.0, True)):
+        need = sum(need_chars[j] * ch + 6 for j in range(n) if num[j]) + n_text * 70
+        if need <= (500 if is_wide else 246):
+            size, wide = sz, is_wide
+            break
+    spec = "".join("r" if num[j] else r">{\raggedright\arraybackslash}X" for j in range(n))
+    env, w = ("table*", r"\textwidth") if wide else ("table", r"\columnwidth")
+    body = " \\\\\n".join(" & ".join(inline_tex(str(c)) for c in r) for r in rows)
+    return (rf"\begin{{{env}}}[t]\centering\caption{{{inline_tex(cap)}}}\label{{tab:{label}}}{size}\setlength{{\tabcolsep}}{{3pt}}"
+            rf"\begin{{tabularx}}{{{w}}}{{{spec}}}\toprule " + " & ".join(inline_tex(h) for h in head) +
+            r" \\ \midrule " + body + r" \\ \bottomrule\end{tabularx}" + rf"\end{{{env}}}")
+
+
 def tex_unicode(s: str) -> str:
     """Replace symbols that pdflatex (utf8 + T5) cannot typeset in text mode.
 
@@ -343,7 +385,7 @@ def emit_tex(meta, blocks, refs, order, path: Path):
     """
     L = [r"% Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).", r"\documentclass[conference]{IEEEtran}",
          r"\usepackage{fontspec}", r"\setmainfont{TeX Gyre Termes}", r"\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]",
-         r"\usepackage[vietnamese]{babel}", r"\usepackage{amsmath,amssymb,graphicx,booktabs,algorithm,algpseudocode,url}",
+         r"\usepackage[vietnamese]{babel}", r"\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,algorithm,algpseudocode,url}", r"\emergencystretch=2em",
          # Termes has no Greek / math symbols: route them to the math fonts so no glyph is missing under XeLaTeX.
          r"\usepackage{newunicodechar}",
          *[rf"\newunicodechar{{{ch}}}{{{rep}}}" for ch, rep in
@@ -373,7 +415,10 @@ def emit_tex(meta, blocks, refs, order, path: Path):
             L.append(rf"\begin{{{env}}}" + "".join(r"\item " + inline_tex(i) for i in b[1]) + rf"\end{{{env}}}")
         elif k == "eq":
             eq += 1
-            L.append(r"\begin{equation}" + b[1] + rf"\label{{eq:{b[2]}}}\end{{equation}}")
+            body = b[1]
+            if r"\qquad" in body:  # two formulas side by side exceed one column: stack them under one number
+                body = r"\begin{gathered}" + body.replace(r",\qquad", r",\\").replace(r"\qquad", r"\\") + r"\end{gathered}"
+            L.append(r"\begin{equation}" + body + rf"\label{{eq:{b[2]}}}\end{{equation}}")
         elif k == "fig":
             env = "figure*" if (len(b) > 4 and b[4] == "wide") else "figure"
             w = r"\textwidth" if env == "figure*" else r"\columnwidth"
@@ -381,11 +426,7 @@ def emit_tex(meta, blocks, refs, order, path: Path):
                      rf"\caption{{{inline_tex(b[2])}}}\label{{fig:{b[3]}}}\end{{{env}}}")
         elif k == "table":
             _, cap, head, rows, label = b[:5]
-            spec = "l" + "r" * (len(head) - 1)
-            body = " \\\\\n".join(" & ".join(inline_tex(str(c)) for c in r) for r in rows)
-            L.append(rf"\begin{{table}}[t]\centering\caption{{{inline_tex(cap)}}}\label{{tab:{label}}}\scriptsize"
-                     rf"\begin{{tabular}}{{{spec}}}\toprule " + " & ".join(inline_tex(h) for h in head) +
-                     r" \\ \midrule " + body + r" \\ \bottomrule\end{tabular}\end{table}")
+            L.append(tex_table(cap, head, rows, label))
         elif k == "algo":
             L.append(r"\begin{algorithm}[t]\caption{" + inline_tex(b[1]) + r"}\begin{algorithmic}[1]" +
                      "".join(r"\State " + inline_tex(s) for s in b[2]) + r"\end{algorithmic}\end{algorithm}")
@@ -404,11 +445,7 @@ def emit_tex(meta, blocks, refs, order, path: Path):
                 L.append(inline_tex(b[1]) + "\n")
             elif b[0] == "table":
                 _, cap, head, rows, label = b[:5]
-                spec = "l" + "r" * (len(head) - 1)
-                body = " \\\\\n".join(" & ".join(inline_tex(str(c)) for c in r) for r in rows)
-                L.append(rf"\begin{{table}}[h]\centering\caption{{{inline_tex(cap)}}}\label{{tab:{label}}}\scriptsize"
-                         rf"\begin{{tabular}}{{{spec}}}\toprule " + " & ".join(inline_tex(h) for h in head) +
-                         r" \\ \midrule " + body + r" \\ \bottomrule\end{tabular}\end{table}")
+                L.append(tex_table(cap, head, rows, label))
     L.append(r"\end{document}")
     path.write_text(tex_unicode("\n".join(L)), encoding="utf-8")
 
