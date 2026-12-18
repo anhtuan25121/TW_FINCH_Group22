@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 21:29:42",
+ "generated": "2026-12-18 21:33:06",
  "files": {
   "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "src/data.py": "31f354ca09c9e9a2b3d5e61da4fd13d9db40997c899ae2c9be3da330842ef44c",
@@ -20,7 +20,7 @@
   "notebooks/01_hollywood.py": "29a544473d0dc703e6f0fe9e77925e8ab2b277a5a4c878e82c3a32c5d4f4913a",
   "notebooks/02_yti.py": "d0e77283160de1fdde4de8f1ec58dfab05454ba07c1eee38c497261d8e8c0594",
   "notebooks/03_ablation.py": "fe205037d045a7169615f1f045fb15facff23954ad762efd2092079828aa71bd",
-  "notebooks/04_gesture.py": "62a3a8b55ce7eca3bbe902db4ef6ef8969b26c97557ee122a23ccebf87338c31",
+  "notebooks/04_gesture.py": "63c79fd38bc3886f64d777f070f93742aea713076f52f83bc4085365d15ade44",
   "notebooks/05_k_sensitivity.py": "0947d091c46f3b8a6e8f0a48b78abcff527f7f09f9aac7169084795f41c0d01c",
   "scripts/audit.py": "4e191fa73f4ea9ecea8789c496428df25ee637d3a0f397c4862e012d6e49f050",
   "scripts/author_blackbox.py": "fb27129c2a9010a16534d3236e881765af1754e5c3174a26d9046d5b0887e69c",

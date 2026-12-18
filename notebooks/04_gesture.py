@@ -18,6 +18,8 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
     import pandas as pd
+    import scipy as _scipy  # noqa: F401  declared so the WebAssembly runtime installs it for src/
+    import sklearn as _sklearn  # noqa: F401
 
     from src.experiments import load_dataset, predict, run_suite
     from src.plots import aligned, timelines
