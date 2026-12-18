@@ -1,0 +1,2 @@
+# Official UCI data files must keep their exact bytes (SHA-256 verified at load time): no EOL conversion.
+data/gesture/*.csv -text

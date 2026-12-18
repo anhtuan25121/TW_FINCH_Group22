@@ -124,7 +124,7 @@ def check_pdf_numbers():
 
 
 SUBMIT = ["README.md", "Report.pdf", "requirements.txt", "paper", "notebooks", "src", "tests", "scripts", "results", "report", "docs",
-          "data/CHECKSUMS.json", "data/gesture", ".gitignore", "conftest.py"]
+          "data/CHECKSUMS.json", "data/gesture", ".gitignore", ".gitattributes", "conftest.py"]
 SECRET = [rb"api[_-]?key\s*[:=]\s*['\"][A-Za-z0-9]{16,}", rb"wandb_[A-Za-z0-9]{20,}", rb"ghp_[A-Za-z0-9]{30,}",
           rb"nguyen" + rb"anhtuan", rb"@gmail" + rb"\.com", rb"C:\\\\Users\\\\Window", rb"BEGIN (?:RSA|OPENSSH) PRIVATE KEY"]
 
