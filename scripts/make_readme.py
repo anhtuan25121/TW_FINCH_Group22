@@ -152,16 +152,22 @@ Ghi chú:
 | Yêu cầu | Trạng thái |
 |---|---|
 | Repository GitHub công khai | {("**CÓ** — " + gh + " (kiểm tra truy cập ẩn danh ở `docs/PUBLICATION_STATUS.md`)") if gh else "**CHƯA**"} |
-| 4 notebook Molab công khai (01–04) | {"**Liên kết đã tạo** (xem bảng trên); xem trước tĩnh, chưa xác nhận thực thi trên cloud — chi tiết ở `docs/PUBLICATION_STATUS.md`" if all(links.get("molab", {}).get(n) for n in ("01_hollywood","02_yti","03_ablation","04_gesture")) else "**CHƯA** — bảng trên ghi `chưa xuất bản`"} |
+| 5 notebook Molab có liên kết xem công khai (01–05) | {"**CÓ** (xem bảng trên) — trang đồ án yêu cầu liên kết xem công khai; việc chạy trên Molab Cloud Server chưa xác minh — chi tiết ở `docs/PUBLICATION_STATUS.md`" if all(links.get("molab", {}).get(n) for n in ("01_hollywood","02_yti","03_ablation","04_gesture","05_k_sensitivity")) else "**CHƯA** — bảng trên ghi `chưa xuất bản`"} |
 | Một dự án W&B công khai chứa mọi thí nghiệm cuối | {("**CÓ** — " + wb + " — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`)") if wb else "**CHƯA**"} |
-| Dữ liệu lớn (HF/Kaggle) | **KHÔNG ĐĂNG LẠI** — giấy phép phân phối lại của bộ đặc trưng (do tác giả/CTE/SCT/Alayrac cung cấp) không rõ; nhóm chưa tạo bản sao HF/Kaggle. Bù lại: notebook **tự tải từ nguồn chính thức** (KIT bwSync&Share của tác giả, UCI) có kiểm tra kích thước/SHA-256 và dựng cache (`src/data.py`, `scripts/fetch_data.py`). Khoảng trống so với yêu cầu: chưa có bản sao HF/Kaggle |
+| Dữ liệu lớn (HF/Kaggle) | **ĐÁP ỨNG MỘT PHẦN** — notebook tự tải từ nguồn của tác giả, có kiểm kích thước và SHA-256 (`src/data.py`). Chưa có bản HF/Kaggle: không tìm thấy bản sao có sẵn, và không nguồn gốc nào cấp quyền đăng lại. Bằng chứng: [`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md) |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
 | Phân công công việc | **Do nhóm xác nhận** (một người phụ trách cả bốn hạng mục); chưa có bằng chứng độc lập về đóng góp từng người (lịch sử Git chỉ là commit tổng hợp) |
 | Biên dịch XeLaTeX | {"**CÓ** — `Report.pdf` được biên dịch bằng XeLaTeX trên Overleaf từ `report/main.tex` (PDF do nhóm cung cấp, đã kiểm tra bằng `scripts/install_compiled_pdf.py`)" if compiled else "**CHƯA** — `Report.pdf` hiện là bản ReportLab dự phòng; biên dịch `report/build/overleaf_TW_FINCH.zip` bằng XeLaTeX trên Overleaf rồi chạy `scripts/install_compiled_pdf.py`"} |
 
 ## Dữ liệu
 
-Dữ liệu **không** nằm trong repo (giấy phép phân phối lại của các bộ đặc trưng không rõ ràng). Tải từ nguồn chính thức bằng `scripts/fetch_data.py`:
+| Tập | Phiên bản | Nguồn gốc | Tệp tải về |
+|---|---|---|---|
+| Hollywood Extended (937 video, IDT 64 chiều) | Bản của tác giả TW-FINCH, 2021-11-27 | [Bojanowski và cộng sự, ECCV 2014](https://www.di.ens.fr/willow/research/actionordering/); đặc trưng do tác giả SCT cung cấp | `data.tar.gz` |
+| YouTube Instructions, YTI (149 video, 3000 chiều) | Bản của tác giả TW-FINCH, 2021-11-27 | [Alayrac và cộng sự, CVPR 2016](https://www.di.ens.fr/willow/research/instructionvideos/) | `data.tar.gz` |
+| UCI Gesture Phase Segmentation (7 tệp `*_raw.csv`) | UCI #302, CC BY 4.0 | [UCI ML Repository](https://archive.ics.uci.edu/dataset/302/gesture+phase+segmentation) | `gesture_phase_segmentation.zip`; bản sao nguyên byte ở `data/gesture/` |
+
+Hollywood Extended và YTI **không** nằm trong repo hay trên HF/Kaggle vì chưa có quyền đăng lại ([`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md)). Khi chạy trên máy, notebook tự tải các tệp sau bằng `scripts/fetch_data.py`:
 
 | Tệp | Nguồn | Kích thước | SHA-256 |
 |---|---|---|---|

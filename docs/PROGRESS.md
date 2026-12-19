@@ -33,7 +33,7 @@ Lệnh tiếp theo khi resume: `powershell -ExecutionPolicy Bypass -File scripts
 | T21 Báo cáo/XeLaTeX | PARTIAL | preamble XeLaTeX + gói Overleaf mới; TeX BLOCKED (không có TeX cục bộ); Report.pdf ReportLab giữ nguyên |
 | T22 GitHub | DONE | https://github.com/anhtuan25121/TW_FINCH_Group22 (main) |
 | T23 Molab | PARTIAL | 5 liên kết xem trước tĩnh xác minh; chạy trên cloud chưa xác minh |
-| T24 Dữ liệu | PARTIAL | tự tải + checksum (src/data.py); không đăng lại HF/Kaggle |
+| T24 Dữ liệu | PARTIAL | tự tải + checksum (src/data.py); chưa có bản HF/Kaggle vì không có quyền đăng lại — T33, `docs/DATA_HOSTING.md` |
 | T25 Tài liệu/Audit | DONE | docs/AUDIT.md, PUBLICATION_STATUS.md |
 | T27 Layout IEEE | DONE | tabularx/table*, công thức xếp dòng; PDF Overleaf 16 trang đã xem trực quan |
 | T28 Dọn FINCH cũ | PARTIAL | chuyển vào FINCH2019_ARCHIVE_20261218; thư mục logs còn dở (bị khóa) |
