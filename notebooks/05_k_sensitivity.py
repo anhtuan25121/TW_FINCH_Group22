@@ -54,40 +54,72 @@ def _(PREVIEW, banner, mo):
 
 @app.cell
 def _(PREVIEW, jsn, mo, pd):
-    mo.stop(not PREVIEW)
-    # Saved-result rendering (browser): reads committed files under results/T08B_k_sensitivity, no recompute.
-    import matplotlib.pyplot as _plt
+    def _saved():  # browser only: render committed files, no recompute
+        # Saved-result rendering (browser): reads committed files under results/T08B_k_sensitivity, no recompute.
+        import matplotlib.pyplot as _plt
 
-    _D = "results/T08B_k_sensitivity"
-    _ks = pd.DataFrame(jsn(f"{_D}/T08B_ksens.json"))
-    _hier = pd.DataFrame(jsn(f"{_D}/T08B_hierarchy_stats.json"))
-    _lag = pd.DataFrame(jsn(f"{_D}/T08B_lag_stats.json"))
-    _fig, _ax = _plt.subplots(1, 2, figsize=(9, 3))
-    for _a, _ds in zip(_ax, ("YTI-A", "HE")):
-        for _m, _c in (("twfinch", "#4C72B0"), ("finch", "#DD8452")):
-            _d = _ks[(_ks.dataset == _ds) & (_ks.method == _m)].sort_values("k_offset")
-            _a.plot(_d.k_offset, _d.mof, "o-", color=_c, label=_m)
-        _a.set_title(_ds + (": δ = K − K_chuẩn" if _ds == "YTI-A" else ": K"), fontsize=9)
-        _a.set_ylabel("MoF (%)"); _a.legend(fontsize=8)
-    _fig.tight_layout()
-    _y = _ks[_ks.dataset == "YTI-A"].pivot(index="k_offset", columns="method", values="mof")
-    _h = _ks[_ks.dataset == "HE"].pivot(index="k_offset", columns="method", values="mof")
-    _txt = f"""
-    - **YTI-A:** MoF của TW-FINCH / FINCH ở δ = 0 là {_y.loc[0,'twfinch']:.1f} / {_y.loc[0,'finch']:.1f}; ở δ = +4 là
-      {_y.loc[4,'twfinch']:.1f} / {_y.loc[4,'finch']:.1f}.
-    - **HE:** MoF của TW-FINCH / FINCH ở K = 3 là {_h.loc[3,'twfinch']:.1f} / {_h.loc[3,'finch']:.1f}; ở K = 7 là
-      {_h.loc[7,'twfinch']:.1f} / {_h.loc[7,'finch']:.1f}.
-    - **Phân cấp:** số video thoả giới hạn giảm một nửa mỗi mức: HE {int(_hier.loc[0,'halving_ok'])}/{int(_hier.loc[0,'videos'])},
-      YTI-A {int(_hier.loc[1,'halving_ok'])}/{int(_hier.loc[1,'videos'])}; số mức ≤ ⌈log₂N⌉: HE
-      {int(_hier.loc[0,'levels_le_log2N'])}/{int(_hier.loc[0,'videos'])}, YTI-A {int(_hier.loc[1,'levels_le_log2N'])}/{int(_hier.loc[1,'videos'])}.
-    """
-    mo.vstack([
-        mo.md("## Kết quả đã lưu (độ nhạy K, phân cấp) — *saved results, not recomputed*"),
-        mo.md("### Độ nhạy với K (`T08B_ksens.json`)"), _ks.round(2), _fig,
-        mo.md("### Thống kê phân cấp Alg. 1 (`T08B_hierarchy_stats.json`)"), _hier.round(3),
-        mo.md("### Độ trễ thời gian của cạnh 1-NN ở P₁ (`T08B_lag_stats.json`)"), _lag.round(3),
-        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
-    ])
+        _D = "results/T08B_k_sensitivity"
+        _ks = pd.DataFrame(jsn(f"{_D}/T08B_ksens.json"))
+        _hier = pd.DataFrame(jsn(f"{_D}/T08B_hierarchy_stats.json"))
+        _lag = pd.DataFrame(jsn(f"{_D}/T08B_lag_stats.json"))
+        _fig, _ax = _plt.subplots(1, 2, figsize=(9, 3))
+        for _a, _ds in zip(_ax, ("YTI-A", "HE")):
+            for _m, _c in (("twfinch", "#4C72B0"), ("finch", "#DD8452")):
+                _d = _ks[(_ks.dataset == _ds) & (_ks.method == _m)].sort_values("k_offset")
+                _a.plot(_d.k_offset, _d.mof, "o-", color=_c, label=_m)
+            _a.set_title(_ds + (": δ = K − K_chuẩn" if _ds == "YTI-A" else ": K"), fontsize=9)
+            _a.set_ylabel("MoF (%)"); _a.legend(fontsize=8)
+        _fig.tight_layout()
+        _y = _ks[_ks.dataset == "YTI-A"].pivot(index="k_offset", columns="method", values="mof")
+        _h = _ks[_ks.dataset == "HE"].pivot(index="k_offset", columns="method", values="mof")
+        _txt = f"""
+        - **YTI-A:** MoF của TW-FINCH / FINCH ở δ = 0 là {_y.loc[0,'twfinch']:.1f} / {_y.loc[0,'finch']:.1f}; ở δ = +4 là
+          {_y.loc[4,'twfinch']:.1f} / {_y.loc[4,'finch']:.1f}. Khi K lớn hơn số hành động thật, mỗi phương pháp chia nhỏ hơn.
+        - **HE:** MoF của TW-FINCH / FINCH ở K = 3 là {_h.loc[3,'twfinch']:.1f} / {_h.loc[3,'finch']:.1f}; ở K = 7 là
+          {_h.loc[7,'twfinch']:.1f} / {_h.loc[7,'finch']:.1f}.
+        - **Phân cấp:** số video thoả giới hạn giảm một nửa mỗi mức: HE {int(_hier.loc[0,'halving_ok'])}/{int(_hier.loc[0,'videos'])},
+          YTI-A {int(_hier.loc[1,'halving_ok'])}/{int(_hier.loc[1,'videos'])}; số mức ≤ ⌈log₂N⌉: HE
+          {int(_hier.loc[0,'levels_le_log2N'])}/{int(_hier.loc[0,'videos'])}, YTI-A {int(_hier.loc[1,'levels_le_log2N'])}/{int(_hier.loc[1,'videos'])}.
+        """
+        return [
+            mo.vstack([mo.md("## Kết quả đã lưu (độ nhạy K, phân cấp) — *saved results, not recomputed*"), mo.md("### Độ nhạy với K (`T08B_ksens.json`)"), _ks.round(2)]),
+            mo.vstack([_fig]),
+            mo.vstack([mo.md("### Thống kê phân cấp Alg. 1 (`T08B_hierarchy_stats.json`)"), _hier.round(3)]),
+            mo.vstack([mo.md("### Độ trễ thời gian của cạnh 1-NN ở P₁ (`T08B_lag_stats.json`)"), _lag.round(3)]),
+            mo.vstack([mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt)]),
+        ]
+
+    saved = _saved() if PREVIEW else None
+    return (saved,)
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[0] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[1] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[2] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[3] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[4] if PREVIEW else None
     return
 
 

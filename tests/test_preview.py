@@ -84,3 +84,27 @@ def test_image_is_linked_not_embedded_in_the_browser(monkeypatch):
     html = preview.image_html("results/T06_hollywood/timeline_0029.all.png")
     assert f'src="{preview.REPO_RAW}/results/T06_hollywood/timeline_0029.all.png"' in html
     assert "base64" not in html
+
+
+@pytest.mark.parametrize("name", LARGE)
+def test_every_cell_definition_exists_in_preview_mode(name, monkeypatch):
+    """No cell may leave a name undefined: that caused NameError on Run All and single-cell runs."""
+    monkeypatch.setenv("TWFINCH_BROWSER_PREVIEW", "1")
+    spec = importlib.util.spec_from_file_location(f"nbg_{name}", ROOT / "notebooks" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _, defs = mod.app.run()
+    cells = [c for c in mod.app._cell_manager.cells() if c is not None]
+    declared = set().union(*(c.defs for c in cells))
+    referenced = set().union(*(c.refs for c in cells)) & declared
+    assert len(cells) >= 13 and referenced
+    missing = {d for d in declared if d not in defs}
+    assert not missing, f"undefined in preview mode: {sorted(missing)}"
+
+
+@pytest.mark.parametrize("name", LARGE)
+def test_native_cells_are_guarded(name):
+    """Native cells are guarded by PREVIEW; mo.stop would leave their names undefined."""
+    src = (ROOT / "notebooks" / f"{name}.py").read_text(encoding="utf-8")
+    assert "mo.stop(" not in src
+    assert src.count("def _native():") == src.count("_res = None if PREVIEW else _native()") >= 7

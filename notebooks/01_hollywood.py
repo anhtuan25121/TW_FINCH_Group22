@@ -62,63 +62,162 @@ def _(PREVIEW, banner, mo):
 
 @app.cell
 def _(PREVIEW, bar_compare, csv, image_html, jsn, mo, pd):
-    mo.stop(not PREVIEW)
-    # Saved-result rendering (browser): reads committed files under results/T06_hollywood, no recompute.
-    import matplotlib.pyplot as _mplt
+    def _saved():  # browser only: render committed files, no recompute
+        # Saved-result rendering (browser): reads committed files under results/T06_hollywood, no recompute.
+        import matplotlib.pyplot as _mplt
 
-    _D = "results/T06_hollywood"
-    _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "iou", "iou_nobg", "f1", "nmi", "ari",
-             "runtime_total_s"]
-    _summ = csv(f"{_D}/T06_HE_summary.csv")[_cols].round(2)
-    _rec = csv(f"{_D}/T06_reconciliation.csv")
-    _bar_d = _rec[(_rec.metric == "mof") & _rec.paper.notna() & ~_rec.method.str.contains("author")].copy()
-    _bar_d["method"] = _bar_d["method"] + "/" + _bar_d["k_mode"]
-    _fig_bar = bar_compare(_bar_d, "MoF", "HE — MoF: ours vs paper (Table 7) [saved results]")
+        _D = "results/T06_hollywood"
+        _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "iou", "iou_nobg", "f1", "nmi", "ari",
+                 "runtime_total_s"]
+        _summ = csv(f"{_D}/T06_HE_summary.csv")[_cols].round(2)
+        _rec = csv(f"{_D}/T06_reconciliation.csv")
+        _bar_d = _rec[(_rec.metric == "mof") & _rec.paper.notna() & ~_rec.method.str.contains("author")].copy()
+        _bar_d["method"] = _bar_d["method"] + "/" + _bar_d["k_mode"]
+        _fig_bar = bar_compare(_bar_d, "MoF", "HE — MoF: ours vs paper (Table 7) [saved results]")
 
-    _agree = jsn(f"{_D}/T06_author_agreement.json")
-    _pj = jsn(f"{_D}/T06_paired_tw_vs_finch.json")
-    _ps = _pj["paired"]
-    _by = pd.DataFrame(_pj["by_n_gt"])
+        _agree = jsn(f"{_D}/T06_author_agreement.json")
+        _pj = jsn(f"{_D}/T06_paired_tw_vs_finch.json")
+        _ps = _pj["paired"]
+        _by = pd.DataFrame(_pj["by_n_gt"])
 
-    # paired histogram re-derived from the two saved per-video result files
-    _tw = csv(f"{_D}/T06-HE-twfinch-avg.csv").set_index("video")
-    _fi = csv(f"{_D}/T06-HE-finch-avg.csv").set_index("video")
-    _d_mof = 100 * (_tw["mof"] - _fi["mof"])
-    _fig_h, _ax = _mplt.subplots(1, 2, figsize=(9, 3))
-    _ax[0].hist(_d_mof, bins=40, color="#4C72B0")
-    _ax[0].axvline(0, color="k", lw=0.8)
-    _ax[0].set_xlabel("Δ MoF (TW-FINCH − FINCH), điểm %"); _ax[0].set_ylabel("số video")
-    _ax[1].scatter(_tw["n"], _d_mof, s=6, alpha=0.5)
-    _ax[1].axhline(0, color="k", lw=0.8); _ax[1].set_xscale("log")
-    _ax[1].set_xlabel("số frame (log)"); _ax[1].set_ylabel("Δ MoF")
-    _fig_h.tight_layout()
+        # paired histogram re-derived from the two saved per-video result files
+        _tw = csv(f"{_D}/T06-HE-twfinch-avg.csv").set_index("video")
+        _fi = csv(f"{_D}/T06-HE-finch-avg.csv").set_index("video")
+        _d_mof = 100 * (_tw["mof"] - _fi["mof"])
+        _fig_h, _ax = _mplt.subplots(1, 2, figsize=(9, 3))
+        _ax[0].hist(_d_mof, bins=40, color="#4C72B0")
+        _ax[0].axvline(0, color="k", lw=0.8)
+        _ax[0].set_xlabel("Δ MoF (TW-FINCH − FINCH), điểm %"); _ax[0].set_ylabel("số video")
+        _ax[1].scatter(_tw["n"], _d_mof, s=6, alpha=0.5)
+        _ax[1].axhline(0, color="k", lw=0.8); _ax[1].set_xscale("log")
+        _ax[1].set_xlabel("số frame (log)"); _ax[1].set_ylabel("Δ MoF")
+        _fig_h.tight_layout()
 
-    def _g(m, k, met):
-        _r = _rec[(_rec.method == m) & (_rec.k_mode == k) & (_rec.metric == met)]
-        return float(_r.ours.iloc[0])
+        # dataset description and agreement with the author code, derived from the saved per-video files
+        _ds = pd.DataFrame([{"videos": len(_tw), "frames_total": int(_tw["n"].sum()), "frames_mean": _tw["n"].mean(),
+                             "frames_max": int(_tw["n"].max()), "mean_distinct_labels": _tw["n_gt"].mean(),
+                             "K_avg": int(_tw["k"].iloc[0])}]).round(2)
 
-    _as = _agree["author_style_metrics_ours_avgK"]
-    _txt = f"""
-    - TW-FINCH (ours, K chuẩn): MoF **{_g('twfinch','avg','mof'):.1f}** / IoU **{_g('twfinch','avg','iou'):.1f}**
-      (bài báo 55.0/35.0). K = gt/video: MoF {_g('twfinch','gt','mof'):.1f} / IoU {_g('twfinch','gt','iou'):.1f}
-      (bài báo 57.8/38.5). FINCH: {_g('finch','avg','mof'):.1f} / {_g('finch','avg','iou'):.1f} (bài báo 56.8/37.1).
-    - Bản cài đặt độc lập trùng phân hoạch với mã tác giả trên **{_agree['identical_partitions_avgK']}**/{_agree['videos']} video
-      (K chuẩn). Với định nghĩa metric của driver tác giả, kết quả của chúng tôi là MoF {_as['mof_a']:.1f}, IoU {_as['iou_a']:.1f}.
-    - So sánh âm: TW-FINCH thắng/thua/hoà FINCH ở {_ps['wins']}/{_ps['losses']}/{_ps['ties']} video. ΔMoF trung bình
-      {_ps['mean_d_mof']:.2f} điểm, Wilcoxon p = {_ps['wilcoxon_p']:.3g}
-      {"(dấu âm của bài báo không được tái lập; khác biệt không có ý nghĩa thống kê)" if _ps['wilcoxon_p'] >= 0.05 else ""}.
-      Bảng theo số nhãn GT cho thấy TW-FINCH thua ở video 2 nhãn và thắng ở video ≥ 3 nhãn.
-    """
-    mo.vstack([
-        mo.md("## Kết quả đã lưu (Table 7, Hollywood Extended) — *saved results, not recomputed*"),
-        mo.md("### Tóm tắt các phương pháp (`T06_HE_summary.csv`)"), _summ,
-        mo.md("### Đối chiếu với bài báo (`T06_reconciliation.csv`)"), _rec.round(2), _fig_bar,
-        mo.md("### So sánh âm TW-FINCH − FINCH (tính lại từ các file kết quả theo video đã lưu)"),
-        pd.DataFrame([_ps]).round(4), _by, _fig_h,
-        mo.md("### Timeline ví dụ (hình đã lưu)"),
-        mo.Html("".join(image_html(f"{_D}/timeline_{_v}.all.png") for _v in ("1222", "0302", "0029"))),
-        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
-    ])
+        def _same(k):
+            _a = csv(f"{_D}/T06-HE-twfinch-{k}.csv").set_index("video")
+            _b = csv(f"{_D}/T06-HE-twfinch-author-{k}.csv").set_index("video").loc[_a.index]
+            _ok = ((_a["mof"] - _b["mof"]).abs() < 1e-12) & ((_a["iou"] - _b["iou"]).abs() < 1e-12)
+            return {"pair": f"ours vs author, K={k}", "same_metrics_videos": int(_ok.sum()), "videos": len(_a)}
+
+        def _g(m, k, met):
+            _r = _rec[(_rec.method == m) & (_rec.k_mode == k) & (_rec.metric == met)]
+            return float(_r.ours.iloc[0])
+
+        _as = _agree["author_style_metrics_ours_avgK"]
+        _txt = f"""
+        - TW-FINCH (ours, K chuẩn): MoF **{_g('twfinch','avg','mof'):.1f}** / IoU **{_g('twfinch','avg','iou'):.1f}**
+          (bài báo 55.0/35.0). K = gt/video: MoF {_g('twfinch','gt','mof'):.1f} / IoU {_g('twfinch','gt','iou'):.1f}
+          (bài báo 57.8/38.5). FINCH: {_g('finch','avg','mof'):.1f} / {_g('finch','avg','iou'):.1f} (bài báo 56.8/37.1).
+        - Bản cài đặt độc lập trùng phân hoạch với mã tác giả trên **{_agree['identical_partitions_avgK']}**/{_agree['videos']} video
+          (K chuẩn). Khác biệt còn lại so với bài báo vì thế nằm ở **giao thức** (đầu vào, định nghĩa metric, cách gộp),
+          không nằm ở thuật toán. Với định nghĩa metric của driver tác giả, kết quả của chúng tôi là MoF {_as['mof_a']:.1f}, IoU {_as['iou_a']:.1f}.
+        - So sánh âm: TW-FINCH thắng/thua/hoà FINCH ở {_ps['wins']}/{_ps['losses']}/{_ps['ties']} video. ΔMoF trung bình
+          {_ps['mean_d_mof']:.2f} điểm, Wilcoxon p = {_ps['wilcoxon_p']:.3g}
+          {"(dấu âm của bài báo không được tái lập; khác biệt không có ý nghĩa thống kê)" if _ps['wilcoxon_p'] >= 0.05 else ""}.
+          Với ≈3 cụm/video và 60% background, trọng số thời gian không đem lại lợi thế nhất quán, phù hợp với lời
+          giải thích ở trang 8 của bài báo. Bảng theo số nhãn GT cho thấy TW-FINCH thua ở video 2 nhãn và thắng ở video ≥ 3 nhãn.
+        """
+        return [
+            mo.vstack([mo.md("## Kết quả đã lưu (Table 7, Hollywood Extended) — *saved results, not recomputed*"), mo.md("### Dữ liệu (từ các file kết quả theo video đã lưu)"), _ds]),
+            mo.vstack([mo.md("### Tóm tắt các phương pháp (`T06_HE_summary.csv`)"), _summ]),
+            mo.vstack([mo.md("### Đối chiếu với bài báo (`T06_reconciliation.csv`)"), _rec.round(2)]),
+            mo.vstack([_fig_bar]),
+            mo.vstack([mo.md("### Đối chiếu với mã gốc của tác giả"), pd.DataFrame([_same("avg"), _same("gt")])]),
+            mo.vstack([pd.DataFrame([{"identical_partitions (K=avg)": _agree["identical_partitions_avgK"], "videos": _agree["videos"],
+                       **_as}]).round(2)]),
+            mo.vstack([mo.md("### So sánh âm TW-FINCH − FINCH (tính lại từ các file kết quả theo video đã lưu)"), pd.DataFrame([_ps]).round(4)]),
+            mo.vstack([_by]),
+            mo.vstack([_fig_h]),
+            mo.vstack([mo.md("### Timeline ví dụ (hình đã lưu)"), mo.Html(image_html(f"{_D}/timeline_1222.all.png"))]),
+            mo.vstack([mo.Html(image_html(f"{_D}/timeline_0302.all.png"))]),
+            mo.vstack([mo.Html(image_html(f"{_D}/timeline_0029.all.png"))]),
+            mo.vstack([mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt)]),
+        ]
+
+    saved = _saved() if PREVIEW else None
+    return (saved,)
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[0] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[1] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[2] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[3] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[4] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[5] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[6] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[7] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[8] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[9] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[10] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[11] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[12] if PREVIEW else None
     return
 
 

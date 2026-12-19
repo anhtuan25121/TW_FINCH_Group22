@@ -63,50 +63,94 @@ def _(PREVIEW, banner, mo):
 
 @app.cell
 def _(ALPHAS, PREVIEW, csv, image_html, jsn, mo, pd, plt):
-    mo.stop(not PREVIEW)
-    # Saved-result rendering (browser): reads committed files under results/T08_ablation, no recompute.
-    _D = "results/T08_ablation"
-    _c = ["name", "method", "alpha", "mof", "mof_macro", "iou", "f1", "nmi", "ari", "runtime_total_s"]
-    _summ = pd.concat([csv(f"{_D}/T08_HE_summary.csv")[_c].assign(dataset="HE"),
-                       csv(f"{_D}/T08_YTI-A_summary.csv")[_c].assign(dataset="YTI-A")]).round(2)
-    _pj = jsn(f"{_D}/T08_paired_fragmentation.json")
-    _pdf = pd.DataFrame(_pj["paired"])
-    _eq = _pj["alpha0_vs_finch"]
+    def _saved():  # browser only: render committed files, no recompute
+        # Saved-result rendering (browser): reads committed files under results/T08_ablation, no recompute.
+        _D = "results/T08_ablation"
+        _c = ["name", "method", "alpha", "mof", "mof_macro", "iou", "f1", "nmi", "ari", "runtime_total_s"]
+        _summ = pd.concat([csv(f"{_D}/T08_HE_summary.csv")[_c].assign(dataset="HE"),
+                           csv(f"{_D}/T08_YTI-A_summary.csv")[_c].assign(dataset="YTI-A")]).round(2)
+        _pj = jsn(f"{_D}/T08_paired_fragmentation.json")
+        _pdf = pd.DataFrame(_pj["paired"])
+        _eq = _pj["alpha0_vs_finch"]
 
-    def _dmof(ds):  # per-video MoF change vs alpha=1, re-derived from the saved per-video files
-        _base = csv(f"{_D}/T08-{ds}-twfinch-avg-a1.csv").set_index("video")["mof"]
-        return {a: 100 * (csv(f"{_D}/T08-{ds}-twfinch-avg-a{a}.csv").set_index("video")["mof"] - _base)
-                for a in ALPHAS if a != 1}
+        def _dmof(ds):  # per-video MoF change vs alpha=1, re-derived from the saved per-video files
+            _base = csv(f"{_D}/T08-{ds}-twfinch-avg-a1.csv").set_index("video")["mof"]
+            return {a: 100 * (csv(f"{_D}/T08-{ds}-twfinch-avg-a{a}.csv").set_index("video")["mof"] - _base)
+                    for a in ALPHAS if a != 1}
 
-    _fig, _ax = plt.subplots(1, 2, figsize=(9, 3.2))
-    for _a, (_ds, _t) in zip(_ax, (("HE", "HE"), ("YTI-A", "YTI-A"))):
-        _d = _dmof(_ds)
-        _a.boxplot([_d[k] for k in _d], tick_labels=[f"α={k}" for k in _d])
-        _a.axhline(0, color="k", lw=0.8)
-        _a.set_title(f"{_t}: Δ MoF so với α=1 (điểm %)", fontsize=9)
-    _fig.tight_layout()
+        _fig, _ax = plt.subplots(1, 2, figsize=(9, 3.2))
+        for _a, (_ds, _t) in zip(_ax, (("HE", "HE"), ("YTI-A", "YTI-A"))):
+            _d = _dmof(_ds)
+            _a.boxplot([_d[k] for k in _d], tick_labels=[f"α={k}" for k in _d])
+            _a.axhline(0, color="k", lw=0.8)
+            _a.set_title(f"{_t}: Δ MoF so với α=1 (điểm %)", fontsize=9)
+        _fig.tight_layout()
 
-    def _m(ds, a, col="mof"):
-        return float(_pdf[(_pdf.dataset == ds) & (_pdf.alpha == a)][col].iloc[0])
+        def _m(ds, a, col="mof"):
+            return float(_pdf[(_pdf.dataset == ds) & (_pdf.alpha == a)][col].iloc[0])
 
-    _txt = f"""
-    - **YTI-A**: MoF với α = 0 / 0.5 / 1 / 2 lần lượt là {_m('YTI-A',0):.1f} / {_m('YTI-A',0.5):.1f} / {_m('YTI-A',1):.1f} /
-      {_m('YTI-A',2):.1f}. Phân mảnh trung vị {_m('YTI-A',0,'fragmentation_median'):.2f} (α=0) so với
-      {_m('YTI-A',1,'fragmentation_median'):.2f} (α=1).
-    - **HE**: α = 0 / 0.5 / 1 / 2 cho {_m('HE',0):.1f} / {_m('HE',0.5):.1f} / {_m('HE',1):.1f} / {_m('HE',2):.1f}.
-    - Kiểm tra tương đương α = 0 ≡ FINCH: số video có MoF trùng tuyệt đối là
-      {_eq['HE']['identical_mof_videos']}/{_eq['HE']['videos']} (HE) và
-      {_eq['YTI-A']['identical_mof_videos']}/{_eq['YTI-A']['videos']} (YTI-A).
-    """
-    mo.vstack([
-        mo.md("## Kết quả đã lưu (ablation α) — *saved results, not recomputed*"),
-        mo.md("### Tóm tắt theo α (`T08_*_summary.csv`)"), _summ,
-        mo.md("### Thay đổi ghép cặp, phân mảnh, độ dài đoạn (`T08_paired_fragmentation.json`)"), _pdf.round(4),
-        mo.md("### Δ MoF theo video (tính lại từ các file kết quả theo video đã lưu)"), _fig,
-        mo.md("### Timeline ví dụ (hình đã lưu)"),
-        mo.Html("".join(image_html(f"{_D}/ablation_{_v}.png") for _v in ("changing_tire_0009", "cpr_0016"))),
-        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
-    ])
+        _txt = f"""
+        - **YTI-A**: MoF với α = 0 / 0.5 / 1 / 2 lần lượt là {_m('YTI-A',0):.1f} / {_m('YTI-A',0.5):.1f} / {_m('YTI-A',1):.1f} /
+          {_m('YTI-A',2):.1f}. Phân mảnh trung vị {_m('YTI-A',0,'fragmentation_median'):.2f} (α=0) so với
+          {_m('YTI-A',1,'fragmentation_median'):.2f} (α=1). Bỏ trọng số thời gian làm các cụm vụn ra theo thời gian, đúng như
+          lập luận của bài báo.
+        - **HE**: α = 0 / 0.5 / 1 / 2 cho {_m('HE',0):.1f} / {_m('HE',0.5):.1f} / {_m('HE',1):.1f} / {_m('HE',2):.1f}.
+          Nếu chênh lệch nhỏ hoặc trái dấu thì đây là **kết quả null/âm có cơ sở**: với ít cụm, tinh chỉnh Alg. 2 và việc
+          chọn mức phân cấp chi phối kết quả, nên hệ số thời gian ít tác dụng (khớp nhận định ở trang 8 của bài báo).
+        - α = 2 phạt khoảng cách thời gian mạnh hơn: các frame kề nhau gần như luôn nối với nhau, nên kết quả tiến về phía
+          Equal Split. Đây là sự đánh đổi giữa nhất quán thời gian và appearance.
+        - Kiểm tra tương đương α = 0 ≡ FINCH: số video có MoF trùng tuyệt đối là
+          {_eq['HE']['identical_mof_videos']}/{_eq['HE']['videos']} (HE) và
+          {_eq['YTI-A']['identical_mof_videos']}/{_eq['YTI-A']['videos']} (YTI-A). Video không trùng có thể do hoà: trên HE,
+          mỗi video có một frame đặc trưng toàn 0, nên với α = 0 mọi hoà W = 1 bị nối và P1 sụp về 1 cụm (cơ chế đã kiểm chứng
+          bằng test, các nguyên nhân khác chưa được loại trừ).
+        """
+        return [
+            mo.vstack([mo.md("## Kết quả đã lưu (ablation α) — *saved results, not recomputed*"), mo.md("### Tóm tắt theo α (`T08_*_summary.csv`)"), _summ]),
+            mo.vstack([mo.md("### Thay đổi ghép cặp, phân mảnh, độ dài đoạn (`T08_paired_fragmentation.json`)"), _pdf.round(4)]),
+            mo.vstack([mo.md("### Δ MoF theo video (tính lại từ các file kết quả theo video đã lưu)"), _fig]),
+            mo.vstack([mo.md("### Timeline ví dụ (hình đã lưu)"), mo.Html(image_html(f"{_D}/ablation_changing_tire_0009.png"))]),
+            mo.vstack([mo.Html(image_html(f"{_D}/ablation_cpr_0016.png"))]),
+            mo.vstack([mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt)]),
+        ]
+
+    saved = _saved() if PREVIEW else None
+    return (saved,)
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[0] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[1] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[2] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[3] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[4] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[5] if PREVIEW else None
     return
 
 

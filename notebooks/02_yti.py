@@ -62,51 +62,125 @@ def _(mo):
 
 @app.cell
 def _(PREVIEW, banner, mo):
-    banner(mo, "Inria YouTube Instructional Videos (YTI, 150 video)") if PREVIEW else None
+    banner(mo, "Inria YouTube Instructional Videos (YTI, 149 video)") if PREVIEW else None
     return
 
 
 @app.cell
 def _(PREVIEW, bar_compare, csv, image_html, jsn, mo, pd):
-    mo.stop(not PREVIEW)
-    # Saved-result rendering (browser): reads committed files under results/T07_yti, no recompute.
-    _D = "results/T07_yti"
-    _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "f1", "iou", "iou_nobg", "nmi", "ari",
-             "runtime_total_s"]
-    _summ = pd.concat([csv(f"{_D}/T07_YTI-A_summary.csv")[_cols].assign(protocol="A"),
-                       csv(f"{_D}/T07_YTI-B_summary.csv")[_cols].assign(protocol="B")]).round(2)
-    _rec = csv(f"{_D}/T07_reconciliation.csv")
-    _bar_d = _rec[(_rec.metric == "mof") & _rec.paper.notna() & ~_rec.method.str.contains("author")].copy()
-    _bar_d["method"] = _bar_d["method"] + "/" + _bar_d["k_mode"] + "/" + _bar_d["protocol"]
-    _fig_bar = bar_compare(_bar_d, "MoF", "YTI — MoF: ours vs paper (Table 4, p.7) [saved results]")
-    _pc = jsn(f"{_D}/T07_protocolC_and_seeds.json")
-    _sens = pd.DataFrame(_pc["filter_seed_sensitivity"])
-    _auth = jsn(f"{_D}/T07_author_style_metrics.json")
+    def _saved():  # browser only: render committed files, no recompute
+        # Saved-result rendering (browser): reads committed files under results/T07_yti, no recompute.
+        _D = "results/T07_yti"
+        _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "f1", "iou", "iou_nobg", "nmi", "ari",
+                 "runtime_total_s"]
+        _summ = pd.concat([csv(f"{_D}/T07_YTI-A_summary.csv")[_cols].assign(protocol="A"),
+                           csv(f"{_D}/T07_YTI-B_summary.csv")[_cols].assign(protocol="B")]).round(2)
+        _rec = csv(f"{_D}/T07_reconciliation.csv")
+        _bar_d = _rec[(_rec.metric == "mof") & _rec.paper.notna() & ~_rec.method.str.contains("author")].copy()
+        _bar_d["method"] = _bar_d["method"] + "/" + _bar_d["k_mode"] + "/" + _bar_d["protocol"]
+        _fig_bar = bar_compare(_bar_d, "MoF", "YTI — MoF: ours vs paper (Table 4, p.7) [saved results]")
+        _pc = jsn(f"{_D}/T07_protocolC_and_seeds.json")
+        _sens = pd.DataFrame(_pc["filter_seed_sensitivity"])
+        _auth = jsn(f"{_D}/T07_author_style_metrics.json")
 
-    def _g(m, k, met, p):
-        _r = _rec[(_rec.method == m) & (_rec.k_mode == k) & (_rec.metric == met) & (_rec.protocol == p)]
-        return float(_r.ours.iloc[0])
+        # dataset description and canonical K per activity, derived from the saved per-video files
+        _pa = csv(f"{_D}/T07-YTI-A-twfinch-avg.csv")
+        _pb = csv(f"{_D}/T07-YTI-B-twfinch-avg.csv")
+        _ds = pd.DataFrame([{"set": _s, "videos": len(_p), "frames": int(_p["n"].sum()), "frames_mean": _p["n"].mean()}
+                            for _s, _p in (("all background (B)", _pb), ("75% bg removed (A)", _pa))]).round(2)
+        _kt = pd.DataFrame({"K_avg (A)": _pa.groupby("activity")["k"].first(),
+                            "K_avg (B)": _pb.groupby("activity")["k"].first()}).reset_index()
 
-    _txt = f"""
-    - Giao thức A: TW-FINCH (K chuẩn) có MoF **{_g('twfinch','avg','mof','A'):.1f}** (bài báo 56.7) và F1 của chúng tôi
-      {_g('twfinch','avg','f1','A'):.1f} (bài báo 48.2, **định nghĩa khác/không xác minh**). K = gt/video:
-      MoF {_g('twfinch','gt','mof','A'):.1f} (bài báo 58.6). FINCH: {_g('finch','avg','mof','A'):.1f} (bài báo 44.8).
-    - Giao thức B (toàn bộ background): MoF {_g('twfinch','avg','mof','B'):.1f} (bài báo 43.4). Giao thức C: MoF
-      {_pc['protocol_C_twfinch_avg']['mof']:.1f}. Chênh lệch lớn nằm giữa A và B (có chấm điểm frame background hay không).
-    - Seed lọc: MoF dao động {_sens.mof.min():.2f}–{_sens.mof.max():.2f} (độ lệch chuẩn {_sens.mof.std(ddof=0):.2f}).
-    - Định nghĩa của driver tác giả: F1 {_auth['f1_a']:.1f}, MoF {_auth['mof_a']:.1f}, IoU {_auth['iou_a']:.1f}
-      (chỉ để đối chiếu, không phải metric chính).
-    """
-    mo.vstack([
-        mo.md("## Kết quả đã lưu (Table 4, YTI) — *saved results, not recomputed*"),
-        mo.md("### Tóm tắt các phương pháp, giao thức A và B"), _summ,
-        mo.md("### Đối chiếu với bài báo (`T07_reconciliation.csv`)"), _rec.round(2), _fig_bar,
-        mo.md("### Giao thức C và độ nhạy theo seed lọc"),
-        pd.DataFrame([_pc["protocol_C_twfinch_avg"]]).round(2), _sens.round(3),
-        mo.md("### Timeline ví dụ (hình đã lưu)"),
-        mo.Html(image_html(f"{_D}/timeline_changing_tire_0023.png")),
-        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
-    ])
+        def _g(m, k, met, p):
+            _r = _rec[(_rec.method == m) & (_rec.k_mode == k) & (_rec.metric == met) & (_rec.protocol == p)]
+            return float(_r.ours.iloc[0])
+
+        _txt = f"""
+        - Giao thức A: TW-FINCH (K chuẩn) có MoF **{_g('twfinch','avg','mof','A'):.1f}** (bài báo 56.7) và F1 của chúng tôi
+          {_g('twfinch','avg','f1','A'):.1f} (bài báo 48.2, **định nghĩa khác/không xác minh**). K = gt/video:
+          MoF {_g('twfinch','gt','mof','A'):.1f} (bài báo 58.6). FINCH: {_g('finch','avg','mof','A'):.1f} (bài báo 44.8).
+        - Giao thức B (toàn bộ background): MoF {_g('twfinch','avg','mof','B'):.1f} (bài báo 43.4). Giao thức C: MoF
+          {_pc['protocol_C_twfinch_avg']['mof']:.1f}.
+          Giao thức A và C cho MoF gần nhau, nên giai đoạn lọc ít ảnh hưởng ở đây. Chênh lệch lớn nằm giữa A và B (có chấm điểm frame background hay không).
+        - Seed lọc: MoF dao động {_sens.mof.min():.2f}–{_sens.mof.max():.2f} (độ lệch chuẩn {_sens.mof.std(ddof=0):.2f}).
+        - Định nghĩa của driver tác giả (F1 macro của sklearn trên mọi nhãn kể cả background, MoF trung bình theo video,
+          IoU = tổng Jaccard/K): F1 {_auth['f1_a']:.1f}, MoF {_auth['mof_a']:.1f}, IoU {_auth['iou_a']:.1f}
+          (chỉ để đối chiếu, không phải metric chính).
+        """
+        return [
+            mo.vstack([mo.md("## Kết quả đã lưu (Table 4, YTI) — *saved results, not recomputed*"), mo.md("### Dữ liệu và K chuẩn theo activity (từ các file kết quả theo video đã lưu)"), _ds]),
+            mo.vstack([_kt]),
+            mo.vstack([mo.md("### Tóm tắt các phương pháp, giao thức A và B"), _summ]),
+            mo.vstack([mo.md("### Đối chiếu với bài báo (`T07_reconciliation.csv`)"), _rec.round(2)]),
+            mo.vstack([_fig_bar]),
+            mo.vstack([mo.md("### Giao thức C và độ nhạy theo seed lọc"), pd.DataFrame([_pc["protocol_C_twfinch_avg"]]).round(2)]),
+            mo.vstack([_sens.round(3)]),
+            mo.vstack([mo.md("### Theo định nghĩa metric của driver tác giả (`T07_author_style_metrics.json`)"), pd.DataFrame([_auth]).round(2)]),
+            mo.vstack([mo.md("### Timeline ví dụ (hình đã lưu)"), mo.Html(image_html(f"{_D}/timeline_changing_tire_0023.png"))]),
+            mo.vstack([mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt)]),
+        ]
+
+    saved = _saved() if PREVIEW else None
+    return (saved,)
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[0] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[1] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[2] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[3] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[4] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[5] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[6] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[7] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[8] if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, saved):
+    saved[9] if PREVIEW else None
     return
 
 
