@@ -1,6 +1,6 @@
        131  .gitattributes
        231  .gitignore
-     11580  README.md
+     13013  README.md
     503077  Report.pdf
         94  conftest.py
        600  data/CHECKSUMS.json
@@ -12,21 +12,21 @@
     252965  data/gesture/b3_raw.csv
     196335  data/gesture/c1_raw.csv
     256512  data/gesture/c3_raw.csv
-     16230  docs/AUDIT.md
+     17458  docs/AUDIT.md
       5099  docs/DATA.md
-     21171  docs/FINAL_HASH_MANIFEST.json
-      5692  docs/FREEZE.md
+     21356  docs/FINAL_HASH_MANIFEST.json
+      6309  docs/FREEZE.md
       1435  docs/OVERLEAF_HUONG_DAN.md
       3255  docs/PAPER_NOTES.md
-      3158  docs/PROGRESS.md
-      2049  docs/PUBLICATION_STATUS.md
+      3397  docs/PROGRESS.md
+      2306  docs/PUBLICATION_STATUS.md
       5476  docs/RECONCILIATION.md
        386  docs/REFINE_EQUIVALENCE.txt
        322  docs/REPORT_STATUS.json
-      3412  docs/REQUIREMENTS_CHECKLIST.md
+      3469  docs/REQUIREMENTS_CHECKLIST.md
       3120  docs/SCOPE.md
       8895  docs/SPEC.md
-     12410  docs/STAGING_FILES.txt
+     12342  docs/STAGING_FILES.txt
       2946  docs/T15_T18_SUMMARY.md
       2338  docs/WANDB_PRIVACY.md
         76  docs/WANDB_PRIVACY_SCAN.json
@@ -35,12 +35,13 @@
      93301  docs/WANDB_RUN_MANIFEST.json
      32514  docs/WANDB_SELECTED_PRIVACY_SCAN.json
       3552  docs/WANDB_SYNC_ALLOWLIST.txt
-       914  docs/links.json
-     12914  notebooks/01_hollywood.py
-     10321  notebooks/02_yti.py
-      9768  notebooks/03_ablation.py
+      3178  docs/WASM_ACCEPTANCE.json
+      1404  docs/links.json
+     24115  notebooks/01_hollywood.py
+     18837  notebooks/02_yti.py
+     17070  notebooks/03_ablation.py
       9214  notebooks/04_gesture.py
-      7388  notebooks/05_k_sensitivity.py
+     12892  notebooks/05_k_sensitivity.py
     503515  paper/paper.pdf
     767281  report/build/Report_before_T21.pdf
     767281  report/build/Report_previous.pdf
@@ -208,7 +209,7 @@
       6989  scripts/fetch_data.py
        937  scripts/hash_manifest.py
       4142  scripts/install_compiled_pdf.py
-     12892  scripts/make_readme.py
+     14077  scripts/make_readme.py
       3767  scripts/make_review_zip.py
       2300  scripts/make_submission.py
       4542  scripts/paired_effects.py
@@ -234,11 +235,13 @@
      11465  src/model.py
       1051  src/paper_values.py
       3024  src/plots.py
+      4285  src/preview.py
       8575  src/utils.py
       4685  tests/test_data_autoload.py
       8671  tests/test_finch_baseline.py
       3164  tests/test_metrics.py
      10441  tests/test_model.py
+      4900  tests/test_preview.py
       4095  tests/test_refine_adversarial.py
       1957  tests/test_refine_equivalence.py
        940  tests/test_utils.py

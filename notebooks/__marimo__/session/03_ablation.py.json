@@ -7,7 +7,7 @@
   "cells": [
     {
       "id": "Hbol",
-      "code_hash": "20cb4ddc964094d3c11cf40ddebadbe7",
+      "code_hash": "9ee989052a4572c7b163c714b1cab015",
       "outputs": [
         {
           "type": "data",
@@ -33,7 +33,7 @@
     },
     {
       "id": "vblA",
-      "code_hash": "030ccbff45e4fef0065fbaa39cae7cf3",
+      "code_hash": "75d73e5d44f7c635142b1923594c6c51",
       "outputs": [
         {
           "type": "data",
@@ -46,7 +46,7 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "4c16fb86b616121dd1772d8febe70d26",
+      "code_hash": "e6abaf5c07dd84559a9dcb839112983a",
       "outputs": [
         {
           "type": "data",
@@ -59,12 +59,12 @@
     },
     {
       "id": "lEQa",
-      "code_hash": "7151b342b3ac2bec608f44346557911e",
+      "code_hash": "6596289b149e91a5f18b620b70e7b463",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='ea6ec5f2-3750-a77a-d6f5-6d63aad20ab6'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;Index0&#92;&quot;:0,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a0&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:52.96,&#92;&quot;mof_macro&#92;&quot;:54.04,&#92;&quot;iou&#92;&quot;:35.5,&#92;&quot;f1&#92;&quot;:43.74,&#92;&quot;nmi&#92;&quot;:24.68,&#92;&quot;ari&#92;&quot;:15.42,&#92;&quot;runtime_total_s&#92;&quot;:3164.92,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:1,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a0.5&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:54.97,&#92;&quot;mof_macro&#92;&quot;:55.86,&#92;&quot;iou&#92;&quot;:37.51,&#92;&quot;f1&#92;&quot;:46.3,&#92;&quot;nmi&#92;&quot;:28.43,&#92;&quot;ari&#92;&quot;:17.86,&#92;&quot;runtime_total_s&#92;&quot;:23.39,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:2,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a1&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:54.18,&#92;&quot;mof_macro&#92;&quot;:55.2,&#92;&quot;iou&#92;&quot;:36.99,&#92;&quot;f1&#92;&quot;:45.82,&#92;&quot;nmi&#92;&quot;:27.9,&#92;&quot;ari&#92;&quot;:17.28,&#92;&quot;runtime_total_s&#92;&quot;:22.03,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:3,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a2&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:53.8,&#92;&quot;mof_macro&#92;&quot;:55.03,&#92;&quot;iou&#92;&quot;:36.8,&#92;&quot;f1&#92;&quot;:45.59,&#92;&quot;nmi&#92;&quot;:27.51,&#92;&quot;ari&#92;&quot;:16.97,&#92;&quot;runtime_total_s&#92;&quot;:24.11,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:4,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-finch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:53.45,&#92;&quot;mof_macro&#92;&quot;:54.57,&#92;&quot;iou&#92;&quot;:35.89,&#92;&quot;f1&#92;&quot;:43.66,&#92;&quot;nmi&#92;&quot;:25.13,&#92;&quot;ari&#92;&quot;:15.6,&#92;&quot;runtime_total_s&#92;&quot;:24.61,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:0,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a0&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:55.07,&#92;&quot;mof_macro&#92;&quot;:54.49,&#92;&quot;iou&#92;&quot;:37.35,&#92;&quot;f1&#92;&quot;:47.75,&#92;&quot;nmi&#92;&quot;:57.71,&#92;&quot;ari&#92;&quot;:33.93,&#92;&quot;runtime_total_s&#92;&quot;:9.27,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:1,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a0.5&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:58.83,&#92;&quot;mof_macro&#92;&quot;:57.33,&#92;&quot;iou&#92;&quot;:41.33,&#92;&quot;f1&#92;&quot;:53.63,&#92;&quot;nmi&#92;&quot;:61.18,&#92;&quot;ari&#92;&quot;:37.67,&#92;&quot;runtime_total_s&#92;&quot;:7.73,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:2,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a1&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:57.78,&#92;&quot;mof_macro&#92;&quot;:56.11,&#92;&quot;iou&#92;&quot;:41.04,&#92;&quot;f1&#92;&quot;:53.6,&#92;&quot;nmi&#92;&quot;:60.49,&#92;&quot;ari&#92;&quot;:36.06,&#92;&quot;runtime_total_s&#92;&quot;:8.22,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:3,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a2&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:57.42,&#92;&quot;mof_macro&#92;&quot;:56.1,&#92;&quot;iou&#92;&quot;:41.81,&#92;&quot;f1&#92;&quot;:54.81,&#92;&quot;nmi&#92;&quot;:60.37,&#92;&quot;ari&#92;&quot;:35.83,&#92;&quot;runtime_total_s&#92;&quot;:8.75,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:4,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-finch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:55.07,&#92;&quot;mof_macro&#92;&quot;:54.49,&#92;&quot;iou&#92;&quot;:37.35,&#92;&quot;f1&#92;&quot;:47.75,&#92;&quot;nmi&#92;&quot;:57.71,&#92;&quot;ari&#92;&quot;:33.93,&#92;&quot;runtime_total_s&#92;&quot;:13.26,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;}&#93;&quot;' data-total-rows='10' data-total-columns='11' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;name&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;method&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;alpha&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof_macro&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;f1&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;nmi&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;ari&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;runtime_total_s&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;dataset&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#91;&quot;Index0&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/plain": ""
           }
         }
       ],
@@ -72,6 +72,110 @@
     },
     {
       "id": "PKri",
+      "code_hash": "5cbdba5f5aab260a58fb1cdf6323643c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "2ebac0ffac57f377c66c79c6b3eb4c45",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "abac428b7af974b3df99774b56efc963",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "7349fa6b488ad53a76885f80944de92f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "d7bebd0765bac99c8d71e13b7e7d7f20",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "252b51ef133f8e0497fa83ba9ee29e92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "96033e98c57f40297843e11175acd3f7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "999e7d60baa580063b174e90c3b92b9d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Hstk-0' random-id='df3f1c0a-81a7-d1ba-53d5-b102f3babdd0'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;Index0&#92;&quot;:0,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a0&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:52.96,&#92;&quot;mof_macro&#92;&quot;:54.04,&#92;&quot;iou&#92;&quot;:35.5,&#92;&quot;f1&#92;&quot;:43.74,&#92;&quot;nmi&#92;&quot;:24.68,&#92;&quot;ari&#92;&quot;:15.42,&#92;&quot;runtime_total_s&#92;&quot;:6126.75,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:1,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a0.5&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:54.97,&#92;&quot;mof_macro&#92;&quot;:55.86,&#92;&quot;iou&#92;&quot;:37.51,&#92;&quot;f1&#92;&quot;:46.3,&#92;&quot;nmi&#92;&quot;:28.43,&#92;&quot;ari&#92;&quot;:17.86,&#92;&quot;runtime_total_s&#92;&quot;:24.45,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:2,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a1&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:54.18,&#92;&quot;mof_macro&#92;&quot;:55.2,&#92;&quot;iou&#92;&quot;:36.99,&#92;&quot;f1&#92;&quot;:45.82,&#92;&quot;nmi&#92;&quot;:27.9,&#92;&quot;ari&#92;&quot;:17.28,&#92;&quot;runtime_total_s&#92;&quot;:19.43,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:3,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-twfinch-avg-a2&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:53.8,&#92;&quot;mof_macro&#92;&quot;:55.03,&#92;&quot;iou&#92;&quot;:36.8,&#92;&quot;f1&#92;&quot;:45.59,&#92;&quot;nmi&#92;&quot;:27.51,&#92;&quot;ari&#92;&quot;:16.97,&#92;&quot;runtime_total_s&#92;&quot;:20.85,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:4,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-HE-finch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:53.45,&#92;&quot;mof_macro&#92;&quot;:54.57,&#92;&quot;iou&#92;&quot;:35.89,&#92;&quot;f1&#92;&quot;:43.66,&#92;&quot;nmi&#92;&quot;:25.13,&#92;&quot;ari&#92;&quot;:15.6,&#92;&quot;runtime_total_s&#92;&quot;:22.41,&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:0,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a0&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:55.07,&#92;&quot;mof_macro&#92;&quot;:54.49,&#92;&quot;iou&#92;&quot;:37.35,&#92;&quot;f1&#92;&quot;:47.75,&#92;&quot;nmi&#92;&quot;:57.71,&#92;&quot;ari&#92;&quot;:33.93,&#92;&quot;runtime_total_s&#92;&quot;:8.97,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:1,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a0.5&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:58.83,&#92;&quot;mof_macro&#92;&quot;:57.33,&#92;&quot;iou&#92;&quot;:41.33,&#92;&quot;f1&#92;&quot;:53.63,&#92;&quot;nmi&#92;&quot;:61.18,&#92;&quot;ari&#92;&quot;:37.67,&#92;&quot;runtime_total_s&#92;&quot;:7.22,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:2,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a1&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:57.78,&#92;&quot;mof_macro&#92;&quot;:56.11,&#92;&quot;iou&#92;&quot;:41.04,&#92;&quot;f1&#92;&quot;:53.6,&#92;&quot;nmi&#92;&quot;:60.49,&#92;&quot;ari&#92;&quot;:36.06,&#92;&quot;runtime_total_s&#92;&quot;:7.88,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:3,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-twfinch-avg-a2&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:57.42,&#92;&quot;mof_macro&#92;&quot;:56.1,&#92;&quot;iou&#92;&quot;:41.81,&#92;&quot;f1&#92;&quot;:54.81,&#92;&quot;nmi&#92;&quot;:60.37,&#92;&quot;ari&#92;&quot;:35.83,&#92;&quot;runtime_total_s&#92;&quot;:7.19,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;},{&#92;&quot;Index0&#92;&quot;:4,&#92;&quot;name&#92;&quot;:&#92;&quot;T08-YTI-A-finch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:55.07,&#92;&quot;mof_macro&#92;&quot;:54.49,&#92;&quot;iou&#92;&quot;:37.35,&#92;&quot;f1&#92;&quot;:47.75,&#92;&quot;nmi&#92;&quot;:57.71,&#92;&quot;ari&#92;&quot;:33.93,&#92;&quot;runtime_total_s&#92;&quot;:12.58,&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;}&#93;&quot;' data-total-rows='10' data-total-columns='11' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;name&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;method&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;alpha&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof_macro&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;f1&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;nmi&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;ari&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;runtime_total_s&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;dataset&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#91;&quot;Index0&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
       "code_hash": "d5f29519784102f09ee1ba45c3d39e61",
       "outputs": [
         {
@@ -84,21 +188,21 @@
       "console": []
     },
     {
-      "id": "Xref",
-      "code_hash": "a1e800cd2468b34f7ae7716b5fb25dfa",
+      "id": "iLit",
+      "code_hash": "01ccd3fd25e9e951ba37491a020a5b06",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='Xref-0' random-id='41bf1498-a38b-d86f-3a02-52a90bb48f63'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:52.9602,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-1.1601,&#92;&quot;wins&#92;&quot;:433,&#92;&quot;losses&#92;&quot;:484,&#92;&quot;ties&#92;&quot;:20,&#92;&quot;wilcoxon_p&#92;&quot;:0.0021,&#92;&quot;fragmentation_median&#92;&quot;:1.0,&#92;&quot;seg_len_mean&#92;&quot;:131.0989,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:54.9707,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:0.6626,&#92;&quot;wins&#92;&quot;:343,&#92;&quot;losses&#92;&quot;:255,&#92;&quot;ties&#92;&quot;:339,&#92;&quot;wilcoxon_p&#92;&quot;:0.0016,&#92;&quot;fragmentation_median&#92;&quot;:0.6,&#92;&quot;seg_len_mean&#92;&quot;:267.0609,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:54.1771,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:0.0,&#92;&quot;wins&#92;&quot;:0,&#92;&quot;losses&#92;&quot;:0,&#92;&quot;ties&#92;&quot;:937,&#92;&quot;wilcoxon_p&#92;&quot;:NaN,&#92;&quot;fragmentation_median&#92;&quot;:0.6,&#92;&quot;seg_len_mean&#92;&quot;:275.6871,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:53.8016,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-0.1657,&#92;&quot;wins&#92;&quot;:347,&#92;&quot;losses&#92;&quot;:359,&#92;&quot;ties&#92;&quot;:231,&#92;&quot;wilcoxon_p&#92;&quot;:0.3914,&#92;&quot;fragmentation_median&#92;&quot;:0.6,&#92;&quot;seg_len_mean&#92;&quot;:276.8958,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:55.071,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-1.621,&#92;&quot;wins&#92;&quot;:62,&#92;&quot;losses&#92;&quot;:84,&#92;&quot;ties&#92;&quot;:3,&#92;&quot;wilcoxon_p&#92;&quot;:0.0176,&#92;&quot;fragmentation_median&#92;&quot;:1.1333,&#92;&quot;seg_len_mean&#92;&quot;:14.6995,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:58.8269,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:1.218,&#92;&quot;wins&#92;&quot;:78,&#92;&quot;losses&#92;&quot;:50,&#92;&quot;ties&#92;&quot;:21,&#92;&quot;wilcoxon_p&#92;&quot;:0.0566,&#92;&quot;fragmentation_median&#92;&quot;:0.5833,&#92;&quot;seg_len_mean&#92;&quot;:29.4155,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:57.7782,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:0.0,&#92;&quot;wins&#92;&quot;:0,&#92;&quot;losses&#92;&quot;:0,&#92;&quot;ties&#92;&quot;:149,&#92;&quot;wilcoxon_p&#92;&quot;:NaN,&#92;&quot;fragmentation_median&#92;&quot;:0.5263,&#92;&quot;seg_len_mean&#92;&quot;:32.5348,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:57.4212,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-0.0103,&#92;&quot;wins&#92;&quot;:62,&#92;&quot;losses&#92;&quot;:54,&#92;&quot;ties&#92;&quot;:33,&#92;&quot;wilcoxon_p&#92;&quot;:0.4789,&#92;&quot;fragmentation_median&#92;&quot;:0.5263,&#92;&quot;seg_len_mean&#92;&quot;:33.2578,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468}&#93;&quot;' data-total-rows='8' data-total-columns='11' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;dataset&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;alpha&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mean_d_mof_vs_a1&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;wins&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;losses&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;ties&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;wilcoxon_p&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;fragmentation_median&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;seg_len_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;gt_seg_len_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='iLit-0' random-id='aebb34c9-87e4-02e6-6027-510d2fc28f77'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:52.9602,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-1.1601,&#92;&quot;wins&#92;&quot;:433,&#92;&quot;losses&#92;&quot;:484,&#92;&quot;ties&#92;&quot;:20,&#92;&quot;wilcoxon_p&#92;&quot;:0.0021,&#92;&quot;fragmentation_median&#92;&quot;:1.0,&#92;&quot;seg_len_mean&#92;&quot;:131.0989,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:54.9707,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:0.6626,&#92;&quot;wins&#92;&quot;:343,&#92;&quot;losses&#92;&quot;:255,&#92;&quot;ties&#92;&quot;:339,&#92;&quot;wilcoxon_p&#92;&quot;:0.0016,&#92;&quot;fragmentation_median&#92;&quot;:0.6,&#92;&quot;seg_len_mean&#92;&quot;:267.0609,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:54.1771,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:0.0,&#92;&quot;wins&#92;&quot;:0,&#92;&quot;losses&#92;&quot;:0,&#92;&quot;ties&#92;&quot;:937,&#92;&quot;wilcoxon_p&#92;&quot;:NaN,&#92;&quot;fragmentation_median&#92;&quot;:0.6,&#92;&quot;seg_len_mean&#92;&quot;:275.6871,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;HE&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:53.8016,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-0.1657,&#92;&quot;wins&#92;&quot;:347,&#92;&quot;losses&#92;&quot;:359,&#92;&quot;ties&#92;&quot;:231,&#92;&quot;wilcoxon_p&#92;&quot;:0.3914,&#92;&quot;fragmentation_median&#92;&quot;:0.6,&#92;&quot;seg_len_mean&#92;&quot;:276.8958,&#92;&quot;gt_seg_len_mean&#92;&quot;:138.9967},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.0,&#92;&quot;mof&#92;&quot;:55.071,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-1.621,&#92;&quot;wins&#92;&quot;:62,&#92;&quot;losses&#92;&quot;:84,&#92;&quot;ties&#92;&quot;:3,&#92;&quot;wilcoxon_p&#92;&quot;:0.0176,&#92;&quot;fragmentation_median&#92;&quot;:1.1333,&#92;&quot;seg_len_mean&#92;&quot;:14.6995,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:0.5,&#92;&quot;mof&#92;&quot;:58.8269,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:1.218,&#92;&quot;wins&#92;&quot;:78,&#92;&quot;losses&#92;&quot;:50,&#92;&quot;ties&#92;&quot;:21,&#92;&quot;wilcoxon_p&#92;&quot;:0.0566,&#92;&quot;fragmentation_median&#92;&quot;:0.5833,&#92;&quot;seg_len_mean&#92;&quot;:29.4155,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:1.0,&#92;&quot;mof&#92;&quot;:57.7782,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:0.0,&#92;&quot;wins&#92;&quot;:0,&#92;&quot;losses&#92;&quot;:0,&#92;&quot;ties&#92;&quot;:149,&#92;&quot;wilcoxon_p&#92;&quot;:NaN,&#92;&quot;fragmentation_median&#92;&quot;:0.5263,&#92;&quot;seg_len_mean&#92;&quot;:32.5348,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468},{&#92;&quot;dataset&#92;&quot;:&#92;&quot;YTI-A&#92;&quot;,&#92;&quot;alpha&#92;&quot;:2.0,&#92;&quot;mof&#92;&quot;:57.4212,&#92;&quot;mean_d_mof_vs_a1&#92;&quot;:-0.0103,&#92;&quot;wins&#92;&quot;:62,&#92;&quot;losses&#92;&quot;:54,&#92;&quot;ties&#92;&quot;:33,&#92;&quot;wilcoxon_p&#92;&quot;:0.4789,&#92;&quot;fragmentation_median&#92;&quot;:0.5263,&#92;&quot;seg_len_mean&#92;&quot;:33.2578,&#92;&quot;gt_seg_len_mean&#92;&quot;:16.9468}&#93;&quot;' data-total-rows='8' data-total-columns='11' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;dataset&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;alpha&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mean_d_mof_vs_a1&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;wins&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;losses&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;ties&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;wilcoxon_p&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;fragmentation_median&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;seg_len_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;gt_seg_len_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "SFPL",
-      "code_hash": "42fc970a53d9a0d68e99b6583547d4b6",
+      "id": "ZHCJ",
+      "code_hash": "ea29c51aae778e1599629570598070fe",
       "outputs": [
         {
           "type": "data",
@@ -110,8 +214,8 @@
       "console": []
     },
     {
-      "id": "BYtC",
-      "code_hash": "97cebc4f9b306ec510eb2e5716099827",
+      "id": "ROlb",
+      "code_hash": "9699c9d471f557bbea268fba8c1007b6",
       "outputs": [
         {
           "type": "data",
@@ -123,8 +227,8 @@
       "console": []
     },
     {
-      "id": "RGSE",
-      "code_hash": "e9bbca7263a2a0a65df6b86bd7987383",
+      "id": "qnkX",
+      "code_hash": "be4f2de20a9f8b41e24429f8adf9e74e",
       "outputs": [
         {
           "type": "data",
@@ -136,8 +240,8 @@
       "console": []
     },
     {
-      "id": "Kclp",
-      "code_hash": "bc6cf908cb7842adcb477b5bb1a9c072",
+      "id": "TqIu",
+      "code_hash": "8368b4a01f4e9dd408265f73c17d4b05",
       "outputs": [
         {
           "type": "data",

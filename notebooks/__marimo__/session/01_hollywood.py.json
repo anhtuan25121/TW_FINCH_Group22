@@ -7,7 +7,7 @@
   "cells": [
     {
       "id": "Hbol",
-      "code_hash": "9ece4fea9efa9b7f5257ba7a5c2fcaf4",
+      "code_hash": "6e47f6ba70ad115990b037f8fad3549d",
       "outputs": [
         {
           "type": "data",
@@ -33,12 +33,12 @@
     },
     {
       "id": "vblA",
-      "code_hash": "7baf457aa1b535b27087227023b832c0",
+      "code_hash": "bcb8d3b0673a74268a3e3e2e5434d14d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='vblA-0' random-id='8474c79b-9f12-f619-cecb-a88018ad524d'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;videos&#92;&quot;:937,&#92;&quot;dim&#92;&quot;:64,&#92;&quot;frames_total&#92;&quot;:778354,&#92;&quot;frames_mean&#92;&quot;:830.6872998932764,&#92;&quot;frames_max&#92;&quot;:2883,&#92;&quot;background_%&#92;&quot;:60.730079115672304,&#92;&quot;mean_distinct_labels&#92;&quot;:2.9210245464247597,&#92;&quot;K_avg&#92;&quot;:3}&#93;&quot;' data-total-rows='1' data-total-columns='8' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;dim&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;frames_total&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;frames_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;frames_max&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;background_%&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mean_distinct_labels&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;K_avg&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/plain": ""
           }
         }
       ],
@@ -46,12 +46,12 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "867b2eee4b18f00b2d8397b51236218f",
+      "code_hash": "0ea15fe06b4cfbfaaa0cb52f2b465591",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">So v\u1edbi Table 2 c\u1ee7a b\u00e0i b\u00e1o: 937 video, 64 chi\u1ec1u, trung b\u00ecnh 835 frame/video, 61% background,\n3 h\u00e0nh \u0111\u1ed9ng/video (k\u1ec3 c\u1ea3 background). D\u1eef li\u1ec7u ch\u00fang t\u00f4i d\u00f9ng kh\u1edbp c\u00e1c con s\u1ed1 n\u00e0y (xem b\u1ea3ng tr\u00ean).\nB\u1ea3n d\u1eef li\u1ec7u kh\u00f4ng c\u00f3 th\u01b0 m\u1ee5c activity cho HE, n\u00ean K chu\u1ea9n l\u00e0 m\u1ed9t gi\u00e1 tr\u1ecb chung cho c\u1ea3 t\u1eadp:\nround(2.92) = 3.</span></span>"
+            "text/plain": ""
           }
         }
       ],
@@ -59,7 +59,7 @@
     },
     {
       "id": "lEQa",
-      "code_hash": "06380d8ccefc0f18659936766be8d87a",
+      "code_hash": "6596289b149e91a5f18b620b70e7b463",
       "outputs": [
         {
           "type": "data",
@@ -72,12 +72,12 @@
     },
     {
       "id": "PKri",
-      "code_hash": "8fddf961f1e4341318cf0665d4fa49d9",
+      "code_hash": "5cbdba5f5aab260a58fb1cdf6323643c",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='4c488d9b-8e9b-75f7-1fd1-f694b2a85c29'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-equal_split-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;equal_split&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:51.55,&#92;&quot;mof_macro&#92;&quot;:53.43,&#92;&quot;iou&#92;&quot;:36.86,&#92;&quot;iou_nobg&#92;&quot;:34.3,&#92;&quot;f1&#92;&quot;:47.55,&#92;&quot;nmi&#92;&quot;:27.21,&#92;&quot;ari&#92;&quot;:16.74,&#92;&quot;runtime_total_s&#92;&quot;:0.01},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s42&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:42,&#92;&quot;mof&#92;&quot;:53.55,&#92;&quot;mof_macro&#92;&quot;:54.55,&#92;&quot;iou&#92;&quot;:35.22,&#92;&quot;iou_nobg&#92;&quot;:30.97,&#92;&quot;f1&#92;&quot;:42.52,&#92;&quot;nmi&#92;&quot;:23.82,&#92;&quot;ari&#92;&quot;:14.54,&#92;&quot;runtime_total_s&#92;&quot;:20.94},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s43&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:43,&#92;&quot;mof&#92;&quot;:53.59,&#92;&quot;mof_macro&#92;&quot;:54.62,&#92;&quot;iou&#92;&quot;:35.3,&#92;&quot;iou_nobg&#92;&quot;:31.08,&#92;&quot;f1&#92;&quot;:42.69,&#92;&quot;nmi&#92;&quot;:23.99,&#92;&quot;ari&#92;&quot;:14.72,&#92;&quot;runtime_total_s&#92;&quot;:20.93},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s44&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:44,&#92;&quot;mof&#92;&quot;:53.44,&#92;&quot;mof_macro&#92;&quot;:54.46,&#92;&quot;iou&#92;&quot;:35.1,&#92;&quot;iou_nobg&#92;&quot;:30.81,&#92;&quot;f1&#92;&quot;:42.43,&#92;&quot;nmi&#92;&quot;:23.76,&#92;&quot;ari&#92;&quot;:14.47,&#92;&quot;runtime_total_s&#92;&quot;:20.65},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s45&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:45,&#92;&quot;mof&#92;&quot;:53.64,&#92;&quot;mof_macro&#92;&quot;:54.71,&#92;&quot;iou&#92;&quot;:35.42,&#92;&quot;iou_nobg&#92;&quot;:31.27,&#92;&quot;f1&#92;&quot;:42.82,&#92;&quot;nmi&#92;&quot;:24.1,&#92;&quot;ari&#92;&quot;:14.88,&#92;&quot;runtime_total_s&#92;&quot;:20.63},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s46&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:46,&#92;&quot;mof&#92;&quot;:53.67,&#92;&quot;mof_macro&#92;&quot;:54.61,&#92;&quot;iou&#92;&quot;:35.28,&#92;&quot;iou_nobg&#92;&quot;:31.08,&#92;&quot;f1&#92;&quot;:42.7,&#92;&quot;nmi&#92;&quot;:24.03,&#92;&quot;ari&#92;&quot;:14.65,&#92;&quot;runtime_total_s&#92;&quot;:21.26},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-finch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:53.45,&#92;&quot;mof_macro&#92;&quot;:54.57,&#92;&quot;iou&#92;&quot;:35.89,&#92;&quot;iou_nobg&#92;&quot;:31.82,&#92;&quot;f1&#92;&quot;:43.66,&#92;&quot;nmi&#92;&quot;:25.13,&#92;&quot;ari&#92;&quot;:15.6,&#92;&quot;runtime_total_s&#92;&quot;:20.61},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-twfinch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:54.18,&#92;&quot;mof_macro&#92;&quot;:55.2,&#92;&quot;iou&#92;&quot;:36.99,&#92;&quot;iou_nobg&#92;&quot;:33.54,&#92;&quot;f1&#92;&quot;:45.82,&#92;&quot;nmi&#92;&quot;:27.9,&#92;&quot;ari&#92;&quot;:17.28,&#92;&quot;runtime_total_s&#92;&quot;:19.35},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-twfinch-gt&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;gt&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:56.0,&#92;&quot;mof_macro&#92;&quot;:58.01,&#92;&quot;iou&#92;&quot;:38.73,&#92;&quot;iou_nobg&#92;&quot;:34.61,&#92;&quot;f1&#92;&quot;:46.97,&#92;&quot;nmi&#92;&quot;:27.07,&#92;&quot;ari&#92;&quot;:16.94,&#92;&quot;runtime_total_s&#92;&quot;:18.73},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-twfinch-author-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch_author&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:54.18,&#92;&quot;mof_macro&#92;&quot;:55.2,&#92;&quot;iou&#92;&quot;:36.99,&#92;&quot;iou_nobg&#92;&quot;:33.54,&#92;&quot;f1&#92;&quot;:45.82,&#92;&quot;nmi&#92;&quot;:27.9,&#92;&quot;ari&#92;&quot;:17.28,&#92;&quot;runtime_total_s&#92;&quot;:22.24}&#93;&quot;' data-total-rows='12' data-total-columns='12' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;name&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;method&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;k_mode&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;seed&quot;,&#91;&quot;string&quot;,&quot;object&quot;&#93;&#93;,&#91;&quot;mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof_macro&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou_nobg&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;f1&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;nmi&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;ari&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;runtime_total_s&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/plain": ""
           }
         }
       ],
@@ -85,12 +85,12 @@
     },
     {
       "id": "Xref",
-      "code_hash": "84e55e4f4aedd8800afad5782a34358c",
+      "code_hash": "2ebac0ffac57f377c66c79c6b3eb4c45",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='Xref-0' random-id='98b71b90-b2b1-01d7-77f0-83ef237ce819'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;method&#92;&quot;:&#92;&quot;equal_split&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:36.86,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:24.6,&#92;&quot;abs_gap&#92;&quot;:12.26,&#92;&quot;rel_gap_pct&#92;&quot;:49.83,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;equal_split&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:51.55,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:39.6,&#92;&quot;abs_gap&#92;&quot;:11.95,&#92;&quot;rel_gap_pct&#92;&quot;:30.17,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:35.26,&#92;&quot;ours_sd&#92;&quot;:0.11,&#92;&quot;n_runs&#92;&quot;:5,&#92;&quot;paper&#92;&quot;:33.2,&#92;&quot;abs_gap&#92;&quot;:2.06,&#92;&quot;rel_gap_pct&#92;&quot;:6.22,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:53.58,&#92;&quot;ours_sd&#92;&quot;:0.08,&#92;&quot;n_runs&#92;&quot;:5,&#92;&quot;paper&#92;&quot;:55.3,&#92;&quot;abs_gap&#92;&quot;:1.72,&#92;&quot;rel_gap_pct&#92;&quot;:3.11,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:35.89,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:37.1,&#92;&quot;abs_gap&#92;&quot;:1.21,&#92;&quot;rel_gap_pct&#92;&quot;:3.25,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:53.45,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:56.8,&#92;&quot;abs_gap&#92;&quot;:3.35,&#92;&quot;rel_gap_pct&#92;&quot;:5.9,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:36.99,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:35.0,&#92;&quot;abs_gap&#92;&quot;:1.99,&#92;&quot;rel_gap_pct&#92;&quot;:5.67,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:54.18,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:55.0,&#92;&quot;abs_gap&#92;&quot;:0.82,&#92;&quot;rel_gap_pct&#92;&quot;:1.5,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;gt&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:38.73,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:38.5,&#92;&quot;abs_gap&#92;&quot;:0.23,&#92;&quot;rel_gap_pct&#92;&quot;:0.61,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;gt&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:56.0,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:57.8,&#92;&quot;abs_gap&#92;&quot;:1.8,&#92;&quot;rel_gap_pct&#92;&quot;:3.11,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;}&#93;&quot;' data-total-rows='16' data-total-columns='10' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;method&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;k_mode&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;metric&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;ours&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;ours_sd&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;n_runs&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;paper&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;abs_gap&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;rel_gap_pct&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;note&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/plain": ""
           }
         }
       ],
@@ -98,7 +98,202 @@
     },
     {
       "id": "SFPL",
-      "code_hash": "1cc0b8258656c0ba4c84e3f18f7e6bfa",
+      "code_hash": "abac428b7af974b3df99774b56efc963",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "7349fa6b488ad53a76885f80944de92f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "d7bebd0765bac99c8d71e13b7e7d7f20",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "61eb1b0b912c746be15074b962f2f6c1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "5fe488235395a2408331211977d4d284",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "b2c4b5d1ce6044df383b49d2fabfcb58",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "58e60e4e52bde0571fdb235a24458dee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "9bf295de9aa998e3c9cbe53caa7430b0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "054a4d4f3bf434f4d5df114d560a20c1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "5058ea1dc484c7b516fe06578ad8d3c5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "306e6a30683822b8d7c4c1f89fd1bebe",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='qnkX-0' random-id='bd2c724e-4c74-b449-c128-2f0f00b24d0a'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;videos&#92;&quot;:937,&#92;&quot;dim&#92;&quot;:64,&#92;&quot;frames_total&#92;&quot;:778354,&#92;&quot;frames_mean&#92;&quot;:830.6872998932764,&#92;&quot;frames_max&#92;&quot;:2883,&#92;&quot;background_%&#92;&quot;:60.730079115672304,&#92;&quot;mean_distinct_labels&#92;&quot;:2.9210245464247597,&#92;&quot;K_avg&#92;&quot;:3}&#93;&quot;' data-total-rows='1' data-total-columns='8' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;dim&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;frames_total&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;frames_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;frames_max&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;background_%&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mean_distinct_labels&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;K_avg&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "867b2eee4b18f00b2d8397b51236218f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">So v\u1edbi Table 2 c\u1ee7a b\u00e0i b\u00e1o: 937 video, 64 chi\u1ec1u, trung b\u00ecnh 835 frame/video, 61% background,\n3 h\u00e0nh \u0111\u1ed9ng/video (k\u1ec3 c\u1ea3 background). D\u1eef li\u1ec7u ch\u00fang t\u00f4i d\u00f9ng kh\u1edbp c\u00e1c con s\u1ed1 n\u00e0y (xem b\u1ea3ng tr\u00ean).\nB\u1ea3n d\u1eef li\u1ec7u kh\u00f4ng c\u00f3 th\u01b0 m\u1ee5c activity cho HE, n\u00ean K chu\u1ea9n l\u00e0 m\u1ed9t gi\u00e1 tr\u1ecb chung cho c\u1ea3 t\u1eadp:\nround(2.92) = 3.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "1a7e03addd0a6bde73e8e28538d2544d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "0d34c33281c4e9e3f9ec04b0ceccf457",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='DnEU-0' random-id='b6c25e24-80df-fb67-3abd-1a54ca2f2d8d'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-equal_split-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;equal_split&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:51.55,&#92;&quot;mof_macro&#92;&quot;:53.43,&#92;&quot;iou&#92;&quot;:36.86,&#92;&quot;iou_nobg&#92;&quot;:34.3,&#92;&quot;f1&#92;&quot;:47.55,&#92;&quot;nmi&#92;&quot;:27.21,&#92;&quot;ari&#92;&quot;:16.74,&#92;&quot;runtime_total_s&#92;&quot;:0.02},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s42&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:42,&#92;&quot;mof&#92;&quot;:53.55,&#92;&quot;mof_macro&#92;&quot;:54.55,&#92;&quot;iou&#92;&quot;:35.22,&#92;&quot;iou_nobg&#92;&quot;:30.97,&#92;&quot;f1&#92;&quot;:42.52,&#92;&quot;nmi&#92;&quot;:23.82,&#92;&quot;ari&#92;&quot;:14.54,&#92;&quot;runtime_total_s&#92;&quot;:28.16},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s43&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:43,&#92;&quot;mof&#92;&quot;:53.59,&#92;&quot;mof_macro&#92;&quot;:54.62,&#92;&quot;iou&#92;&quot;:35.3,&#92;&quot;iou_nobg&#92;&quot;:31.08,&#92;&quot;f1&#92;&quot;:42.69,&#92;&quot;nmi&#92;&quot;:23.99,&#92;&quot;ari&#92;&quot;:14.72,&#92;&quot;runtime_total_s&#92;&quot;:29.96},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s44&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:44,&#92;&quot;mof&#92;&quot;:53.44,&#92;&quot;mof_macro&#92;&quot;:54.46,&#92;&quot;iou&#92;&quot;:35.1,&#92;&quot;iou_nobg&#92;&quot;:30.81,&#92;&quot;f1&#92;&quot;:42.43,&#92;&quot;nmi&#92;&quot;:23.76,&#92;&quot;ari&#92;&quot;:14.47,&#92;&quot;runtime_total_s&#92;&quot;:32.98},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s45&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:45,&#92;&quot;mof&#92;&quot;:53.64,&#92;&quot;mof_macro&#92;&quot;:54.71,&#92;&quot;iou&#92;&quot;:35.42,&#92;&quot;iou_nobg&#92;&quot;:31.27,&#92;&quot;f1&#92;&quot;:42.82,&#92;&quot;nmi&#92;&quot;:24.1,&#92;&quot;ari&#92;&quot;:14.88,&#92;&quot;runtime_total_s&#92;&quot;:30.24},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-kmeans-avg-s46&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:46,&#92;&quot;mof&#92;&quot;:53.67,&#92;&quot;mof_macro&#92;&quot;:54.61,&#92;&quot;iou&#92;&quot;:35.28,&#92;&quot;iou_nobg&#92;&quot;:31.08,&#92;&quot;f1&#92;&quot;:42.7,&#92;&quot;nmi&#92;&quot;:24.03,&#92;&quot;ari&#92;&quot;:14.65,&#92;&quot;runtime_total_s&#92;&quot;:29.97},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-finch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:53.45,&#92;&quot;mof_macro&#92;&quot;:54.57,&#92;&quot;iou&#92;&quot;:35.89,&#92;&quot;iou_nobg&#92;&quot;:31.82,&#92;&quot;f1&#92;&quot;:43.66,&#92;&quot;nmi&#92;&quot;:25.13,&#92;&quot;ari&#92;&quot;:15.6,&#92;&quot;runtime_total_s&#92;&quot;:50.24},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-twfinch-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:54.18,&#92;&quot;mof_macro&#92;&quot;:55.2,&#92;&quot;iou&#92;&quot;:36.99,&#92;&quot;iou_nobg&#92;&quot;:33.54,&#92;&quot;f1&#92;&quot;:45.82,&#92;&quot;nmi&#92;&quot;:27.9,&#92;&quot;ari&#92;&quot;:17.28,&#92;&quot;runtime_total_s&#92;&quot;:35.69},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-twfinch-gt&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;gt&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:56.0,&#92;&quot;mof_macro&#92;&quot;:58.01,&#92;&quot;iou&#92;&quot;:38.73,&#92;&quot;iou_nobg&#92;&quot;:34.61,&#92;&quot;f1&#92;&quot;:46.97,&#92;&quot;nmi&#92;&quot;:27.07,&#92;&quot;ari&#92;&quot;:16.94,&#92;&quot;runtime_total_s&#92;&quot;:35.81},{&#92;&quot;name&#92;&quot;:&#92;&quot;T06-HE-twfinch-author-avg&#92;&quot;,&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch_author&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;seed&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;mof&#92;&quot;:54.18,&#92;&quot;mof_macro&#92;&quot;:55.2,&#92;&quot;iou&#92;&quot;:36.99,&#92;&quot;iou_nobg&#92;&quot;:33.54,&#92;&quot;f1&#92;&quot;:45.82,&#92;&quot;nmi&#92;&quot;:27.9,&#92;&quot;ari&#92;&quot;:17.28,&#92;&quot;runtime_total_s&#92;&quot;:44.31}&#93;&quot;' data-total-rows='12' data-total-columns='12' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;name&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;method&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;k_mode&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;seed&quot;,&#91;&quot;string&quot;,&quot;object&quot;&#93;&#93;,&#91;&quot;mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mof_macro&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou_nobg&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;f1&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;nmi&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;ari&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;runtime_total_s&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "19c352405ca756ba9f429b9a25f21c7b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ulZA-0' random-id='0dc016e4-f9ab-94b5-00fc-7daf457cbb62'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;method&#92;&quot;:&#92;&quot;equal_split&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:36.86,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:24.6,&#92;&quot;abs_gap&#92;&quot;:12.26,&#92;&quot;rel_gap_pct&#92;&quot;:49.83,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;equal_split&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:51.55,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:39.6,&#92;&quot;abs_gap&#92;&quot;:11.95,&#92;&quot;rel_gap_pct&#92;&quot;:30.17,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:35.26,&#92;&quot;ours_sd&#92;&quot;:0.11,&#92;&quot;n_runs&#92;&quot;:5,&#92;&quot;paper&#92;&quot;:33.2,&#92;&quot;abs_gap&#92;&quot;:2.06,&#92;&quot;rel_gap_pct&#92;&quot;:6.22,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;kmeans&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:53.58,&#92;&quot;ours_sd&#92;&quot;:0.08,&#92;&quot;n_runs&#92;&quot;:5,&#92;&quot;paper&#92;&quot;:55.3,&#92;&quot;abs_gap&#92;&quot;:1.72,&#92;&quot;rel_gap_pct&#92;&quot;:3.11,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:35.89,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:37.1,&#92;&quot;abs_gap&#92;&quot;:1.21,&#92;&quot;rel_gap_pct&#92;&quot;:3.25,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;finch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:53.45,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:56.8,&#92;&quot;abs_gap&#92;&quot;:3.35,&#92;&quot;rel_gap_pct&#92;&quot;:5.9,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:36.99,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:35.0,&#92;&quot;abs_gap&#92;&quot;:1.99,&#92;&quot;rel_gap_pct&#92;&quot;:5.67,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;avg&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:54.18,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:55.0,&#92;&quot;abs_gap&#92;&quot;:0.82,&#92;&quot;rel_gap_pct&#92;&quot;:1.5,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;gt&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;iou&#92;&quot;,&#92;&quot;ours&#92;&quot;:38.73,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:38.5,&#92;&quot;abs_gap&#92;&quot;:0.23,&#92;&quot;rel_gap_pct&#92;&quot;:0.61,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;},{&#92;&quot;method&#92;&quot;:&#92;&quot;twfinch&#92;&quot;,&#92;&quot;k_mode&#92;&quot;:&#92;&quot;gt&#92;&quot;,&#92;&quot;metric&#92;&quot;:&#92;&quot;mof&#92;&quot;,&#92;&quot;ours&#92;&quot;:56.0,&#92;&quot;ours_sd&#92;&quot;:0.0,&#92;&quot;n_runs&#92;&quot;:1,&#92;&quot;paper&#92;&quot;:57.8,&#92;&quot;abs_gap&#92;&quot;:1.8,&#92;&quot;rel_gap_pct&#92;&quot;:3.11,&#92;&quot;note&#92;&quot;:&#92;&quot;&#92;&quot;}&#93;&quot;' data-total-rows='16' data-total-columns='10' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;method&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;k_mode&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;metric&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;ours&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;ours_sd&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;n_runs&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;paper&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;abs_gap&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;rel_gap_pct&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;note&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "da4624132db3830c7f46992642d45f20",
       "outputs": [
         {
           "type": "data",
@@ -110,7 +305,7 @@
       "console": []
     },
     {
-      "id": "BYtC",
+      "id": "Pvdt",
       "code_hash": "e3cbf4a0471f6688c6ea647db76e495c",
       "outputs": [
         {
@@ -123,33 +318,33 @@
       "console": []
     },
     {
-      "id": "RGSE",
-      "code_hash": "599f68bb9ee2910e163bbf81a38d50ec",
+      "id": "ZBYS",
+      "code_hash": "1d8f9f17a591741a72ac2ff64b0026db",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='RGSE-0' random-id='9c814338-c788-2727-bab4-83774392f452'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;pair&#92;&quot;:&#92;&quot;ours vs author, K=avg&#92;&quot;,&#92;&quot;same_metrics_videos&#92;&quot;:936,&#92;&quot;videos&#92;&quot;:937},{&#92;&quot;pair&#92;&quot;:&#92;&quot;ours vs author, K=gt&#92;&quot;,&#92;&quot;same_metrics_videos&#92;&quot;:937,&#92;&quot;videos&#92;&quot;:937}&#93;&quot;' data-total-rows='2' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;pair&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;same_metrics_videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='ZBYS-0' random-id='8ce6bdeb-cb13-2b6a-ca2d-9e9f07a714c7'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;pair&#92;&quot;:&#92;&quot;ours vs author, K=avg&#92;&quot;,&#92;&quot;same_metrics_videos&#92;&quot;:936,&#92;&quot;videos&#92;&quot;:937},{&#92;&quot;pair&#92;&quot;:&#92;&quot;ours vs author, K=gt&#92;&quot;,&#92;&quot;same_metrics_videos&#92;&quot;:937,&#92;&quot;videos&#92;&quot;:937}&#93;&quot;' data-total-rows='2' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;pair&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;same_metrics_videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "Kclp",
-      "code_hash": "f7d9446a7f70285955a406a8d3660d6f",
+      "id": "aLJB",
+      "code_hash": "08d55ee55f66356c11f0b7ca0f96fdee",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='Kclp-0' random-id='192e52cc-40d3-8772-9ac1-f41cc5d92553'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;identical_partitions (K=avg)&#92;&quot;:936,&#92;&quot;videos&#92;&quot;:937,&#92;&quot;mof_a&#92;&quot;:55.2,&#92;&quot;iou_a&#92;&quot;:35.08,&#92;&quot;f1_a&#92;&quot;:45.78}&#93;&quot;' data-total-rows='1' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;identical_partitions (K=avg)&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;mof_a&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou_a&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;f1_a&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='aLJB-0' random-id='c34ab106-6966-dc49-2f61-c4cb855e463f'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;identical_partitions (K=avg)&#92;&quot;:936,&#92;&quot;videos&#92;&quot;:937,&#92;&quot;mof_a&#92;&quot;:55.2,&#92;&quot;iou_a&#92;&quot;:35.08,&#92;&quot;f1_a&#92;&quot;:45.78}&#93;&quot;' data-total-rows='1' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;identical_partitions (K=avg)&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;videos&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;mof_a&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;iou_a&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;f1_a&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "emfo",
+      "id": "nHfw",
       "code_hash": "4969335d1943b02f07647565b1dc1620",
       "outputs": [
         {
@@ -162,34 +357,34 @@
       "console": []
     },
     {
-      "id": "Hstk",
-      "code_hash": "0de1426eea1d14bc1ec180804b88702c",
+      "id": "xXTn",
+      "code_hash": "951455b109fcebe69fd26ff3f17b527d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='Hstk-0' random-id='24be9e3a-3e11-edad-3633-7ca1dc407fd4'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;wins&#92;&quot;:448,&#92;&quot;losses&#92;&quot;:421,&#92;&quot;ties&#92;&quot;:68,&#92;&quot;mean_d_mof&#92;&quot;:0.6208,&#92;&quot;median_d_mof&#92;&quot;:0.0,&#92;&quot;mean_d_iou&#92;&quot;:1.0928,&#92;&quot;wilcoxon_p&#92;&quot;:0.1758}&#93;&quot;' data-total-rows='1' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;wins&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;losses&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;ties&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;mean_d_mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;median_d_mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mean_d_iou&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;wilcoxon_p&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='xXTn-0' random-id='fb195ec3-010c-f0f7-a43b-1c39aa42ea2f'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;wins&#92;&quot;:448,&#92;&quot;losses&#92;&quot;:421,&#92;&quot;ties&#92;&quot;:68,&#92;&quot;mean_d_mof&#92;&quot;:0.6208,&#92;&quot;median_d_mof&#92;&quot;:0.0,&#92;&quot;mean_d_iou&#92;&quot;:1.0928,&#92;&quot;wilcoxon_p&#92;&quot;:0.1758}&#93;&quot;' data-total-rows='1' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;wins&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;losses&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;ties&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;mean_d_mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;median_d_mof&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;mean_d_iou&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;wilcoxon_p&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "nWHF",
-      "code_hash": "b197c01085ba1d44eb34400b2b657546",
+      "id": "AjVT",
+      "code_hash": "901b9bee5da30a0777d9de31eb45f141",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='nWHF-0' random-id='2a4037bd-ac91-3261-2b1d-50f51ce0a58a'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;n_gt&#92;&quot;:2,&#92;&quot;d_mof_mean&#92;&quot;:-2.84,&#92;&quot;d_mof_count&#92;&quot;:239,&#92;&quot;d_iou_mean&#92;&quot;:-2.93,&#92;&quot;d_iou_count&#92;&quot;:239},{&#92;&quot;n_gt&#92;&quot;:3,&#92;&quot;d_mof_mean&#92;&quot;:1.69,&#92;&quot;d_mof_count&#92;&quot;:562,&#92;&quot;d_iou_mean&#92;&quot;:2.47,&#92;&quot;d_iou_count&#92;&quot;:562},{&#92;&quot;n_gt&#92;&quot;:4,&#92;&quot;d_mof_mean&#92;&quot;:1.46,&#92;&quot;d_mof_count&#92;&quot;:113,&#92;&quot;d_iou_mean&#92;&quot;:2.11,&#92;&quot;d_iou_count&#92;&quot;:113},{&#92;&quot;n_gt&#92;&quot;:5,&#92;&quot;d_mof_mean&#92;&quot;:6.92,&#92;&quot;d_mof_count&#92;&quot;:18,&#92;&quot;d_iou_mean&#92;&quot;:4.89,&#92;&quot;d_iou_count&#92;&quot;:18},{&#92;&quot;n_gt&#92;&quot;:6,&#92;&quot;d_mof_mean&#92;&quot;:1.79,&#92;&quot;d_mof_count&#92;&quot;:4,&#92;&quot;d_iou_mean&#92;&quot;:1.5,&#92;&quot;d_iou_count&#92;&quot;:4},{&#92;&quot;n_gt&#92;&quot;:7,&#92;&quot;d_mof_mean&#92;&quot;:11.94,&#92;&quot;d_mof_count&#92;&quot;:1,&#92;&quot;d_iou_mean&#92;&quot;:5.13,&#92;&quot;d_iou_count&#92;&quot;:1}&#93;&quot;' data-total-rows='6' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;d_mof_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;d_mof_count&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;d_iou_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;d_iou_count&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#91;&quot;n_gt&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='AjVT-0' random-id='46440fdc-fde6-3e58-194b-a919df302f2f'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;n_gt&#92;&quot;:2,&#92;&quot;d_mof_mean&#92;&quot;:-2.84,&#92;&quot;d_mof_count&#92;&quot;:239,&#92;&quot;d_iou_mean&#92;&quot;:-2.93,&#92;&quot;d_iou_count&#92;&quot;:239},{&#92;&quot;n_gt&#92;&quot;:3,&#92;&quot;d_mof_mean&#92;&quot;:1.69,&#92;&quot;d_mof_count&#92;&quot;:562,&#92;&quot;d_iou_mean&#92;&quot;:2.47,&#92;&quot;d_iou_count&#92;&quot;:562},{&#92;&quot;n_gt&#92;&quot;:4,&#92;&quot;d_mof_mean&#92;&quot;:1.46,&#92;&quot;d_mof_count&#92;&quot;:113,&#92;&quot;d_iou_mean&#92;&quot;:2.11,&#92;&quot;d_iou_count&#92;&quot;:113},{&#92;&quot;n_gt&#92;&quot;:5,&#92;&quot;d_mof_mean&#92;&quot;:6.92,&#92;&quot;d_mof_count&#92;&quot;:18,&#92;&quot;d_iou_mean&#92;&quot;:4.89,&#92;&quot;d_iou_count&#92;&quot;:18},{&#92;&quot;n_gt&#92;&quot;:6,&#92;&quot;d_mof_mean&#92;&quot;:1.79,&#92;&quot;d_mof_count&#92;&quot;:4,&#92;&quot;d_iou_mean&#92;&quot;:1.5,&#92;&quot;d_iou_count&#92;&quot;:4},{&#92;&quot;n_gt&#92;&quot;:7,&#92;&quot;d_mof_mean&#92;&quot;:11.94,&#92;&quot;d_mof_count&#92;&quot;:1,&#92;&quot;d_iou_mean&#92;&quot;:5.13,&#92;&quot;d_iou_count&#92;&quot;:1}&#93;&quot;' data-total-rows='6' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;d_mof_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;d_mof_count&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;,&#91;&quot;d_iou_mean&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;d_iou_count&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#91;&quot;n_gt&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "iLit",
-      "code_hash": "b58f3567aff882a608cbcc6ad755cbf8",
+      "id": "pHFh",
+      "code_hash": "4445e8403d6ab540f2fff35d85b936d6",
       "outputs": [
         {
           "type": "data",
@@ -201,8 +396,8 @@
       "console": []
     },
     {
-      "id": "ZHCJ",
-      "code_hash": "ec7b6ba5b524015977ada57deb0bd820",
+      "id": "NCOB",
+      "code_hash": "0a061f01c8e408f8ed2eaff83e5e82eb",
       "outputs": [
         {
           "type": "data",
@@ -214,8 +409,8 @@
       "console": []
     },
     {
-      "id": "ROlb",
-      "code_hash": "bf044c072ef8fab9813229a33e15fc58",
+      "id": "aqbW",
+      "code_hash": "a04716575a0215fcbce5556e97b1702a",
       "outputs": [
         {
           "type": "data",
@@ -227,8 +422,8 @@
       "console": []
     },
     {
-      "id": "qnkX",
-      "code_hash": "233dd4086423a556c4e7ed990e2d32bf",
+      "id": "TRpd",
+      "code_hash": "0f07e95c12dd7f40dd217522ce704cc7",
       "outputs": [
         {
           "type": "data",
@@ -240,8 +435,8 @@
       "console": []
     },
     {
-      "id": "TqIu",
-      "code_hash": "0cc9a04006135e04e2ea3c37d92776a1",
+      "id": "TXez",
+      "code_hash": "99f42a36c7b2e002d6ae2e193caff731",
       "outputs": [
         {
           "type": "data",

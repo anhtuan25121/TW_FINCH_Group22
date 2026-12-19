@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-19",
+ "browser": "Edge 159.0.4402.55",
+ "profile": "fresh, anonymous (Playwright-driven Microsoft Edge)",
+ "procedure": "open Preview; open /wasm; wait until idle; Re-run all cells; run every cell individually; scroll the whole page; compare displayed metrics with results/",
+ "notebooks": {
+  "01_hollywood": {
+   "mode": "saved results rendered (not recomputed)",
+   "notebook_sha256_lf": "85a74c6e7e02c62274fa4e537244ebc1c327bb74bfe5054b70b750b6b65e55f9",
+   "cells": 34,
+   "errors": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "warnings": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "cells_run_individually": 34,
+   "individual_run_problems": 0,
+   "tables": 7,
+   "broken_figures": 0,
+   "metric_values_checked": 40,
+   "metric_values_missing": 0,
+   "static_preview_errors": 0
+  },
+  "02_yti": {
+   "mode": "saved results rendered (not recomputed)",
+   "notebook_sha256_lf": "b4c6117f825d0f1b3ee2ef407e2abd06a61f18e6379db783054d3c67d9652768",
+   "cells": 27,
+   "errors": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "warnings": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "cells_run_individually": 27,
+   "individual_run_problems": 0,
+   "tables": 7,
+   "broken_figures": 0,
+   "metric_values_checked": 40,
+   "metric_values_missing": 0,
+   "static_preview_errors": 0
+  },
+  "03_ablation": {
+   "mode": "saved results rendered (not recomputed)",
+   "notebook_sha256_lf": "8593cc8db14564af92fad4a96786d2c3f65b3422280759d161dcb2f83ab774c7",
+   "cells": 19,
+   "errors": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "warnings": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "cells_run_individually": 19,
+   "individual_run_problems": 0,
+   "tables": 2,
+   "broken_figures": 0,
+   "metric_values_checked": 40,
+   "metric_values_missing": 0,
+   "static_preview_errors": 0
+  },
+  "04_gesture": {
+   "mode": "genuine computation",
+   "notebook_sha256_lf": "63c79fd38bc3886f64d777f070f93742aea713076f52f83bc4085365d15ade44",
+   "cells": 11,
+   "errors": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "warnings": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "cells_run_individually": 11,
+   "individual_run_problems": 0,
+   "tables": 3,
+   "broken_figures": 0,
+   "metric_values_checked": 36,
+   "metric_values_missing": 0,
+   "static_preview_errors": 0
+  },
+  "05_k_sensitivity": {
+   "mode": "saved results rendered (not recomputed)",
+   "notebook_sha256_lf": "e0d56e1d7992ee8e4464a271dac5224568548638b82d974f551b9cdea67fa228",
+   "cells": 18,
+   "errors": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "warnings": {
+    "autorun": 0,
+    "run_all": 0,
+    "final": 0
+   },
+   "cells_run_individually": 18,
+   "individual_run_problems": 0,
+   "tables": 3,
+   "broken_figures": 0,
+   "metric_values_checked": 40,
+   "metric_values_missing": 0,
+   "static_preview_errors": 0
+  }
+ },
+ "negative_control": "The same script on commit 5f7b32d (before the guard) reproduces NameError and 1 error in 05_k_sensitivity when a downstream cell is run individually.",
+ "not_verified": "Molab Cloud Server execution"
+}

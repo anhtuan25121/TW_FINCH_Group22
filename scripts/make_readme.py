@@ -130,18 +130,19 @@ Xem tương tác: `.venv\\Scripts\\marimo edit notebooks\\01_hollywood.py`.
 
 ## Chế độ chạy của từng notebook
 
-Trạng thái chỉ ghi **PASS** khi đã được chạy/kiểm thật (ngày kiểm: 2026-12-18/19). Xem trước tĩnh dùng tệp `notebooks/__marimo__/session/*.json`.
+Trạng thái chỉ ghi **PASS** khi đã được chạy/kiểm thật (ngày kiểm: 2026-12-19, Microsoft Edge, hồ sơ mới, không đăng nhập: tự chạy khi mở, *Re-run all cells*, rồi chạy riêng từng ô). Xem trước tĩnh dùng tệp `notebooks/__marimo__/session/*.json`.
 
-| Notebook | Xem trước tĩnh (Molab) | WebAssembly (`…/wasm`) | Molab Cloud Server | Python trên máy (Windows) |
+| Notebook | Xem trước tĩnh (Molab) | WebAssembly (`…/wasm`) | Molab Cloud Server | Python trên máy (Windows) — tính đầy đủ |
 |---|---|---|---|---|
-| `01_hollywood` | PASS (ẩn danh) | Không hỗ trợ theo thiết kế: cần archive 4 GB và nhiều giờ tính toán; báo `BrowserUnsupportedError` rõ ràng (đã thử trên trình duyệt) | Chưa xác minh | PASS (chạy sạch, ~5–7 phút) |
-| `02_yti` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~17 phút) |
-| `03_ablation` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~52 phút) |
-| `04_gesture` | PASS (ẩn danh) | **PASS** — chạy đủ trong trình duyệt (Edge, hồ sơ sạch, không đăng nhập), số liệu khớp bản chạy trên máy: MoF TW-FINCH 39,8 / FINCH 44,1 / K-Means 44,2 / Equal Split 34,1. Liên kết: {mw["04_gesture"]} | Chưa xác minh | PASS (~15 giây) |
-| `05_k_sensitivity` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~10 phút) |
+| `01_hollywood` | PASS (ẩn danh) | **Hiển thị kết quả đã lưu** (không tính lại): bảng Table 7, đối chiếu mã tác giả, so sánh âm, timeline; 0 lỗi, 0 cảnh báo. {mw["01_hollywood"]} | Chưa xác minh | PASS (~5–8 phút) |
+| `02_yti` | PASS (ẩn danh) | **Hiển thị kết quả đã lưu** (không tính lại): giao thức A/B/C, seed lọc, timeline; 0 lỗi, 0 cảnh báo. {mw["02_yti"]} | Chưa xác minh | PASS (~17–80 phút) |
+| `03_ablation` | PASS (ẩn danh) | **Hiển thị kết quả đã lưu** (không tính lại): ablation α, phân mảnh, boxplot, timeline; 0 lỗi, 0 cảnh báo. {mw["03_ablation"]} | Chưa xác minh | PASS (~52 phút) |
+| `04_gesture` | PASS (ẩn danh) | **Tính toán thật, PASS** — chạy đủ trong trình duyệt; 0 lỗi, 0 cảnh báo, số liệu khớp bản chạy trên máy: MoF TW-FINCH 39,8 / FINCH 44,1 / K-Means 44,2 / Equal Split 34,1. Liên kết: {mw["04_gesture"]} | Chưa xác minh | PASS (~15 giây) |
+| `05_k_sensitivity` | PASS (ẩn danh) | **Hiển thị kết quả đã lưu** (không tính lại): độ nhạy K, thống kê phân cấp, độ trễ 1-NN; 0 lỗi, 0 cảnh báo. {mw["05_k_sensitivity"]} | Chưa xác minh | PASS (~10 phút) |
 
 Ghi chú:
 - **Molab Cloud Server chưa được xác minh** cho bất kỳ notebook nào (nhóm chưa đăng nhập được Molab). Xem trước tĩnh và WebAssembly **không** phải là thực thi trên máy chủ Molab.
+- Ở WebAssembly, notebook 01/02/03/05 đọc các tệp JSON/CSV/PNG đã commit trong `results/` và ghi rõ đây là kết quả **đã tính trước ở chế độ native**; chúng **không** tải kho dữ liệu 4 GB và **không** chạy lại thí nghiệm. Mỗi ô tính toán gốc được bọc trong `_native()` và chỉ chạy khi `PREVIEW` là `False`; trong trình duyệt các biến đầu ra nhận giá trị `None` (không phải số liệu) nên *Run All* hay chạy riêng từng ô đều không gây `NameError`. Xem `src/preview.py`, `tests/test_preview.py`. Chỉ notebook 04 thực sự tính toán trong trình duyệt.
 - Trong WebAssembly, notebook 04 bỏ qua cấu hình so sánh với mã tác giả (cần tiến trình con); bảng có ít hơn một dòng "twfinch_author" so với bản chạy trên máy. Dữ liệu Gesture được nạp từ bản sao nguyên byte `data/gesture/` (UCI, CC BY 4.0, kiểm SHA-256) vì trình duyệt không tải trực tiếp được từ UCI (thiếu CORS).
 - Hollywood Extended và YouTube Instructions **không** được đăng lên GitHub/HF/Kaggle (quyền phân phối lại chưa rõ); tái tạo đầy đủ bằng cách chạy trên máy (xem các lệnh ở trên).
 - Yêu cầu của trang môn học là xuất bản notebook lên Molab và đặt liên kết công khai trong README để người chấm đọc mã mà không cần cài marimo; không yêu cầu chạy trên máy chủ Molab.

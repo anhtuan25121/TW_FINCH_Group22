@@ -15,7 +15,7 @@ Trạng thái được cập nhật sau mỗi lần xác minh; chỉ ghi PASS kh
 | 9 | ≥3 độ đo (ACC Hungarian, NMI, ARI) | MoF/ACC, NMI, ARI, IoU, F1 | `src/metrics.py` |
 | 10 | Docstring, `random_state` cố định | Có (seed 42, K-Means 42–46) | tests |
 | 11 | Notebook marimo, mỗi thí nghiệm một cái, chạy từ trạng thái sạch | 01–04 bắt buộc + 05 bổ sung; chạy sạch trong tiến trình riêng | `docs/AUDIT.md`, `docs/T15_T18_SUMMARY.md` |
-| 12 | Notebook xuất bản trên Molab, link công khai trong README | 5 link xem trước tĩnh (ẩn danh) + 04 chạy được ở WebAssembly; Molab Cloud Server chưa xác minh | `docs/PUBLICATION_STATUS.md`, README mục "Chế độ chạy" |
+| 12 | Notebook xuất bản trên Molab, link công khai trong README | 5 link xem trước tĩnh (ẩn danh); WebAssembly: 04 tính toán thật, 01/02/03/05 hiển thị kết quả đã lưu (0 lỗi); Molab Cloud Server chưa xác minh | `docs/PUBLICATION_STATUS.md`, README mục "Chế độ chạy" |
 | 13 | Một dự án W&B công khai, link trong README, mỗi kết quả khớp một run | 74 run cuối → `tw-finch-group22` | `docs/WANDB_REMOTE_VERIFY.json` |
 | 14 | Dữ liệu lớn có thể ở HF/Kaggle; README ghi tên/phiên bản/nguồn/SHA-256; notebook tự tải & chuẩn bị | tự tải từ nguồn chính thức + checksum (`src/data.py`); không đăng lại lên HF/Kaggle | `docs/DATA.md`, `tests/test_data_autoload.py` |
 | 15 | Repo công khai, cấu trúc README/Report.pdf/requirements/paper/notebooks/src/data | xem `docs/PUBLICATION_STATUS.md` | — |

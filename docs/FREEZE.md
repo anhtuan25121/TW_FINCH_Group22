@@ -36,3 +36,7 @@ Sau thời điểm này, mã tác giả TW-FINCH chỉ được chạy như hộ
    - `src/utils.py::code_hashes`: nếu một tệp đã khoá không có trong hệ tệp trình duyệt thì ghi `"unavailable"` thay vì ném lỗi (đường chạy Windows/Linux giữ nguyên, giá trị băm y hệt).
    - `src/data.py` (mới: nạp Gesture trong tiến trình, kiểm SHA-256, không subprocess), `src/experiments.py::run_suite` (bỏ qua cấu hình `author` khi `sys.platform == "emscripten"`, vì mã tác giả cần subprocess), `data/gesture/` (7 tệp CSV UCI CC BY 4.0, nguyên byte), `tests/test_data_autoload.py` (+6 ca; tổng 277). `src/model.py`, `src/metrics.py`, `src/finch_baseline.py`, `docs/SPEC.md` không đổi; `results/` không đổi.
    - *Băm mới:* `src/utils.py`: `aa0b07c434ad2202d7c5a5699824f422310163a6b4888a395a0ea869f1e8584b`.
+
+5. **2026-12-19 (T32) — chế độ kết quả đã lưu cho trình duyệt; không tệp đã khoá nào thay đổi.**
+   - `src/preview.py` (mới), notebook 01/02/03/05 (ô tính toán gốc giữ nguyên nội dung nhưng được bọc trong `_native()`; chỉ bỏ qua khi `PREVIEW` là `True`), `tests/test_preview.py` (mới). Đã chạy lại native cả bốn notebook ở bản sao kiểm chứng: kết quả trùng `results/` ngoài các trường thời gian chạy.
+   - `src/model.py`, `src/metrics.py`, `src/finch_baseline.py`, `src/utils.py`, `docs/SPEC.md` và `results/` không đổi.
