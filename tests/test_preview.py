@@ -64,7 +64,9 @@ def test_notebook_renders_saved_results_without_data(name, monkeypatch):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     outputs, defs = mod.app.run()
-    assert not (DATA_VARS & set(defs)), "preview must not load the datasets"
+    # native-only cells must still define their outputs (as None) so that Run All and single-cell
+    # execution never hit an undefined name; none of them may hold real data in preview mode
+    assert all(defs[v] is None for v in DATA_VARS & set(defs)), "preview must not load the datasets"
     assert defs["PREVIEW"] is True
     rendered = " ".join(str(getattr(o, "text", o)) for o in outputs if o is not None)
     assert "previously computed results" in rendered or "kết quả đã tính sẵn" in rendered
@@ -74,3 +76,11 @@ def test_notebook_renders_saved_results_without_data(name, monkeypatch):
 def test_notebook_04_does_not_use_preview_mode():
     src = (ROOT / "notebooks" / "04_gesture.py").read_text(encoding="utf-8")
     assert "src.preview" not in src and "is_preview" not in src
+
+
+def test_image_is_linked_not_embedded_in_the_browser(monkeypatch):
+    """The browser's mounted copy of a PNG is text-decoded (corrupted), so images must be linked."""
+    monkeypatch.setattr(sys, "platform", "emscripten")
+    html = preview.image_html("results/T06_hollywood/timeline_0029.all.png")
+    assert f'src="{preview.REPO_RAW}/results/T06_hollywood/timeline_0029.all.png"' in html
+    assert "base64" not in html

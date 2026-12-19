@@ -91,7 +91,8 @@ def image_html(rel: str) -> str:
         An ``<img>`` element as a string.
     """
     local = ROOT / rel
-    if local.exists():
+    # In the browser the mounted copy of a binary file is text-decoded (corrupted): always link instead.
+    if local.exists() and sys.platform != "emscripten":
         src = "data:image/png;base64," + base64.b64encode(local.read_bytes()).decode("ascii")
     else:
         src = f"{REPO_RAW}/{rel}"
@@ -119,3 +120,18 @@ def banner(mo, dataset: str):
     (xem README, mục *Chế độ chạy của từng notebook*). Notebook 04 (Gesture) là notebook duy nhất
     tính lại thực sự trong trình duyệt.
     """), kind="warn")
+
+
+def skipped(mo):
+    """Message attached to ``mo.stop`` so that skipped native-only cells explain themselves.
+
+    Args:
+        mo: The ``marimo`` module.
+
+    Returns:
+        A marimo callout element.
+    """
+    return mo.callout(mo.md(
+        "Ô tính toán gốc, **chạy trong chế độ native**. Trong xem trước trình duyệt ô này bị bỏ qua có chủ "
+        "đích: kết quả đã lưu được hiển thị ở phần *saved results* phía trên. "
+        "*Native-only computation cell, intentionally skipped in the browser preview.*"), kind="neutral")

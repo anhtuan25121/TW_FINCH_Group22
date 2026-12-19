@@ -112,28 +112,40 @@ def _(ALPHAS, PREVIEW, csv, image_html, jsn, mo, pd, plt):
 
 @app.cell
 def _(PREVIEW, average_k, load_dataset, mo, remove_background):
-    mo.stop(PREVIEW)  # browser: the 4 GB datasets cannot be loaded; see the saved-result cell above
-    he = load_dataset("Hollywood_extended")
-    yti = remove_background(load_dataset("YTI"), 0.75, "-1", 42)
-    K_HE, K_YTI = average_k(he), average_k(yti)
-    return K_HE, K_YTI, he, yti
+    def _native():  # guarded: skipped in the browser preview
+        he = load_dataset("Hollywood_extended")
+        yti = remove_background(load_dataset("YTI"), 0.75, "-1", 42)
+        K_HE, K_YTI = average_k(he), average_k(yti)
+        return (K_HE, K_YTI, he, yti, None,)
+    _res = None if PREVIEW else _native()
+    K_HE, K_YTI, he, yti = (None,) * 4 if _res is None else _res[:4]
+    return (K_HE, K_YTI, he, yti)
 
 
 @app.cell
-def _(ALPHAS, K_HE, K_YTI, OUT, he, run_suite, yti):
-    _conf = [{"method": "twfinch", "k_mode": "avg", "alpha": a} for a in ALPHAS] + [{"method": "finch", "k_mode": "avg"}]
-    s_he, pv_he = run_suite("T08", "HE", he, _conf, background="bg", out_dir=OUT, k_table=K_HE,
-                            extra_config={"ablation": "temporal exponent alpha"})
-    s_yti, pv_yti = run_suite("T08", "YTI-A", yti, _conf, background="-1", out_dir=OUT, k_table=K_YTI,
-                              extra_config={"ablation": "temporal exponent alpha", "protocol": "A seed 42"})
-    return pv_he, pv_yti, s_he, s_yti
+def _(PREVIEW, ALPHAS, K_HE, K_YTI, OUT, he, run_suite, yti):
+    def _native():  # guarded: skipped in the browser preview
+        _conf = [{"method": "twfinch", "k_mode": "avg", "alpha": a} for a in ALPHAS] + [{"method": "finch", "k_mode": "avg"}]
+        s_he, pv_he = run_suite("T08", "HE", he, _conf, background="bg", out_dir=OUT, k_table=K_HE,
+                                extra_config={"ablation": "temporal exponent alpha"})
+        s_yti, pv_yti = run_suite("T08", "YTI-A", yti, _conf, background="-1", out_dir=OUT, k_table=K_YTI,
+                                  extra_config={"ablation": "temporal exponent alpha", "protocol": "A seed 42"})
+        return (pv_he, pv_yti, s_he, s_yti, None,)
+    _res = None if PREVIEW else _native()
+    pv_he, pv_yti, s_he, s_yti = (None,) * 4 if _res is None else _res[:4]
+    return (pv_he, pv_yti, s_he, s_yti)
 
 
 @app.cell
-def _(pd, s_he, s_yti):
-    _c = ["name", "method", "alpha", "mof", "mof_macro", "iou", "f1", "nmi", "ari", "runtime_total_s"]
-    abl_summary = pd.concat([pd.DataFrame(s_he)[_c].assign(dataset="HE"), pd.DataFrame(s_yti)[_c].assign(dataset="YTI-A")])
-    abl_summary.round(2)
+def _(PREVIEW, pd, s_he, s_yti):
+    def _native():  # guarded: skipped in the browser preview
+        _c = ["name", "method", "alpha", "mof", "mof_macro", "iou", "f1", "nmi", "ari", "runtime_total_s"]
+        abl_summary = pd.concat([pd.DataFrame(s_he)[_c].assign(dataset="HE"), pd.DataFrame(s_yti)[_c].assign(dataset="YTI-A")])
+        _disp = abl_summary.round(2)
+        return (abl_summary, _disp,)
+    _res = None if PREVIEW else _native()
+    abl_summary = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (abl_summary,)
 
 
@@ -151,101 +163,122 @@ def _(mo):
 
 
 @app.cell
-def _(ALPHAS, K_HE, K_YTI, OUT, he, np, pd, predict, pv_he, pv_yti, save_json, wilcoxon, yti):
-    def _runs(x):
-        return 1 + int(np.sum(x[1:] != x[:-1]))
+def _(PREVIEW, ALPHAS, K_HE, K_YTI, OUT, he, np, pd, predict, pv_he, pv_yti, save_json, wilcoxon, yti):
+    def _native():  # guarded: skipped in the browser preview
+        def _runs(x):
+            return 1 + int(np.sum(x[1:] != x[:-1]))
 
-    def _analyse(pv, vids, kt, ds):
-        base = pd.DataFrame(pv[f"T08-{ds}-twfinch-avg-a1"]).set_index("video")
-        rows, per = [], {}
-        gt_runs = {v["video"]: _runs(v["y"]) for v in vids}
-        gt_len = {v["video"]: len(v["y"]) / _runs(v["y"]) for v in vids}
-        for a in ALPHAS:
-            d = pd.DataFrame(pv[f"T08-{ds}-twfinch-avg-a{a}"]).set_index("video")
-            labs = {r["video"]: r["_labels"] for r in pv[f"T08-{ds}-twfinch-avg-a{a}"]}  # reuse suite predictions
-            frag = np.array([_runs(labs[v]) / gt_runs[v] for v in d.index])
-            seglen = np.array([len(labs[v]) / _runs(labs[v]) for v in d.index])
-            dm = 100 * (d["mof"] - base["mof"])
-            nz = dm[dm != 0]
-            p = float(wilcoxon(nz).pvalue) if len(nz) > 0 else float("nan")
-            rows.append({"dataset": ds, "alpha": a, "mof": 100 * d["correct"].sum() / d["n"].sum(),
-                         "mean_d_mof_vs_a1": float(dm.mean()), "wins": int((dm > 0).sum()),
-                         "losses": int((dm < 0).sum()), "ties": int((dm == 0).sum()), "wilcoxon_p": p,
-                         "fragmentation_median": float(np.median(frag)), "seg_len_mean": float(seglen.mean()),
-                         "gt_seg_len_mean": float(np.mean(list(gt_len.values())))})
-            per[a] = dm
-        return rows, per
+        def _analyse(pv, vids, kt, ds):
+            base = pd.DataFrame(pv[f"T08-{ds}-twfinch-avg-a1"]).set_index("video")
+            rows, per = [], {}
+            gt_runs = {v["video"]: _runs(v["y"]) for v in vids}
+            gt_len = {v["video"]: len(v["y"]) / _runs(v["y"]) for v in vids}
+            for a in ALPHAS:
+                d = pd.DataFrame(pv[f"T08-{ds}-twfinch-avg-a{a}"]).set_index("video")
+                labs = {r["video"]: r["_labels"] for r in pv[f"T08-{ds}-twfinch-avg-a{a}"]}  # reuse suite predictions
+                frag = np.array([_runs(labs[v]) / gt_runs[v] for v in d.index])
+                seglen = np.array([len(labs[v]) / _runs(labs[v]) for v in d.index])
+                dm = 100 * (d["mof"] - base["mof"])
+                nz = dm[dm != 0]
+                p = float(wilcoxon(nz).pvalue) if len(nz) > 0 else float("nan")
+                rows.append({"dataset": ds, "alpha": a, "mof": 100 * d["correct"].sum() / d["n"].sum(),
+                             "mean_d_mof_vs_a1": float(dm.mean()), "wins": int((dm > 0).sum()),
+                             "losses": int((dm < 0).sum()), "ties": int((dm == 0).sum()), "wilcoxon_p": p,
+                             "fragmentation_median": float(np.median(frag)), "seg_len_mean": float(seglen.mean()),
+                             "gt_seg_len_mean": float(np.mean(list(gt_len.values())))})
+                per[a] = dm
+            return rows, per
 
-    _r1, d_he = _analyse(pv_he, he, K_HE, "HE")
-    # alpha=0 vs plain FINCH: identical per-video results?
-    eq_finch = {}
-    for _ds, _pv in (("HE", pv_he), ("YTI-A", pv_yti)):
-        _a0 = pd.DataFrame(_pv[f"T08-{_ds}-twfinch-avg-a0"]).set_index("video")
-        _fi = pd.DataFrame(_pv[f"T08-{_ds}-finch-avg"]).set_index("video")
-        eq_finch[_ds] = {"identical_mof_videos": int((abs(_a0.mof - _fi.mof) < 1e-12).sum()), "videos": len(_a0)}
-    _r2, d_yti = _analyse(pv_yti, yti, K_YTI, "YTI-A")
-    paired_df = pd.DataFrame(_r1 + _r2)
-    save_json({"paired": paired_df.to_dict("records"), "alpha0_vs_finch": eq_finch}, OUT / "T08_paired_fragmentation.json")
-    paired_df.round(4)
-    return d_he, d_yti, eq_finch, paired_df
+        _r1, d_he = _analyse(pv_he, he, K_HE, "HE")
+        # alpha=0 vs plain FINCH: identical per-video results?
+        eq_finch = {}
+        for _ds, _pv in (("HE", pv_he), ("YTI-A", pv_yti)):
+            _a0 = pd.DataFrame(_pv[f"T08-{_ds}-twfinch-avg-a0"]).set_index("video")
+            _fi = pd.DataFrame(_pv[f"T08-{_ds}-finch-avg"]).set_index("video")
+            eq_finch[_ds] = {"identical_mof_videos": int((abs(_a0.mof - _fi.mof) < 1e-12).sum()), "videos": len(_a0)}
+        _r2, d_yti = _analyse(pv_yti, yti, K_YTI, "YTI-A")
+        paired_df = pd.DataFrame(_r1 + _r2)
+        save_json({"paired": paired_df.to_dict("records"), "alpha0_vs_finch": eq_finch}, OUT / "T08_paired_fragmentation.json")
+        _disp = paired_df.round(4)
+        return (d_he, d_yti, eq_finch, paired_df, _disp,)
+    _res = None if PREVIEW else _native()
+    d_he, d_yti, eq_finch, paired_df = (None,) * 4 if _res is None else _res[:4]
+    None if _res is None else _res[-1]
+    return (d_he, d_yti, eq_finch, paired_df)
 
 
 @app.cell
-def _(ALPHAS, d_he, d_yti, plt):
-    fig_box, _ax = plt.subplots(1, 2, figsize=(9, 3.2))
-    for _a, (_d, _t) in zip(_ax, ((d_he, "HE"), (d_yti, "YTI-A"))):
-        _a.boxplot([_d[a] for a in ALPHAS if a != 1], tick_labels=[f"α={a}" for a in ALPHAS if a != 1])
-        _a.axhline(0, color="k", lw=0.8)
-        _a.set_title(f"{_t}: Δ MoF so với α=1 (điểm %)", fontsize=9)
-    fig_box.tight_layout()
-    fig_box
+def _(PREVIEW, ALPHAS, d_he, d_yti, plt):
+    def _native():  # guarded: skipped in the browser preview
+        fig_box, _ax = plt.subplots(1, 2, figsize=(9, 3.2))
+        for _a, (_d, _t) in zip(_ax, ((d_he, "HE"), (d_yti, "YTI-A"))):
+            _a.boxplot([_d[a] for a in ALPHAS if a != 1], tick_labels=[f"α={a}" for a in ALPHAS if a != 1])
+            _a.axhline(0, color="k", lw=0.8)
+            _a.set_title(f"{_t}: Δ MoF so với α=1 (điểm %)", fontsize=9)
+        fig_box.tight_layout()
+        _disp = fig_box
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
 @app.cell
-def _(K_YTI, OUT, d_yti, predict, timelines, yti):
-    _worst = d_yti[0].sort_values().index[-1]  # video where alpha=0 beats alpha=1 the most
-    _best = d_yti[0].sort_values().index[0]  # video where alpha=1 beats alpha=0 the most
-    _by = {v["video"]: v for v in yti}
-    figs_fail = []
-    for _vid, _lbl in ((_best, "α=1 tốt hơn α=0 nhiều nhất"), (_worst, "α=0 tốt hơn α=1 nhiều nhất")):
-        _v = _by[_vid]
-        _k = K_YTI[_v["activity"]]
-        _p = {f"α={a}": predict("twfinch", _v["X"], _k, alpha=a)[0] for a in (0, 0.5, 1, 2)}
-        _f = timelines(_v["y"], _p, title=f"YTI-A {_vid}: {_lbl}", background="-1")
-        _f.savefig(OUT / f"ablation_{_vid}.png", dpi=150)
-        figs_fail.append(_f)
-    figs_fail[0]
+def _(PREVIEW, K_YTI, OUT, d_yti, predict, timelines, yti):
+    def _native():  # guarded: skipped in the browser preview
+        _worst = d_yti[0].sort_values().index[-1]  # video where alpha=0 beats alpha=1 the most
+        _best = d_yti[0].sort_values().index[0]  # video where alpha=1 beats alpha=0 the most
+        _by = {v["video"]: v for v in yti}
+        figs_fail = []
+        for _vid, _lbl in ((_best, "α=1 tốt hơn α=0 nhiều nhất"), (_worst, "α=0 tốt hơn α=1 nhiều nhất")):
+            _v = _by[_vid]
+            _k = K_YTI[_v["activity"]]
+            _p = {f"α={a}": predict("twfinch", _v["X"], _k, alpha=a)[0] for a in (0, 0.5, 1, 2)}
+            _f = timelines(_v["y"], _p, title=f"YTI-A {_vid}: {_lbl}", background="-1")
+            _f.savefig(OUT / f"ablation_{_vid}.png", dpi=150)
+            figs_fail.append(_f)
+        _disp = figs_fail[0]
+        return (figs_fail, _disp,)
+    _res = None if PREVIEW else _native()
+    figs_fail = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (figs_fail,)
 
 
 @app.cell
-def _(figs_fail):
-    figs_fail[1]
+def _(PREVIEW, figs_fail):
+    def _native():  # guarded: skipped in the browser preview
+        _disp = figs_fail[1]
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
 @app.cell
-def _(eq_finch, mo, paired_df):
-    def _m(ds, a, col="mof"):
-        return float(paired_df[(paired_df.dataset == ds) & (paired_df.alpha == a)][col].iloc[0])
+def _(PREVIEW, eq_finch, mo, paired_df):
+    def _native():  # guarded: skipped in the browser preview
+        def _m(ds, a, col="mof"):
+            return float(paired_df[(paired_df.dataset == ds) & (paired_df.alpha == a)][col].iloc[0])
+        _disp = mo.md(f"""
+        ## Diễn giải
 
-    mo.md(f"""
-    ## Diễn giải
-
-    - **YTI-A** (9 hành động/video, nhiều background xen kẽ): MoF với α = 0 / 0.5 / 1 / 2 lần lượt là
-      {_m('YTI-A',0):.1f} / {_m('YTI-A',0.5):.1f} / {_m('YTI-A',1):.1f} / {_m('YTI-A',2):.1f}. Phân mảnh trung vị
-      {_m('YTI-A',0,'fragmentation_median'):.2f} (α=0) so với {_m('YTI-A',1,'fragmentation_median'):.2f} (α=1).
-      Bỏ trọng số thời gian làm các cụm vụn ra theo thời gian, đúng như lập luận của bài báo.
-    - **HE** (≈3 cụm/video): α = 0 / 0.5 / 1 / 2 cho {_m('HE',0):.1f} / {_m('HE',0.5):.1f} / {_m('HE',1):.1f} / {_m('HE',2):.1f}.
-      Nếu chênh lệch nhỏ hoặc trái dấu thì đây là **kết quả null/âm có cơ sở**: với ít cụm, tinh chỉnh
-      Alg. 2 và việc chọn mức phân cấp chi phối kết quả, nên hệ số thời gian ít tác dụng (khớp với
-      nhận định ở trang 8 của bài báo).
-    - α = 2 phạt khoảng cách thời gian mạnh hơn: các frame kề nhau gần như luôn nối với nhau, nên kết
-      quả tiến về phía Equal Split. Đây là sự đánh đổi giữa nhất quán thời gian và appearance.
-    - Kiểm tra tương đương α = 0 ≡ FINCH: số video có MoF trùng tuyệt đối là {eq_finch['HE']['identical_mof_videos']}/{eq_finch['HE']['videos']} (HE)
-      và {eq_finch['YTI-A']['identical_mof_videos']}/{eq_finch['YTI-A']['videos']} (YTI-A). Video không trùng có thể do hoà. Trên HE, mỗi video có một frame đặc trưng toàn 0, nên với α = 0 mọi hoà W = 1 bị nối và P1 sụp về 1 cụm (cơ chế đã kiểm chứng bằng test, các nguyên nhân khác chưa được loại trừ).
-    """)
+        - **YTI-A** (9 hành động/video, nhiều background xen kẽ): MoF với α = 0 / 0.5 / 1 / 2 lần lượt là
+          {_m('YTI-A',0):.1f} / {_m('YTI-A',0.5):.1f} / {_m('YTI-A',1):.1f} / {_m('YTI-A',2):.1f}. Phân mảnh trung vị
+          {_m('YTI-A',0,'fragmentation_median'):.2f} (α=0) so với {_m('YTI-A',1,'fragmentation_median'):.2f} (α=1).
+          Bỏ trọng số thời gian làm các cụm vụn ra theo thời gian, đúng như lập luận của bài báo.
+        - **HE** (≈3 cụm/video): α = 0 / 0.5 / 1 / 2 cho {_m('HE',0):.1f} / {_m('HE',0.5):.1f} / {_m('HE',1):.1f} / {_m('HE',2):.1f}.
+          Nếu chênh lệch nhỏ hoặc trái dấu thì đây là **kết quả null/âm có cơ sở**: với ít cụm, tinh chỉnh
+          Alg. 2 và việc chọn mức phân cấp chi phối kết quả, nên hệ số thời gian ít tác dụng (khớp với
+          nhận định ở trang 8 của bài báo).
+        - α = 2 phạt khoảng cách thời gian mạnh hơn: các frame kề nhau gần như luôn nối với nhau, nên kết
+          quả tiến về phía Equal Split. Đây là sự đánh đổi giữa nhất quán thời gian và appearance.
+        - Kiểm tra tương đương α = 0 ≡ FINCH: số video có MoF trùng tuyệt đối là {eq_finch['HE']['identical_mof_videos']}/{eq_finch['HE']['videos']} (HE)
+          và {eq_finch['YTI-A']['identical_mof_videos']}/{eq_finch['YTI-A']['videos']} (YTI-A). Video không trùng có thể do hoà. Trên HE, mỗi video có một frame đặc trưng toàn 0, nên với α = 0 mọi hoà W = 1 bị nối và P1 sụp về 1 cụm (cơ chế đã kiểm chứng bằng test, các nguyên nhân khác chưa được loại trừ).
+        """)
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 

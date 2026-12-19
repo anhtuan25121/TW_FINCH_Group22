@@ -93,49 +93,65 @@ def _(PREVIEW, jsn, mo, pd):
 
 @app.cell
 def _(PREVIEW, average_k, load_dataset, mo, remove_background):
-    mo.stop(PREVIEW)  # browser: the 4 GB datasets cannot be loaded; see the saved-result cell above
-    he = load_dataset("Hollywood_extended")
-    yti = remove_background(load_dataset("YTI"), 0.75, "-1", 42)
-    K_YTI = average_k(yti)
-    return K_YTI, he, yti
+    def _native():  # guarded: skipped in the browser preview
+        he = load_dataset("Hollywood_extended")
+        yti = remove_background(load_dataset("YTI"), 0.75, "-1", 42)
+        K_YTI = average_k(yti)
+        return (K_YTI, he, yti, None,)
+    _res = None if PREVIEW else _native()
+    K_YTI, he, yti = (None,) * 3 if _res is None else _res[:3]
+    return (K_YTI, he, yti)
 
 
 @app.cell
-def _(K_YTI, OUT, he, run_suite, yti):
-    summ_rows = []
-    for _d in (-2, -1, 0, 1, 2, 4):
-        _kt = {a: max(1, k + _d) for a, k in K_YTI.items()}
-        _s, _ = run_suite("T08B", f"YTI-A-d{_d:+d}", yti, [{"method": "twfinch", "k_mode": "avg"}, {"method": "finch", "k_mode": "avg"}],
-                          background="-1", out_dir=OUT, k_table=_kt, extra_config={"k_offset": _d})
-        summ_rows += [dict(r, dataset="YTI-A", k_offset=_d) for r in _s]
-    for _k in (2, 3, 4, 5, 6, 7):
-        _s, _ = run_suite("T08B", f"HE-K{_k}", he, [{"method": "twfinch", "k_mode": "avg"}, {"method": "finch", "k_mode": "avg"}],
-                          background="bg", out_dir=OUT, k_table={"": _k}, extra_config={"K": _k})
-        summ_rows += [dict(r, dataset="HE", k_offset=_k) for r in _s]
+def _(PREVIEW, K_YTI, OUT, he, run_suite, yti):
+    def _native():  # guarded: skipped in the browser preview
+        summ_rows = []
+        for _d in (-2, -1, 0, 1, 2, 4):
+            _kt = {a: max(1, k + _d) for a, k in K_YTI.items()}
+            _s, _ = run_suite("T08B", f"YTI-A-d{_d:+d}", yti, [{"method": "twfinch", "k_mode": "avg"}, {"method": "finch", "k_mode": "avg"}],
+                              background="-1", out_dir=OUT, k_table=_kt, extra_config={"k_offset": _d})
+            summ_rows += [dict(r, dataset="YTI-A", k_offset=_d) for r in _s]
+        for _k in (2, 3, 4, 5, 6, 7):
+            _s, _ = run_suite("T08B", f"HE-K{_k}", he, [{"method": "twfinch", "k_mode": "avg"}, {"method": "finch", "k_mode": "avg"}],
+                              background="bg", out_dir=OUT, k_table={"": _k}, extra_config={"K": _k})
+            summ_rows += [dict(r, dataset="HE", k_offset=_k) for r in _s]
+        return (summ_rows, None,)
+    _res = None if PREVIEW else _native()
+    summ_rows = None if _res is None else _res[0]
     return (summ_rows,)
 
 
 @app.cell
-def _(OUT, pd, save_json, summ_rows):
-    ksens = pd.DataFrame(summ_rows)[["dataset", "k_offset", "method", "mof", "mof_macro", "iou", "f1", "nmi", "ari"]]
-    save_json(ksens.to_dict("records"), OUT / "T08B_ksens.json")
-    ksens.round(2)
+def _(PREVIEW, OUT, pd, save_json, summ_rows):
+    def _native():  # guarded: skipped in the browser preview
+        ksens = pd.DataFrame(summ_rows)[["dataset", "k_offset", "method", "mof", "mof_macro", "iou", "f1", "nmi", "ari"]]
+        save_json(ksens.to_dict("records"), OUT / "T08B_ksens.json")
+        _disp = ksens.round(2)
+        return (ksens, _disp,)
+    _res = None if PREVIEW else _native()
+    ksens = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (ksens,)
 
 
 @app.cell
-def _(ksens):
-    import matplotlib.pyplot as plt
+def _(PREVIEW, ksens):
+    def _native():  # guarded: skipped in the browser preview
+        import matplotlib.pyplot as plt
 
-    fig, _ax = plt.subplots(1, 2, figsize=(9, 3))
-    for _a, _ds in zip(_ax, ("YTI-A", "HE")):
-        for _m, _c in (("twfinch", "#4C72B0"), ("finch", "#DD8452")):
-            _d = ksens[(ksens.dataset == _ds) & (ksens.method == _m)].sort_values("k_offset")
-            _a.plot(_d.k_offset, _d.mof, "o-", color=_c, label=_m)
-        _a.set_title(_ds + (": δ = K − K_chuẩn" if _ds == "YTI-A" else ": K"), fontsize=9)
-        _a.set_ylabel("MoF (%)"); _a.legend(fontsize=8)
-    fig.tight_layout()
-    fig
+        fig, _ax = plt.subplots(1, 2, figsize=(9, 3))
+        for _a, _ds in zip(_ax, ("YTI-A", "HE")):
+            for _m, _c in (("twfinch", "#4C72B0"), ("finch", "#DD8452")):
+                _d = ksens[(ksens.dataset == _ds) & (ksens.method == _m)].sort_values("k_offset")
+                _a.plot(_d.k_offset, _d.mof, "o-", color=_c, label=_m)
+            _a.set_title(_ds + (": δ = K − K_chuẩn" if _ds == "YTI-A" else ": K"), fontsize=9)
+            _a.set_ylabel("MoF (%)"); _a.legend(fontsize=8)
+        fig.tight_layout()
+        _disp = fig
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
@@ -148,23 +164,28 @@ def _(mo):
 
 
 @app.cell
-def _(K_YTI, he, math, np, OUT, pd, save_json, tw_finch_hierarchy, yti):
-    stat_rows = []
-    for _name, _vs in (("HE", he), ("YTI-A", yti)):
-        _n, _p1, _lv, _ok_half, _ok_log, _mono = [], [], [], 0, 0, 0
-        for _v in _vs:
-            _parts, _c = tw_finch_hierarchy(_v["X"])
-            _N = len(_v["X"])
-            _n.append(_N); _p1.append(_c[0]); _lv.append(len(_c))
-            _ok_half += all(b <= a // 2 for a, b in zip(_c, _c[1:])) and _c[0] <= _N // 2
-            _ok_log += len(_c) <= math.ceil(math.log2(_N))
-            _mono += all(a > b for a, b in zip(_c, _c[1:]))
-        stat_rows.append({"dataset": _name, "videos": len(_vs), "N_mean": float(np.mean(_n)), "P1_mean": float(np.mean(_p1)),
-                          "P1_over_N": float(np.mean(np.array(_p1) / np.array(_n))), "levels_mean": float(np.mean(_lv)),
-                          "levels_max": int(max(_lv)), "halving_ok": int(_ok_half), "levels_le_log2N": int(_ok_log), "strictly_decreasing": int(_mono)})
-    hier = pd.DataFrame(stat_rows)
-    save_json(stat_rows, OUT / "T08B_hierarchy_stats.json")
-    hier.round(3)
+def _(PREVIEW, K_YTI, he, math, np, OUT, pd, save_json, tw_finch_hierarchy, yti):
+    def _native():  # guarded: skipped in the browser preview
+        stat_rows = []
+        for _name, _vs in (("HE", he), ("YTI-A", yti)):
+            _n, _p1, _lv, _ok_half, _ok_log, _mono = [], [], [], 0, 0, 0
+            for _v in _vs:
+                _parts, _c = tw_finch_hierarchy(_v["X"])
+                _N = len(_v["X"])
+                _n.append(_N); _p1.append(_c[0]); _lv.append(len(_c))
+                _ok_half += all(b <= a // 2 for a, b in zip(_c, _c[1:])) and _c[0] <= _N // 2
+                _ok_log += len(_c) <= math.ceil(math.log2(_N))
+                _mono += all(a > b for a, b in zip(_c, _c[1:]))
+            stat_rows.append({"dataset": _name, "videos": len(_vs), "N_mean": float(np.mean(_n)), "P1_mean": float(np.mean(_p1)),
+                              "P1_over_N": float(np.mean(np.array(_p1) / np.array(_n))), "levels_mean": float(np.mean(_lv)),
+                              "levels_max": int(max(_lv)), "halving_ok": int(_ok_half), "levels_le_log2N": int(_ok_log), "strictly_decreasing": int(_mono)})
+        hier = pd.DataFrame(stat_rows)
+        save_json(stat_rows, OUT / "T08B_hierarchy_stats.json")
+        _disp = hier.round(3)
+        return (hier, _disp,)
+    _res = None if PREVIEW else _native()
+    hier = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (hier,)
 
 
@@ -181,39 +202,48 @@ def _(mo):
 
 
 @app.cell
-def _(OUT, he, np, pd, save_json, tw_first_neighbor_graph, yti):
-    lag_rows = []
-    for _name, _vs in (("HE (150 video đầu)", he[:150]), ("YTI-A", yti)):
-        for _a in (0, 0.5, 1, 2):
-            _lags = []
-            for _v in _vs:
-                _N = len(_v["X"])
-                _r, _c, _w = tw_first_neighbor_graph(_v["X"], np.arange(1, _N + 1, dtype=float), _N, _a)
-                _lags.append(np.abs(_r - _c))
-            _l = np.concatenate(_lags)
-            lag_rows.append({"dataset": _name, "alpha": _a, "edges": int(len(_l)), "frac_lag1": float((_l == 1).mean()),
-                             "frac_lag_le5": float((_l <= 5).mean()), "median_lag": float(np.median(_l))})
-    lag_df = pd.DataFrame(lag_rows)
-    save_json(lag_rows, OUT / "T08B_lag_stats.json")
-    lag_df.round(3)
+def _(PREVIEW, OUT, he, np, pd, save_json, tw_first_neighbor_graph, yti):
+    def _native():  # guarded: skipped in the browser preview
+        lag_rows = []
+        for _name, _vs in (("HE (150 video đầu)", he[:150]), ("YTI-A", yti)):
+            for _a in (0, 0.5, 1, 2):
+                _lags = []
+                for _v in _vs:
+                    _N = len(_v["X"])
+                    _r, _c, _w = tw_first_neighbor_graph(_v["X"], np.arange(1, _N + 1, dtype=float), _N, _a)
+                    _lags.append(np.abs(_r - _c))
+                _l = np.concatenate(_lags)
+                lag_rows.append({"dataset": _name, "alpha": _a, "edges": int(len(_l)), "frac_lag1": float((_l == 1).mean()),
+                                 "frac_lag_le5": float((_l <= 5).mean()), "median_lag": float(np.median(_l))})
+        lag_df = pd.DataFrame(lag_rows)
+        save_json(lag_rows, OUT / "T08B_lag_stats.json")
+        _disp = lag_df.round(3)
+        return (lag_df, _disp,)
+    _res = None if PREVIEW else _native()
+    lag_df = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (lag_df,)
 
 
 @app.cell
-def _(hier, ksens, mo):
-    _y = ksens[ksens.dataset == "YTI-A"].pivot(index="k_offset", columns="method", values="mof")
-    _h = ksens[ksens.dataset == "HE"].pivot(index="k_offset", columns="method", values="mof")
-    mo.md(f"""
-    ## Diễn giải
+def _(PREVIEW, hier, ksens, mo):
+    def _native():  # guarded: skipped in the browser preview
+        _y = ksens[ksens.dataset == "YTI-A"].pivot(index="k_offset", columns="method", values="mof")
+        _h = ksens[ksens.dataset == "HE"].pivot(index="k_offset", columns="method", values="mof")
+        _disp = mo.md(f"""
+        ## Diễn giải
 
-    - **YTI-A:** MoF của TW-FINCH / FINCH ở δ = 0 là {_y.loc[0,'twfinch']:.1f} / {_y.loc[0,'finch']:.1f}; ở δ = +4 là
-      {_y.loc[4,'twfinch']:.1f} / {_y.loc[4,'finch']:.1f}. Khi K lớn hơn số hành động thật, mỗi phương pháp chia nhỏ hơn.
-    - **HE:** MoF của TW-FINCH / FINCH ở K = 3 là {_h.loc[3,'twfinch']:.1f} / {_h.loc[3,'finch']:.1f}; ở K = 7 là
-      {_h.loc[7,'twfinch']:.1f} / {_h.loc[7,'finch']:.1f}.
-    - **Phân cấp:** số video thoả giới hạn giảm một nửa mỗi mức: HE {int(hier.loc[0,'halving_ok'])}/{int(hier.loc[0,'videos'])},
-      YTI-A {int(hier.loc[1,'halving_ok'])}/{int(hier.loc[1,'videos'])}; số mức ≤ ⌈log₂N⌉: HE {int(hier.loc[0,'levels_le_log2N'])}/{int(hier.loc[0,'videos'])},
-      YTI-A {int(hier.loc[1,'levels_le_log2N'])}/{int(hier.loc[1,'videos'])}.
-    """)
+        - **YTI-A:** MoF của TW-FINCH / FINCH ở δ = 0 là {_y.loc[0,'twfinch']:.1f} / {_y.loc[0,'finch']:.1f}; ở δ = +4 là
+          {_y.loc[4,'twfinch']:.1f} / {_y.loc[4,'finch']:.1f}. Khi K lớn hơn số hành động thật, mỗi phương pháp chia nhỏ hơn.
+        - **HE:** MoF của TW-FINCH / FINCH ở K = 3 là {_h.loc[3,'twfinch']:.1f} / {_h.loc[3,'finch']:.1f}; ở K = 7 là
+          {_h.loc[7,'twfinch']:.1f} / {_h.loc[7,'finch']:.1f}.
+        - **Phân cấp:** số video thoả giới hạn giảm một nửa mỗi mức: HE {int(hier.loc[0,'halving_ok'])}/{int(hier.loc[0,'videos'])},
+          YTI-A {int(hier.loc[1,'halving_ok'])}/{int(hier.loc[1,'videos'])}; số mức ≤ ⌈log₂N⌉: HE {int(hier.loc[0,'levels_le_log2N'])}/{int(hier.loc[0,'videos'])},
+          YTI-A {int(hier.loc[1,'levels_le_log2N'])}/{int(hier.loc[1,'videos'])}.
+        """)
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 

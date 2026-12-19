@@ -14,6 +14,7 @@ def _():
     ROOT = Path(mo.notebook_dir()).parent
     sys.path.insert(0, str(ROOT))
     import numpy as np
+    import matplotlib as _mpl  # noqa: F401  (lets the WebAssembly runtime install matplotlib)
     import pandas as pd
     import scipy as _scipy  # noqa: F401  (lets the WebAssembly runtime install scipy)
     import sklearn as _sklearn  # noqa: F401
@@ -111,81 +112,111 @@ def _(PREVIEW, bar_compare, csv, image_html, jsn, mo, pd):
 
 @app.cell
 def _(BG, PREVIEW, average_k, load_dataset, mo, np, pd, remove_background):
-    mo.stop(PREVIEW)  # browser: the 4 GB dataset cannot be loaded; see the saved-result cell above
-    full = load_dataset("YTI")
-    filt = remove_background(full, 0.75, BG, 42)
-    K_FULL = average_k(full)
-    K_FILT = average_k(filt)
+    def _native():  # guarded: skipped in the browser preview
+        full = load_dataset("YTI")
+        filt = remove_background(full, 0.75, BG, 42)
+        K_FULL = average_k(full)
+        K_FILT = average_k(filt)
 
-    def _st(vs, name):
-        n = np.array([len(v["y"]) for v in vs])
-        return {"set": name, "videos": len(vs), "frames": int(n.sum()), "frames_mean": n.mean(),
-                "background_%": 100 * sum(int((v["y"] == BG).sum()) for v in vs) / n.sum()}
+        def _st(vs, name):
+            n = np.array([len(v["y"]) for v in vs])
+            return {"set": name, "videos": len(vs), "frames": int(n.sum()), "frames_mean": n.mean(),
+                    "background_%": 100 * sum(int((v["y"] == BG).sum()) for v in vs) / n.sum()}
 
-    yti_stats = pd.DataFrame([_st(full, "all background (B)"), _st(filt, "75% bg removed (A)")])
-    yti_stats
-    return K_FILT, K_FULL, filt, full, yti_stats
+        yti_stats = pd.DataFrame([_st(full, "all background (B)"), _st(filt, "75% bg removed (A)")])
+        _disp = yti_stats
+        return (K_FILT, K_FULL, filt, full, yti_stats, _disp,)
+    _res = None if PREVIEW else _native()
+    K_FILT, K_FULL, filt, full, yti_stats = (None,) * 5 if _res is None else _res[:5]
+    None if _res is None else _res[-1]
+    return (K_FILT, K_FULL, filt, full, yti_stats)
 
 
 @app.cell
-def _(K_FILT, K_FULL, pd):
-    pd.DataFrame({"K_avg (A)": K_FILT, "K_avg (B)": K_FULL})
+def _(PREVIEW, K_FILT, K_FULL, pd):
+    def _native():  # guarded: skipped in the browser preview
+        _disp = pd.DataFrame({"K_avg (A)": K_FILT, "K_avg (B)": K_FULL})
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
 @app.cell
-def _(BG, K_FILT, OUT, SEEDS, filt, run_suite):
-    CONF_A = (
-        [{"method": "equal_split", "k_mode": "avg"}]
-        + [{"method": "kmeans", "k_mode": "avg", "seed": s} for s in SEEDS]
-        + [{"method": "finch", "k_mode": "avg"},
-           {"method": "twfinch", "k_mode": "avg"},
-           {"method": "twfinch", "k_mode": "gt"},
-           {"method": "twfinch", "k_mode": "avg", "author": True},
-           {"method": "twfinch", "k_mode": "gt", "author": True}]
-    )
-    sum_a, pv_a = run_suite("T07", "YTI-A", filt, CONF_A, background=BG, out_dir=OUT, k_table=K_FILT,
-                            extra_config={"protocol": "A: 75% bg removed before clustering, filter seed 42"})
-    return pv_a, sum_a
+def _(PREVIEW, BG, K_FILT, OUT, SEEDS, filt, run_suite):
+    def _native():  # guarded: skipped in the browser preview
+        CONF_A = (
+            [{"method": "equal_split", "k_mode": "avg"}]
+            + [{"method": "kmeans", "k_mode": "avg", "seed": s} for s in SEEDS]
+            + [{"method": "finch", "k_mode": "avg"},
+               {"method": "twfinch", "k_mode": "avg"},
+               {"method": "twfinch", "k_mode": "gt"},
+               {"method": "twfinch", "k_mode": "avg", "author": True},
+               {"method": "twfinch", "k_mode": "gt", "author": True}]
+        )
+        sum_a, pv_a = run_suite("T07", "YTI-A", filt, CONF_A, background=BG, out_dir=OUT, k_table=K_FILT,
+                                extra_config={"protocol": "A: 75% bg removed before clustering, filter seed 42"})
+        return (pv_a, sum_a, None,)
+    _res = None if PREVIEW else _native()
+    pv_a, sum_a = (None,) * 2 if _res is None else _res[:2]
+    return (pv_a, sum_a)
 
 
 @app.cell
-def _(BG, K_FULL, OUT, full, run_suite):
-    CONF_B = [{"method": "equal_split", "k_mode": "avg"}, {"method": "kmeans", "k_mode": "avg", "seed": 42},
-              {"method": "finch", "k_mode": "avg"}, {"method": "twfinch", "k_mode": "avg"},
-              {"method": "twfinch", "k_mode": "gt"}, {"method": "twfinch", "k_mode": "avg", "author": True}]
-    sum_b, pv_b = run_suite("T07", "YTI-B", full, CONF_B, background=BG, out_dir=OUT, k_table=K_FULL,
-                            extra_config={"protocol": "B: all background kept"})
-    return pv_b, sum_b
+def _(PREVIEW, BG, K_FULL, OUT, full, run_suite):
+    def _native():  # guarded: skipped in the browser preview
+        CONF_B = [{"method": "equal_split", "k_mode": "avg"}, {"method": "kmeans", "k_mode": "avg", "seed": 42},
+                  {"method": "finch", "k_mode": "avg"}, {"method": "twfinch", "k_mode": "avg"},
+                  {"method": "twfinch", "k_mode": "gt"}, {"method": "twfinch", "k_mode": "avg", "author": True}]
+        sum_b, pv_b = run_suite("T07", "YTI-B", full, CONF_B, background=BG, out_dir=OUT, k_table=K_FULL,
+                                extra_config={"protocol": "B: all background kept"})
+        return (pv_b, sum_b, None,)
+    _res = None if PREVIEW else _native()
+    pv_b, sum_b = (None,) * 2 if _res is None else _res[:2]
+    return (pv_b, sum_b)
 
 
 @app.cell
-def _(pd, sum_a, sum_b):
-    _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "f1", "iou", "iou_nobg", "nmi", "ari",
-             "runtime_total_s"]
-    yti_summary = pd.concat([pd.DataFrame(sum_a)[_cols].assign(protocol="A"),
-                             pd.DataFrame(sum_b)[_cols].assign(protocol="B")])
-    yti_summary.round(2)
+def _(PREVIEW, pd, sum_a, sum_b):
+    def _native():  # guarded: skipped in the browser preview
+        _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "f1", "iou", "iou_nobg", "nmi", "ari",
+                 "runtime_total_s"]
+        yti_summary = pd.concat([pd.DataFrame(sum_a)[_cols].assign(protocol="A"),
+                                 pd.DataFrame(sum_b)[_cols].assign(protocol="B")])
+        _disp = yti_summary.round(2)
+        return (yti_summary, _disp,)
+    _res = None if PREVIEW else _native()
+    yti_summary = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (yti_summary,)
 
 
 @app.cell
-def _(OUT, PAPER, pd, reconcile, save_csv, sum_a, sum_b):
-    _ra = [dict(r, protocol="A") for r in reconcile(sum_a, PAPER["YTI"], metrics=("f1", "mof"))]
-    _rb = [dict(r, protocol="B") for r in reconcile(sum_b, PAPER["YTI_allbg"], metrics=("mof",))]
-    recon_yti = _ra + _rb
-    save_csv(recon_yti, OUT / "T07_reconciliation.csv")
-    recon_df = pd.DataFrame(recon_yti)
-    recon_df.round(2)
+def _(PREVIEW, OUT, PAPER, pd, reconcile, save_csv, sum_a, sum_b):
+    def _native():  # guarded: skipped in the browser preview
+        _ra = [dict(r, protocol="A") for r in reconcile(sum_a, PAPER["YTI"], metrics=("f1", "mof"))]
+        _rb = [dict(r, protocol="B") for r in reconcile(sum_b, PAPER["YTI_allbg"], metrics=("mof",))]
+        recon_yti = _ra + _rb
+        save_csv(recon_yti, OUT / "T07_reconciliation.csv")
+        recon_df = pd.DataFrame(recon_yti)
+        _disp = recon_df.round(2)
+        return (recon_df, _disp,)
+    _res = None if PREVIEW else _native()
+    recon_df = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (recon_df,)
 
 
 @app.cell
-def _(bar_compare, recon_df):
-    _d = recon_df[(recon_df.metric == "mof") & recon_df.paper.notna() & ~recon_df.method.str.contains("author")].copy()
-    _d["method"] = _d["method"] + "/" + _d["k_mode"] + "/" + _d["protocol"]
-    fig_bar = bar_compare(_d, "MoF", "YTI — MoF: ours vs paper (Table 4, p.7)")
-    fig_bar
+def _(PREVIEW, bar_compare, recon_df):
+    def _native():  # guarded: skipped in the browser preview
+        _d = recon_df[(recon_df.metric == "mof") & recon_df.paper.notna() & ~recon_df.method.str.contains("author")].copy()
+        _d["method"] = _d["method"] + "/" + _d["k_mode"] + "/" + _d["protocol"]
+        fig_bar = bar_compare(_d, "MoF", "YTI — MoF: ours vs paper (Table 4, p.7)")
+        _disp = fig_bar
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
@@ -202,79 +233,99 @@ def _(mo):
 
 
 @app.cell
-def _(BG, K_FILT, K_FULL, OUT, SEEDS, aggregate, filt, full, np, pd, predict, remove_background,
-      save_json, video_metrics):
-    _rows_c = []
-    for _v, _f in zip(full, filt):
-        _lab = predict("twfinch", _v["X"], K_FULL[_v["activity"]])[0]
-        _rows_c.append(video_metrics(_v["y"][_f["keep"]], _lab[_f["keep"]], background=BG))
-    proto_c = {k: 100 * v for k, v in aggregate(_rows_c).items() if k not in ("n_videos", "n_frames")}
-    _sens = []
-    for _s in SEEDS:
-        _fs = remove_background(full, 0.75, BG, _s)
-        _kt = {a: k for a, k in K_FILT.items()}
-        _r = [video_metrics(v["y"], predict("twfinch", v["X"], _kt[v["activity"]])[0], background=BG) for v in _fs]
-        _a = aggregate(_r)
-        _sens.append({"filter_seed": _s, "mof": 100 * _a["mof"], "f1": 100 * _a["f1"], "iou": 100 * _a["iou"]})
-    sens_df = pd.DataFrame(_sens)
-    save_json({"protocol_C_twfinch_avg": proto_c, "filter_seed_sensitivity": _sens,
-               "filter_seed_mof_mean": float(sens_df.mof.mean()), "filter_seed_mof_sd": float(sens_df.mof.std(ddof=0))},
-              OUT / "T07_protocolC_and_seeds.json")
-    pd.DataFrame([proto_c]).round(2)
-    return proto_c, sens_df
+def _(PREVIEW, BG, K_FILT, K_FULL, OUT, SEEDS, aggregate, filt, full, np, pd, predict, remove_background, save_json, video_metrics):
+    def _native():  # guarded: skipped in the browser preview
+        _rows_c = []
+        for _v, _f in zip(full, filt):
+            _lab = predict("twfinch", _v["X"], K_FULL[_v["activity"]])[0]
+            _rows_c.append(video_metrics(_v["y"][_f["keep"]], _lab[_f["keep"]], background=BG))
+        proto_c = {k: 100 * v for k, v in aggregate(_rows_c).items() if k not in ("n_videos", "n_frames")}
+        _sens = []
+        for _s in SEEDS:
+            _fs = remove_background(full, 0.75, BG, _s)
+            _kt = {a: k for a, k in K_FILT.items()}
+            _r = [video_metrics(v["y"], predict("twfinch", v["X"], _kt[v["activity"]])[0], background=BG) for v in _fs]
+            _a = aggregate(_r)
+            _sens.append({"filter_seed": _s, "mof": 100 * _a["mof"], "f1": 100 * _a["f1"], "iou": 100 * _a["iou"]})
+        sens_df = pd.DataFrame(_sens)
+        save_json({"protocol_C_twfinch_avg": proto_c, "filter_seed_sensitivity": _sens,
+                   "filter_seed_mof_mean": float(sens_df.mof.mean()), "filter_seed_mof_sd": float(sens_df.mof.std(ddof=0))},
+                  OUT / "T07_protocolC_and_seeds.json")
+        _disp = pd.DataFrame([proto_c]).round(2)
+        return (proto_c, sens_df, _disp,)
+    _res = None if PREVIEW else _native()
+    proto_c, sens_df = (None,) * 2 if _res is None else _res[:2]
+    None if _res is None else _res[-1]
+    return (proto_c, sens_df)
 
 
 @app.cell
-def _(sens_df):
-    sens_df.round(3)
+def _(PREVIEW, sens_df):
+    def _native():  # guarded: skipped in the browser preview
+        _disp = sens_df.round(3)
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
 @app.cell
-def _(K_FILT, OUT, author_style_metrics, filt, np, pd, predict, save_json):
-    _as = [author_style_metrics(v["y"], predict("twfinch", v["X"], K_FILT[v["activity"]])[0], K_FILT[v["activity"]])
-           for v in filt]
-    author_style = {k: 100 * float(np.mean([d[k] for d in _as])) for k in ("mof_a", "f1_a", "iou_a")}
-    save_json(author_style, OUT / "T07_author_style_metrics.json")
-    pd.DataFrame([author_style]).round(2)
+def _(PREVIEW, K_FILT, OUT, author_style_metrics, filt, np, pd, predict, save_json):
+    def _native():  # guarded: skipped in the browser preview
+        _as = [author_style_metrics(v["y"], predict("twfinch", v["X"], K_FILT[v["activity"]])[0], K_FILT[v["activity"]])
+               for v in filt]
+        author_style = {k: 100 * float(np.mean([d[k] for d in _as])) for k in ("mof_a", "f1_a", "iou_a")}
+        save_json(author_style, OUT / "T07_author_style_metrics.json")
+        _disp = pd.DataFrame([author_style]).round(2)
+        return (author_style, _disp,)
+    _res = None if PREVIEW else _native()
+    author_style = None if _res is None else _res[0]
+    None if _res is None else _res[-1]
     return (author_style,)
 
 
 @app.cell
-def _(BG, K_FILT, OUT, filt, predict, pv_a, timelines):
-    import pandas as _pd
+def _(PREVIEW, BG, K_FILT, OUT, filt, predict, pv_a, timelines):
+    def _native():  # guarded: skipped in the browser preview
+        import pandas as _pd
 
-    _tw = _pd.DataFrame(pv_a["T07-YTI-A-twfinch-avg"]).set_index("video")
-    _vid = "changing_tire_0023" if "changing_tire_0023" in _tw.index else _tw.index[0]
-    _v = {v["video"]: v for v in filt}[_vid]
-    _k = K_FILT[_v["activity"]]
-    _p = {m: predict(m, _v["X"], _k, 42)[0] for m in ("equal_split", "kmeans", "finch", "twfinch")}
-    fig_tl = timelines(_v["y"], _p, title=f"YTI {_vid} (giao thức A, K={_k}); xám = background", background=BG)
-    fig_tl.savefig(OUT / f"timeline_{_vid}.png", dpi=150)
-    fig_tl
+        _tw = _pd.DataFrame(pv_a["T07-YTI-A-twfinch-avg"]).set_index("video")
+        _vid = "changing_tire_0023" if "changing_tire_0023" in _tw.index else _tw.index[0]
+        _v = {v["video"]: v for v in filt}[_vid]
+        _k = K_FILT[_v["activity"]]
+        _p = {m: predict(m, _v["X"], _k, 42)[0] for m in ("equal_split", "kmeans", "finch", "twfinch")}
+        fig_tl = timelines(_v["y"], _p, title=f"YTI {_vid} (giao thức A, K={_k}); xám = background", background=BG)
+        fig_tl.savefig(OUT / f"timeline_{_vid}.png", dpi=150)
+        _disp = fig_tl
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 
 @app.cell
-def _(author_style, mo, proto_c, recon_df, sens_df):
-    def _g(m, k, met, p):
-        r = recon_df[(recon_df.method == m) & (recon_df.k_mode == k) & (recon_df.metric == met) & (recon_df.protocol == p)]
-        return float(r.ours.iloc[0])
+def _(PREVIEW, author_style, mo, proto_c, recon_df, sens_df):
+    def _native():  # guarded: skipped in the browser preview
+        def _g(m, k, met, p):
+            r = recon_df[(recon_df.method == m) & (recon_df.k_mode == k) & (recon_df.metric == met) & (recon_df.protocol == p)]
+            return float(r.ours.iloc[0])
+        _disp = mo.md(f"""
+        ## Diễn giải
 
-    mo.md(f"""
-    ## Diễn giải
-
-    - Giao thức A: TW-FINCH (K chuẩn) có MoF **{_g('twfinch','avg','mof','A'):.1f}** (bài báo 56.7) và F1 của chúng tôi
-      {_g('twfinch','avg','f1','A'):.1f} (bài báo 48.2, **định nghĩa khác/không xác minh**). K = gt/video:
-      MoF {_g('twfinch','gt','mof','A'):.1f} (bài báo 58.6). FINCH: {_g('finch','avg','mof','A'):.1f} (bài báo 44.8).
-    - Giao thức B (toàn bộ background): MoF {_g('twfinch','avg','mof','B'):.1f} (bài báo 43.4). Giao thức C: MoF {proto_c['mof']:.1f}.
-      Giao thức A và C cho MoF gần nhau, nên giai đoạn lọc ít ảnh hưởng ở đây. Chênh lệch lớn nằm giữa A và B
-      (có chấm điểm frame background hay không).
-    - Seed lọc: MoF dao động {sens_df.mof.min():.2f}–{sens_df.mof.max():.2f} (độ lệch chuẩn {sens_df.mof.std(ddof=0):.2f}).
-    - Nếu dùng định nghĩa của driver tác giả (F1 macro của sklearn trên mọi nhãn kể cả background, MoF
-      trung bình theo video, IoU = tổng Jaccard/K): F1 {author_style['f1_a']:.1f}, MoF {author_style['mof_a']:.1f},
-      IoU {author_style['iou_a']:.1f}. Đây chỉ là đối chiếu, không phải metric chính.
-    """)
+        - Giao thức A: TW-FINCH (K chuẩn) có MoF **{_g('twfinch','avg','mof','A'):.1f}** (bài báo 56.7) và F1 của chúng tôi
+          {_g('twfinch','avg','f1','A'):.1f} (bài báo 48.2, **định nghĩa khác/không xác minh**). K = gt/video:
+          MoF {_g('twfinch','gt','mof','A'):.1f} (bài báo 58.6). FINCH: {_g('finch','avg','mof','A'):.1f} (bài báo 44.8).
+        - Giao thức B (toàn bộ background): MoF {_g('twfinch','avg','mof','B'):.1f} (bài báo 43.4). Giao thức C: MoF {proto_c['mof']:.1f}.
+          Giao thức A và C cho MoF gần nhau, nên giai đoạn lọc ít ảnh hưởng ở đây. Chênh lệch lớn nằm giữa A và B
+          (có chấm điểm frame background hay không).
+        - Seed lọc: MoF dao động {sens_df.mof.min():.2f}–{sens_df.mof.max():.2f} (độ lệch chuẩn {sens_df.mof.std(ddof=0):.2f}).
+        - Nếu dùng định nghĩa của driver tác giả (F1 macro của sklearn trên mọi nhãn kể cả background, MoF
+          trung bình theo video, IoU = tổng Jaccard/K): F1 {author_style['f1_a']:.1f}, MoF {author_style['mof_a']:.1f},
+          IoU {author_style['iou_a']:.1f}. Đây chỉ là đối chiếu, không phải metric chính.
+        """)
+        return (_disp,)
+    _res = None if PREVIEW else _native()
+    None if _res is None else _res[-1]
     return
 
 

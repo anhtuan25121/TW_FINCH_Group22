@@ -9,6 +9,10 @@
   "05_k_sensitivity": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/05_k_sensitivity.py"
  },
  "molab_wasm": {
-  "04_gesture": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/04_gesture.py/wasm"
+  "01_hollywood": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/01_hollywood.py/wasm",
+  "02_yti": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/02_yti.py/wasm",
+  "03_ablation": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/03_ablation.py/wasm",
+  "04_gesture": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/04_gesture.py/wasm",
+  "05_k_sensitivity": "https://molab.marimo.io/github/anhtuan25121/TW_FINCH_Group22/blob/main/notebooks/05_k_sensitivity.py/wasm"
  }
 }

@@ -43,7 +43,7 @@ def main():
         _d = json.loads(_st.read_text(encoding="utf-8"))
         compiled = bool(_d.get("compiled_with_xelatex")) and _d.get("report_pdf_sha256") == hashlib.sha256((ROOT / "Report.pdf").read_bytes()).hexdigest()
     gh = links.get("github")
-    mol_wasm04 = links.get("molab_wasm", {}).get("04_gesture", PENDING)
+    mw = {k: links.get("molab_wasm", {}).get(k, PENDING) for k in ("01_hollywood", "02_yti", "03_ablation", "04_gesture", "05_k_sensitivity")}
     wb = links.get("wandb_project")
     sums = json.loads((ROOT / "data" / "CHECKSUMS.json").read_text(encoding="utf-8"))
     rows = []
@@ -137,7 +137,7 @@ Trạng thái chỉ ghi **PASS** khi đã được chạy/kiểm thật (ngày k
 | `01_hollywood` | PASS (ẩn danh) | Không hỗ trợ theo thiết kế: cần archive 4 GB và nhiều giờ tính toán; báo `BrowserUnsupportedError` rõ ràng (đã thử trên trình duyệt) | Chưa xác minh | PASS (chạy sạch, ~5–7 phút) |
 | `02_yti` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~17 phút) |
 | `03_ablation` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~52 phút) |
-| `04_gesture` | PASS (ẩn danh) | **PASS** — chạy đủ trong trình duyệt (Edge, hồ sơ sạch, không đăng nhập), số liệu khớp bản chạy trên máy: MoF TW-FINCH 39,8 / FINCH 44,1 / K-Means 44,2 / Equal Split 34,1. Liên kết: {mol_wasm04} | Chưa xác minh | PASS (~15 giây) |
+| `04_gesture` | PASS (ẩn danh) | **PASS** — chạy đủ trong trình duyệt (Edge, hồ sơ sạch, không đăng nhập), số liệu khớp bản chạy trên máy: MoF TW-FINCH 39,8 / FINCH 44,1 / K-Means 44,2 / Equal Split 34,1. Liên kết: {mw["04_gesture"]} | Chưa xác minh | PASS (~15 giây) |
 | `05_k_sensitivity` | PASS (ẩn danh) | Không hỗ trợ (cùng lý do; chưa thử riêng) | Chưa xác minh | PASS (~10 phút) |
 
 Ghi chú:
