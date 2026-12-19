@@ -16,13 +16,18 @@ def _():
     sys.path.insert(0, str(ROOT))
     import numpy as np
     import pandas as pd
+    import scipy as _scipy  # noqa: F401  (lets the WebAssembly runtime install scipy)
+    import sklearn as _sklearn  # noqa: F401
 
     from src.experiments import average_k, load_dataset, remove_background, run_suite
     from src.model import tw_finch_hierarchy, tw_first_neighbor_graph
+    from src.preview import banner, is_preview, jsn
     from src.utils import save_json
 
     OUT = ROOT / "results" / "T08B_k_sensitivity"
-    return OUT, average_k, load_dataset, math, mo, np, pd, remove_background, run_suite, save_json, tw_finch_hierarchy, tw_first_neighbor_graph
+    PREVIEW = is_preview()  # True in the browser: render saved results, do not recompute
+    return (OUT, PREVIEW, average_k, banner, jsn, load_dataset, math, mo, np, pd, remove_background, run_suite,
+            save_json, tw_finch_hierarchy, tw_first_neighbor_graph)
 
 
 @app.cell
@@ -42,7 +47,53 @@ def _(mo):
 
 
 @app.cell
-def _(average_k, load_dataset, remove_background):
+def _(PREVIEW, banner, mo):
+    banner(mo, "Hollywood Extended và YTI") if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, jsn, mo, pd):
+    mo.stop(not PREVIEW)
+    # Saved-result rendering (browser): reads committed files under results/T08B_k_sensitivity, no recompute.
+    import matplotlib.pyplot as _plt
+
+    _D = "results/T08B_k_sensitivity"
+    _ks = pd.DataFrame(jsn(f"{_D}/T08B_ksens.json"))
+    _hier = pd.DataFrame(jsn(f"{_D}/T08B_hierarchy_stats.json"))
+    _lag = pd.DataFrame(jsn(f"{_D}/T08B_lag_stats.json"))
+    _fig, _ax = _plt.subplots(1, 2, figsize=(9, 3))
+    for _a, _ds in zip(_ax, ("YTI-A", "HE")):
+        for _m, _c in (("twfinch", "#4C72B0"), ("finch", "#DD8452")):
+            _d = _ks[(_ks.dataset == _ds) & (_ks.method == _m)].sort_values("k_offset")
+            _a.plot(_d.k_offset, _d.mof, "o-", color=_c, label=_m)
+        _a.set_title(_ds + (": δ = K − K_chuẩn" if _ds == "YTI-A" else ": K"), fontsize=9)
+        _a.set_ylabel("MoF (%)"); _a.legend(fontsize=8)
+    _fig.tight_layout()
+    _y = _ks[_ks.dataset == "YTI-A"].pivot(index="k_offset", columns="method", values="mof")
+    _h = _ks[_ks.dataset == "HE"].pivot(index="k_offset", columns="method", values="mof")
+    _txt = f"""
+    - **YTI-A:** MoF của TW-FINCH / FINCH ở δ = 0 là {_y.loc[0,'twfinch']:.1f} / {_y.loc[0,'finch']:.1f}; ở δ = +4 là
+      {_y.loc[4,'twfinch']:.1f} / {_y.loc[4,'finch']:.1f}.
+    - **HE:** MoF của TW-FINCH / FINCH ở K = 3 là {_h.loc[3,'twfinch']:.1f} / {_h.loc[3,'finch']:.1f}; ở K = 7 là
+      {_h.loc[7,'twfinch']:.1f} / {_h.loc[7,'finch']:.1f}.
+    - **Phân cấp:** số video thoả giới hạn giảm một nửa mỗi mức: HE {int(_hier.loc[0,'halving_ok'])}/{int(_hier.loc[0,'videos'])},
+      YTI-A {int(_hier.loc[1,'halving_ok'])}/{int(_hier.loc[1,'videos'])}; số mức ≤ ⌈log₂N⌉: HE
+      {int(_hier.loc[0,'levels_le_log2N'])}/{int(_hier.loc[0,'videos'])}, YTI-A {int(_hier.loc[1,'levels_le_log2N'])}/{int(_hier.loc[1,'videos'])}.
+    """
+    mo.vstack([
+        mo.md("## Kết quả đã lưu (độ nhạy K, phân cấp) — *saved results, not recomputed*"),
+        mo.md("### Độ nhạy với K (`T08B_ksens.json`)"), _ks.round(2), _fig,
+        mo.md("### Thống kê phân cấp Alg. 1 (`T08B_hierarchy_stats.json`)"), _hier.round(3),
+        mo.md("### Độ trễ thời gian của cạnh 1-NN ở P₁ (`T08B_lag_stats.json`)"), _lag.round(3),
+        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
+    ])
+    return
+
+
+@app.cell
+def _(PREVIEW, average_k, load_dataset, mo, remove_background):
+    mo.stop(PREVIEW)  # browser: the 4 GB datasets cannot be loaded; see the saved-result cell above
     he = load_dataset("Hollywood_extended")
     yti = remove_background(load_dataset("YTI"), 0.75, "-1", 42)
     K_YTI = average_k(yti)

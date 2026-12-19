@@ -15,17 +15,21 @@ def _():
     sys.path.insert(0, str(ROOT))
     import numpy as np
     import pandas as pd
+    import sklearn as _sklearn  # noqa: F401  (lets the WebAssembly runtime install scikit-learn)
     from scipy.stats import wilcoxon
 
     from src.experiments import (author_style_metrics, average_k, load_dataset, predict, reconcile,
                                  run_suite)
     from src.paper_values import PAPER
     from src.plots import bar_compare, timelines
+    from src.preview import banner, csv, image_html, is_preview, jsn
     from src.utils import SEEDS, save_csv, save_json
 
     OUT = ROOT / "results" / "T06_hollywood"
-    return (OUT, PAPER, SEEDS, author_style_metrics, average_k, bar_compare, load_dataset, mo, np,
-            pd, predict, reconcile, run_suite, save_csv, save_json, timelines, wilcoxon)
+    PREVIEW = is_preview()  # True in the browser: render saved results, do not recompute
+    return (OUT, PAPER, PREVIEW, SEEDS, author_style_metrics, average_k, banner, bar_compare, csv,
+            image_html, jsn, load_dataset, mo, np, pd, predict, reconcile, run_suite, save_csv,
+            save_json, timelines, wilcoxon)
 
 
 @app.cell
@@ -51,7 +55,76 @@ def _(mo):
 
 
 @app.cell
-def _(average_k, load_dataset, np, pd):
+def _(PREVIEW, banner, mo):
+    banner(mo, "Hollywood Extended (937 video)") if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, bar_compare, csv, image_html, jsn, mo, pd):
+    mo.stop(not PREVIEW)
+    # Saved-result rendering (browser): reads committed files under results/T06_hollywood, no recompute.
+    import matplotlib.pyplot as _mplt
+
+    _D = "results/T06_hollywood"
+    _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "iou", "iou_nobg", "f1", "nmi", "ari",
+             "runtime_total_s"]
+    _summ = csv(f"{_D}/T06_HE_summary.csv")[_cols].round(2)
+    _rec = csv(f"{_D}/T06_reconciliation.csv")
+    _bar_d = _rec[(_rec.metric == "mof") & _rec.paper.notna() & ~_rec.method.str.contains("author")].copy()
+    _bar_d["method"] = _bar_d["method"] + "/" + _bar_d["k_mode"]
+    _fig_bar = bar_compare(_bar_d, "MoF", "HE — MoF: ours vs paper (Table 7) [saved results]")
+
+    _agree = jsn(f"{_D}/T06_author_agreement.json")
+    _pj = jsn(f"{_D}/T06_paired_tw_vs_finch.json")
+    _ps = _pj["paired"]
+    _by = pd.DataFrame(_pj["by_n_gt"])
+
+    # paired histogram re-derived from the two saved per-video result files
+    _tw = csv(f"{_D}/T06-HE-twfinch-avg.csv").set_index("video")
+    _fi = csv(f"{_D}/T06-HE-finch-avg.csv").set_index("video")
+    _d_mof = 100 * (_tw["mof"] - _fi["mof"])
+    _fig_h, _ax = _mplt.subplots(1, 2, figsize=(9, 3))
+    _ax[0].hist(_d_mof, bins=40, color="#4C72B0")
+    _ax[0].axvline(0, color="k", lw=0.8)
+    _ax[0].set_xlabel("Δ MoF (TW-FINCH − FINCH), điểm %"); _ax[0].set_ylabel("số video")
+    _ax[1].scatter(_tw["n"], _d_mof, s=6, alpha=0.5)
+    _ax[1].axhline(0, color="k", lw=0.8); _ax[1].set_xscale("log")
+    _ax[1].set_xlabel("số frame (log)"); _ax[1].set_ylabel("Δ MoF")
+    _fig_h.tight_layout()
+
+    def _g(m, k, met):
+        _r = _rec[(_rec.method == m) & (_rec.k_mode == k) & (_rec.metric == met)]
+        return float(_r.ours.iloc[0])
+
+    _as = _agree["author_style_metrics_ours_avgK"]
+    _txt = f"""
+    - TW-FINCH (ours, K chuẩn): MoF **{_g('twfinch','avg','mof'):.1f}** / IoU **{_g('twfinch','avg','iou'):.1f}**
+      (bài báo 55.0/35.0). K = gt/video: MoF {_g('twfinch','gt','mof'):.1f} / IoU {_g('twfinch','gt','iou'):.1f}
+      (bài báo 57.8/38.5). FINCH: {_g('finch','avg','mof'):.1f} / {_g('finch','avg','iou'):.1f} (bài báo 56.8/37.1).
+    - Bản cài đặt độc lập trùng phân hoạch với mã tác giả trên **{_agree['identical_partitions_avgK']}**/{_agree['videos']} video
+      (K chuẩn). Với định nghĩa metric của driver tác giả, kết quả của chúng tôi là MoF {_as['mof_a']:.1f}, IoU {_as['iou_a']:.1f}.
+    - So sánh âm: TW-FINCH thắng/thua/hoà FINCH ở {_ps['wins']}/{_ps['losses']}/{_ps['ties']} video. ΔMoF trung bình
+      {_ps['mean_d_mof']:.2f} điểm, Wilcoxon p = {_ps['wilcoxon_p']:.3g}
+      {"(dấu âm của bài báo không được tái lập; khác biệt không có ý nghĩa thống kê)" if _ps['wilcoxon_p'] >= 0.05 else ""}.
+      Bảng theo số nhãn GT cho thấy TW-FINCH thua ở video 2 nhãn và thắng ở video ≥ 3 nhãn.
+    """
+    mo.vstack([
+        mo.md("## Kết quả đã lưu (Table 7, Hollywood Extended) — *saved results, not recomputed*"),
+        mo.md("### Tóm tắt các phương pháp (`T06_HE_summary.csv`)"), _summ,
+        mo.md("### Đối chiếu với bài báo (`T06_reconciliation.csv`)"), _rec.round(2), _fig_bar,
+        mo.md("### So sánh âm TW-FINCH − FINCH (tính lại từ các file kết quả theo video đã lưu)"),
+        pd.DataFrame([_ps]).round(4), _by, _fig_h,
+        mo.md("### Timeline ví dụ (hình đã lưu)"),
+        mo.Html("".join(image_html(f"{_D}/timeline_{_v}.all.png") for _v in ("1222", "0302", "0029"))),
+        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
+    ])
+    return
+
+
+@app.cell
+def _(PREVIEW, average_k, load_dataset, mo, np, pd):
+    mo.stop(PREVIEW)  # browser: the 4 GB dataset cannot be loaded; see the saved-result cell above
     videos = load_dataset("Hollywood_extended")
     K_TABLE = average_k(videos)
     _n = np.array([len(v["X"]) for v in videos])

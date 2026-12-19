@@ -15,19 +15,23 @@ def _():
     sys.path.insert(0, str(ROOT))
     import numpy as np
     import pandas as pd
+    import scipy as _scipy  # noqa: F401  (lets the WebAssembly runtime install scipy)
+    import sklearn as _sklearn  # noqa: F401
 
     from src.experiments import (author_style_metrics, average_k, load_dataset, predict, reconcile,
                                  remove_background, run_suite)
     from src.metrics import aggregate, video_metrics
     from src.paper_values import PAPER
     from src.plots import bar_compare, timelines
+    from src.preview import banner, csv, image_html, is_preview, jsn
     from src.utils import SEEDS, save_csv, save_json
 
     OUT = ROOT / "results" / "T07_yti"
     BG = "-1"
-    return (BG, OUT, PAPER, SEEDS, aggregate, author_style_metrics, average_k, bar_compare, load_dataset,
-            mo, np, pd, predict, reconcile, remove_background, run_suite, save_csv, save_json, timelines,
-            video_metrics)
+    PREVIEW = is_preview()  # True in the browser: render saved results, do not recompute
+    return (BG, OUT, PAPER, PREVIEW, SEEDS, aggregate, author_style_metrics, average_k, banner,
+            bar_compare, csv, image_html, jsn, load_dataset, mo, np, pd, predict, reconcile,
+            remove_background, run_suite, save_csv, save_json, timelines, video_metrics)
 
 
 @app.cell
@@ -56,7 +60,58 @@ def _(mo):
 
 
 @app.cell
-def _(BG, average_k, load_dataset, np, pd, remove_background):
+def _(PREVIEW, banner, mo):
+    banner(mo, "Inria YouTube Instructional Videos (YTI, 150 video)") if PREVIEW else None
+    return
+
+
+@app.cell
+def _(PREVIEW, bar_compare, csv, image_html, jsn, mo, pd):
+    mo.stop(not PREVIEW)
+    # Saved-result rendering (browser): reads committed files under results/T07_yti, no recompute.
+    _D = "results/T07_yti"
+    _cols = ["name", "method", "k_mode", "seed", "mof", "mof_macro", "f1", "iou", "iou_nobg", "nmi", "ari",
+             "runtime_total_s"]
+    _summ = pd.concat([csv(f"{_D}/T07_YTI-A_summary.csv")[_cols].assign(protocol="A"),
+                       csv(f"{_D}/T07_YTI-B_summary.csv")[_cols].assign(protocol="B")]).round(2)
+    _rec = csv(f"{_D}/T07_reconciliation.csv")
+    _bar_d = _rec[(_rec.metric == "mof") & _rec.paper.notna() & ~_rec.method.str.contains("author")].copy()
+    _bar_d["method"] = _bar_d["method"] + "/" + _bar_d["k_mode"] + "/" + _bar_d["protocol"]
+    _fig_bar = bar_compare(_bar_d, "MoF", "YTI — MoF: ours vs paper (Table 4, p.7) [saved results]")
+    _pc = jsn(f"{_D}/T07_protocolC_and_seeds.json")
+    _sens = pd.DataFrame(_pc["filter_seed_sensitivity"])
+    _auth = jsn(f"{_D}/T07_author_style_metrics.json")
+
+    def _g(m, k, met, p):
+        _r = _rec[(_rec.method == m) & (_rec.k_mode == k) & (_rec.metric == met) & (_rec.protocol == p)]
+        return float(_r.ours.iloc[0])
+
+    _txt = f"""
+    - Giao thức A: TW-FINCH (K chuẩn) có MoF **{_g('twfinch','avg','mof','A'):.1f}** (bài báo 56.7) và F1 của chúng tôi
+      {_g('twfinch','avg','f1','A'):.1f} (bài báo 48.2, **định nghĩa khác/không xác minh**). K = gt/video:
+      MoF {_g('twfinch','gt','mof','A'):.1f} (bài báo 58.6). FINCH: {_g('finch','avg','mof','A'):.1f} (bài báo 44.8).
+    - Giao thức B (toàn bộ background): MoF {_g('twfinch','avg','mof','B'):.1f} (bài báo 43.4). Giao thức C: MoF
+      {_pc['protocol_C_twfinch_avg']['mof']:.1f}. Chênh lệch lớn nằm giữa A và B (có chấm điểm frame background hay không).
+    - Seed lọc: MoF dao động {_sens.mof.min():.2f}–{_sens.mof.max():.2f} (độ lệch chuẩn {_sens.mof.std(ddof=0):.2f}).
+    - Định nghĩa của driver tác giả: F1 {_auth['f1_a']:.1f}, MoF {_auth['mof_a']:.1f}, IoU {_auth['iou_a']:.1f}
+      (chỉ để đối chiếu, không phải metric chính).
+    """
+    mo.vstack([
+        mo.md("## Kết quả đã lưu (Table 4, YTI) — *saved results, not recomputed*"),
+        mo.md("### Tóm tắt các phương pháp, giao thức A và B"), _summ,
+        mo.md("### Đối chiếu với bài báo (`T07_reconciliation.csv`)"), _rec.round(2), _fig_bar,
+        mo.md("### Giao thức C và độ nhạy theo seed lọc"),
+        pd.DataFrame([_pc["protocol_C_twfinch_avg"]]).round(2), _sens.round(3),
+        mo.md("### Timeline ví dụ (hình đã lưu)"),
+        mo.Html(image_html(f"{_D}/timeline_changing_tire_0023.png")),
+        mo.md("### Diễn giải (từ số liệu đã lưu)"), mo.md(_txt),
+    ])
+    return
+
+
+@app.cell
+def _(BG, PREVIEW, average_k, load_dataset, mo, np, pd, remove_background):
+    mo.stop(PREVIEW)  # browser: the 4 GB dataset cannot be loaded; see the saved-result cell above
     full = load_dataset("YTI")
     filt = remove_background(full, 0.75, BG, 42)
     K_FULL = average_k(full)
