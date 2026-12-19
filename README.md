@@ -19,7 +19,7 @@
 | Đọc hiểu, phân tích bài báo (Phần A) | Nguyễn Anh Tuấn (19127615) |
 | Cài đặt `src/`, kiểm thử | Nguyễn Anh Tuấn (19127615) |
 | Thực nghiệm T06–T09, W&B | Nguyễn Anh Tuấn (19127615) |
-| Báo cáo, README, bảo vệ | Nguyễn Anh Tuấn (19127615) |
+| Báo cáo, README, bảo vệ | Nguyễn Hồng Phúc (22127333) |
 
 *Bảng phân công do nhóm xác nhận; không phải bằng chứng đóng góp được kiểm chứng độc lập (lịch sử Git chỉ gồm các commit tổng hợp). Mã nguồn, thực nghiệm và báo cáo được thực hiện với sự hỗ trợ của trợ lý AI (Claude, Anthropic); người phụ trách chịu trách nhiệm giải thích toàn bộ nội dung khi vấn đáp.*
 
@@ -107,7 +107,7 @@ Ghi chú:
 | Một dự án W&B công khai chứa mọi thí nghiệm cuối | **CÓ** — https://forge.coreweave.com/wandb/natuan1802-clustering_project/tw-finch-group22 — 74 run cuối đã đồng bộ và đối chiếu với kết quả cục bộ (`docs/WANDB_REMOTE_VERIFY.json`) |
 | Dữ liệu lớn (HF/Kaggle) | **ĐÁP ỨNG MỘT PHẦN** — notebook tự tải từ nguồn của tác giả, có kiểm kích thước và SHA-256 (`src/data.py`). Chưa có bản HF/Kaggle: không tìm thấy bản sao có sẵn, và không nguồn gốc nào cấp quyền đăng lại. Bằng chứng: [`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md) |
 | `paper/paper.pdf`, `Report.pdf` ở gốc | Có |
-| Phân công công việc | **Do nhóm xác nhận** (một người phụ trách cả bốn hạng mục); chưa có bằng chứng độc lập về đóng góp từng người (lịch sử Git chỉ là commit tổng hợp) |
+| Phân công công việc | **Do nhóm xác nhận** (Nguyễn Anh Tuấn: ba hạng mục; Nguyễn Hồng Phúc: báo cáo, README, bảo vệ); chưa có bằng chứng độc lập về đóng góp từng người (lịch sử Git chỉ là commit tổng hợp) |
 | Biên dịch XeLaTeX | **CÓ** — `Report.pdf` được biên dịch bằng XeLaTeX trên Overleaf từ `report/main.tex` (PDF do nhóm cung cấp, đã kiểm tra bằng `scripts/install_compiled_pdf.py`) |
 
 ## Dữ liệu

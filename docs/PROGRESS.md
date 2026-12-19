@@ -37,7 +37,7 @@ Lệnh tiếp theo khi resume: `powershell -ExecutionPolicy Bypass -File scripts
 | T25 Tài liệu/Audit | DONE | docs/AUDIT.md, PUBLICATION_STATUS.md |
 | T27 Layout IEEE | DONE | tabularx/table*, công thức xếp dòng; PDF Overleaf 16 trang đã xem trực quan |
 | T28 Dọn FINCH cũ | PARTIAL | chuyển vào FINCH2019_ARCHIVE_20261218; thư mục logs còn dở (bị khóa) |
-| T29 Phân công | DONE | README mục "Phân công công việc" |
+| T29 Phân công | DONE | README mục "Phân công công việc"; cập nhật theo xác nhận của nhóm ở T34 (2026-12-19) |
 | T30 Báo cáo cuối | DONE | Report.pdf = PDF XeLaTeX (docs/REPORT_STATUS.json) |
 | T31 Tương thích WebAssembly | DONE (phạm vi 04) | notebook 04 chạy trong trình duyệt; 01/02/03/05 không hỗ trợ theo thiết kế; Cloud Server chưa xác minh |
 | T32 Chế độ kết quả đã lưu | DONE | 01/02/03/05 hiển thị kết quả đã commit trong trình duyệt (không tính lại), ô native được bọc bằng `PREVIEW`; 04 vẫn tính thật; Cloud Server chưa xác minh |
