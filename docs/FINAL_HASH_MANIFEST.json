@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 16:40:21",
+ "generated": "2026-12-19 16:45:06",
  "files": {
   "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "src/data.py": "99a871c0ab2408445d7ec0dc63becfe353700be15e7eb66a958fc8bcae2abc2c",
@@ -30,7 +30,7 @@
   "scripts/fetch_data.py": "63fc54ce4c31cf164a2cdef3f9e3ee74a0ad451d2a63526c57dd099b6e47f851",
   "scripts/hash_manifest.py": "93fc6191deb81eaee2b3961b94e26a801caa4c277dd508532cb505b713d68f12",
   "scripts/install_compiled_pdf.py": "c2ff4144665058ccc5e9c965245671a4777a909124d36a9040e240e0af70c0e0",
-  "scripts/make_readme.py": "0bf1cb37cd6279f80d9503453511f54cb15b8e7cd149e0232901e5af27c0a9dc",
+  "scripts/make_readme.py": "b0238e7e99e7a5c1b5ecf5b9fee470e77c0752182b44d76fa19227f0bec72d9d",
   "scripts/make_review_zip.py": "9a210551bf9c75c940a4f1f75b6d3c4ce61c205302e19b66ce1ee6ea157abd86",
   "scripts/make_submission.py": "f49374840a0df0a5420748f22ed9ef3dbecea08c82d15a87727bb4bed5c458b6",
   "scripts/paired_effects.py": "c029e01ef957b1a9c050dd590de0e592dda593cd3a17dccc8639bceb10fba087",

@@ -1,6 +1,6 @@
        131  .gitattributes
        231  .gitignore
-     13852  README.md
+     13447  README.md
     503077  Report.pdf
         94  conftest.py
        600  data/CHECKSUMS.json
@@ -12,7 +12,7 @@
     252965  data/gesture/b3_raw.csv
     196335  data/gesture/c1_raw.csv
     256512  data/gesture/c3_raw.csv
-     19924  docs/AUDIT.md
+     21142  docs/AUDIT.md
       5205  docs/DATA.md
       4799  docs/DATA_HOSTING.md
      21356  docs/FINAL_HASH_MANIFEST.json
@@ -210,7 +210,7 @@
       6989  scripts/fetch_data.py
        937  scripts/hash_manifest.py
       4142  scripts/install_compiled_pdf.py
-     14929  scripts/make_readme.py
+     14526  scripts/make_readme.py
       3767  scripts/make_review_zip.py
       2300  scripts/make_submission.py
       4542  scripts/paired_effects.py

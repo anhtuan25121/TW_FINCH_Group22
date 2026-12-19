@@ -74,8 +74,6 @@ def main():
 | Thực nghiệm T06–T09, W&B | Nguyễn Anh Tuấn (19127615) |
 | Báo cáo, README, bảo vệ | Nguyễn Hồng Phúc (22127333) |
 
-*Bảng phân công do nhóm xác nhận; không phải bằng chứng đóng góp được kiểm chứng độc lập (lịch sử Git chỉ gồm các commit tổng hợp). Mã nguồn, thực nghiệm và báo cáo được thực hiện với sự hỗ trợ của trợ lý AI (Claude, Anthropic); người phụ trách chịu trách nhiệm giải thích toàn bộ nội dung khi vấn đáp.*
-
 
 ## Cấu trúc
 
